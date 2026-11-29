@@ -7,10 +7,6 @@ import Close from "@/svg/Close";
 import ScrollArea from "@/components/scrollbar/ScrollArea";
 import { MAX_MUESTRAS } from "@/data/muestras";
 
-// Lista de chips elegidos (los MAX_MUESTRAS lugares, con "-" en los vacíos) y
-// el aviso de cuántos quedan. La usan el panel "Ver selección" y el paso 2 de
-// Completar pedido en mobile; readOnly (paso 2): solo la lista, sin el aviso
-// ni los botones de quitar.
 export const MaterialBoxList = ({ chips, onRemove, readOnly = false }) => {
   const remaining = MAX_MUESTRAS - chips.length;
 
@@ -44,11 +40,16 @@ export const MaterialBoxList = ({ chips, onRemove, readOnly = false }) => {
           return (
             <div
               key={chip?.key ?? `empty-${index}`}
-              className="h-14 lg:h-20 shrink-0 border-b border-primary-01 flex items-center gap-5 px-5 lg:px-7.5"
+              className="h-14 lg:h-20 shrink-0 border-b border-primary-01 flex items-center lg:gap-5 px-5 lg:px-7.5"
             >
               <p className="hidden lg:block hl-xs w-5 shrink-0 text-primary-00">
                 {String(index + 1).padStart(1)}
               </p>
+              {readOnly && (
+                <p className="block hl-xs w-5 shrink-0 text-primary-00">
+                  {String(index + 1).padStart(1)}
+                </p>
+              )}
               {chip ? (
                 <>
                   <div className="relative size-12.5 shrink-0">
@@ -65,7 +66,6 @@ export const MaterialBoxList = ({ chips, onRemove, readOnly = false }) => {
                   <p className="hl-xs uppercase flex-1 min-w-0 truncate">
                     {chip.productTitle} {chip.variantName}
                   </p>
-                  {/* Mobile: una cruz en vez de "Quitar", para que entre mejor. */}
                   {!readOnly && (
                     <>
                       <button
@@ -74,7 +74,7 @@ export const MaterialBoxList = ({ chips, onRemove, readOnly = false }) => {
                         aria-label={`Quitar ${chip.productTitle} ${chip.variantName}`}
                         className="lg:hidden shrink-0 -m-2 p-2 cursor-pointer"
                       >
-                        <Close />
+                        <div className="w-3.5 h-px bg-primary-00"></div>
                       </button>
                       <div className="hidden lg:block">
                         <Button

@@ -78,7 +78,6 @@ export default function PedidoEnviado() {
 
   return (
     <div className="w-full h-[calc(100dvh-3.125rem)] grid grid-cols-3 gap-px bg-primary-01">
-      {/* Fondo: página en blanco con 3 columnas separadas por líneas grises. */}
       <div className="bg-primary-03"></div>
       <div className="bg-primary-03"></div>
       <div className="bg-primary-03"></div>
@@ -110,7 +109,7 @@ export default function PedidoEnviado() {
             <div className="flex-1 lg:flex-none flex flex-col justify-center gap-3.75 lg:py-25">
               <p
                 id={titleId}
-                className="text-[25px] font-light uppercase text-center mx-auto leading-6.50"
+                className="text-[25px]! font-light uppercase text-center mx-auto leading-6.50"
               >
                 Pedido solicitado
               </p>

@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Button from "@/components/buttons/Button";
+import Arrow from "@/svg/Arrow";
 import ScrollArea from "@/components/scrollbar/ScrollArea";
 import MuestrasForm, { initialForm } from "@/components/muestras/MuestrasForm";
 import { MaterialBoxList } from "@/components/muestras/MaterialBoxPanel";
@@ -160,12 +161,14 @@ function CompletarPedidoContent({ chips: initialChips }) {
       <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center px-3.75 lg:px-7.25">
         {mobileStep === 2 && (
           <div className="lg:hidden">
-            <Button
-              copy="Volver a tus datos"
-              variant="tertiary"
-              disabled={isSending}
+                      <button
+            aria-label="Volver a tus datos"
+                          disabled={isSending}
               onClick={() => setMobileStep(1)}
-            />
+            className=" lg:hidden!"
+          >
+            <Arrow className="rotate-180 w-5 -mb-2"  />
+          </button>
           </div>
         )}
         <div className={mobileStep === 2 ? "hidden lg:block" : ""}>
@@ -173,7 +176,16 @@ function CompletarPedidoContent({ chips: initialChips }) {
             copy="Volver a muestras"
             url="/muestras/elegir"
             variant="tertiary"
+            className="hidden! lg:block!"
           />
+          <button
+            aria-label="Volver a muestras"
+            type="button"
+            onClick={() => router.push("/muestras/elegir")}
+            className=" lg:hidden! h-6 -mb-2  pb-2"
+          >
+            <Arrow className="rotate-180 w-5 -mb-2"  />
+          </button>
         </div>
       </div>
       <div
@@ -215,12 +227,12 @@ function CompletarPedidoContent({ chips: initialChips }) {
           }`}
         >
           <div className="h-12.5 lg:h-18 shrink-0 border-b border-primary-00 flex items-center justify-center px-5 lg:px-7.5">
-            <p className="hl-xs text-[25px]! text-center! uppercase">Tu material box</p>
+            <p className="hl-xs text-[25px]! text-center! uppercase">
+              Tu material box
+            </p>
           </div>
 
-          {/* Mobile: la lista de "Ver selección", en modo lectura. */}
           <div className="lg:hidden flex flex-col">
-            {/* Solo para revisar: sin el aviso ni los botones de quitar. */}
             <MaterialBoxList chips={chips} readOnly />
           </div>
 
@@ -231,8 +243,9 @@ function CompletarPedidoContent({ chips: initialChips }) {
             {chips.map((chip, index) => (
               <div
                 key={chip.key}
-                className="h-20 shrink-0 border-b border-primary-01 grid grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_2fr_1fr] items-center gap-5 px-5 lg:px-7.5"
+                className="h-20 shrink-0 border-b border-primary-01 grid grid-cols-[auto_1fr_auto]  items-center justify-between px-5 lg:px-7.5"
               >
+                <div className="flex items-center gap-5">
                 <p className="hl-xs text-primary-00">{index + 1}</p>
                 <div className="min-w-0 flex gap-5 items-center">
                   <div className="relative size-12.5 shrink-0">
@@ -249,6 +262,7 @@ function CompletarPedidoContent({ chips: initialChips }) {
                   <p className="hl-xs uppercase flex-1 min-w-0 truncate">
                     {chip.productTitle} {chip.variantName}
                   </p>
+                </div>
                 </div>
                 <div className="justify-self-end">
                   <Button

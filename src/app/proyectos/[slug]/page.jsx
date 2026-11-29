@@ -49,9 +49,9 @@ export default async function ProyectoPage({ params }) {
       {/* Mobile: nombre arriba y carrusel abajo. Desktop: mitad y mitad. */}
       <div className="bg-primary-03 h-[calc(100dvh-3.125rem)] flex flex-col lg:flex-row shrink-0">
         <ProjectImageTransition slug={slug}>
-          <div className="relative w-full h-[55%] shrink-0 pb-7.5 lg:pb-0 lg:shrink lg:w-auto lg:flex-1 lg:min-w-0 lg:h-full">
+          <div className="relative w-full h-[55%] shrink-0 pb-7.5 lg:pb-0 lg:shrink lg:w-auto lg:flex-1 lg:min-w-0 lg:h-full border-b border-primary-00 lg:border-none">
             {mobileImages.length > 0 && (
-              <div className="relative h-full w-full lg:hidden">
+              <div className="relative h-full w-full lg:hidden ">
                 <Carousel
                   images={mobileImages}
                   sizes="(min-width: 1024px) 50vw, 100vw"
@@ -97,7 +97,7 @@ export default async function ProyectoPage({ params }) {
               <div className="h-2.5 w-2.5 rounded-full bg-primary-03"></div>
             </div>
           </div>
-          <div className="w-full py-15 lg:py-33.75 flex flex-col gap-[1em] font-sans text-[24px] lg:text-[50px] font-light">
+          <div className="w-full py-10 lg:py-33.75 flex flex-col gap-[1em] font-sans text-[24px] lg:text-[50px] font-light">
             <RichText value={description} className="w-full px-5 lg:px-0 lg:w-425 lg:mx-auto" />
           </div>
           <div className="hidden lg:block w-13 py-33.75"></div>
