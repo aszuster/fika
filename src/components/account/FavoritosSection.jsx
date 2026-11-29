@@ -105,7 +105,6 @@ const FavoritosSection = ({ favorites, projects, catalog }) => {
             >
               {row > 0 && col > 0 && <Cross position="top" />}
               {row === lastRow && col > 0 && <Cross position="bottom" />}
-              {/* Mobile: en vez de la barra de botones, el menú de los 3 puntitos. */}
               <button
                 type="button"
                 onClick={() => setMenuFavorite({ favorite, name })}

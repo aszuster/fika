@@ -188,7 +188,6 @@ for (const row of sheet.products) {
     hoverImage: imageField(row.imagen_hover, where, "imagen_hover"),
     samplePhotos: imageList(row.fotos_muestra, where, "fotos_muestra"),
     variants: [],
-    downloads: [],
   });
 }
 
@@ -228,32 +227,47 @@ for (const row of sheet.variants) {
     application: reference("application", row.aplicacion, where, "aplicacion"),
     catalogPhoto: imageField(row.foto_catalogo, where, "foto_catalogo"),
     samplePhotos: imageList(row.fotos_muestra, where, "fotos_muestra"),
-    downloads: [],
   });
 }
 
-sheet.downloads.forEach((row, index) => {
+// Hoja Descargas: la etiqueta dice a qué campo va cada archivo. El plano es
+// del producto (variante_slug vacío); la ficha y el 3D, de cada variante.
+const DOWNLOAD_FIELDS = {
+  "plano dwg": { field: "dwgFile", level: "product" },
+  ficha: { field: "sheetFile", level: "variant" },
+  "3d skp": { field: "skpFile", level: "variant" },
+};
+
+sheet.downloads.forEach((row) => {
   const where = row._row;
   const product = productsBySlug.get(row.producto_slug);
   if (!product) {
     errors.push(`${where}: el producto "${row.producto_slug}" no está en la hoja Productos.`);
     return;
   }
-  const owner = row.variante_slug
-    ? product.variants.find((variant) => variant._key === row.variante_slug)
-    : product;
-  if (!owner) {
-    errors.push(`${where}: la variante "${row.variante_slug}" no está en ${row.producto_slug}.`);
+  const target = DOWNLOAD_FIELDS[row.etiqueta.toLowerCase()];
+  if (!target) {
+    errors.push(`${where}: la etiqueta "${row.etiqueta}" tiene que ser Plano DWG, Ficha o 3D SKP.`);
     return;
   }
-  if (!row.etiqueta) errors.push(`${where}: falta la etiqueta.`);
+  let owner = product;
+  if (target.level === "product" && row.variante_slug) {
+    errors.push(`${where}: el Plano DWG es del producto: dejar variante_slug vacío.`);
+    return;
+  }
+  if (target.level === "variant") {
+    owner = product.variants.find((variant) => variant._key === row.variante_slug);
+    if (!owner) {
+      errors.push(
+        `${where}: ${row.etiqueta} es de cada variante: falta variante_slug o "${row.variante_slug}" no está en ${row.producto_slug}.`,
+      );
+      return;
+    }
+  }
+  if (!row.archivo) return;
   checkFile(row.archivo, where, "archivo");
-  owner.downloads.push({
-    _type: "download",
-    _key: `download${index}`,
-    label: row.etiqueta,
-    file: row.archivo ? { _type: "file", _file: row.archivo } : undefined,
-  });
+  if (owner[target.field]) errors.push(`${where}: ${row.etiqueta} está repetido.`);
+  owner[target.field] = { _type: "file", _file: row.archivo };
 });
 
 for (const product of productsBySlug.values()) {

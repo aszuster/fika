@@ -1,7 +1,10 @@
 import Button from "@/components/buttons/Button";
 import Image from "next/image";
+import { getMuestrasSettings } from "@/data/muestrasSettings";
 
-export default function Muestras() {
+export default async function Muestras() {
+  const { introImage, introImagePosition } = await getMuestrasSettings();
+
   return (
     <div className="bg-primary-03 w-full h-[calc(100dvh-3.125rem)] flex flex-col-reverse lg:flex-row">
       <div className="lg:hidden h-12.5 shrink-0 border-t border-primary-00">
@@ -14,13 +17,16 @@ export default function Muestras() {
       </div>
 
       <div className="w-full h-1/2 lg:w-1/2 lg:h-full shrink-0 relative bg-primary-02">
-        <Image
-          fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
-          src="/img/muestras/intro.webp"
-          alt=""
-        />
+        {introImage && (
+          <Image
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: introImagePosition }}
+            src={introImage}
+            alt=""
+          />
+        )}
       </div>
 
       <div

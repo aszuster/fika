@@ -12,7 +12,8 @@
     "importar-chips": "sanity exec scripts/importar-chips.mjs --with-user-token --",
     "importar-distribuidores": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/distribuidores.json",
     "importar-proyectos": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/proyectos.json",
-    "importar-descargas": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/descargas.json"
+    "importar-descargas": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/descargas.json",
+    "importar-muestras": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/muestras.json"
   },
   "dependencies": {
     "@sanity/locale-es-es": "^1.2.39",

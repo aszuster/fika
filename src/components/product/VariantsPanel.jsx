@@ -61,7 +61,6 @@ const VariantsPanel = ({
   mobileFooter = null,
   children,
 }) => {
-  // En mobile scrollea la página entera; en desktop, solo el panel de la derecha.
   const isMobile = useIsMobile();
   const foundIndex = variants.findIndex(
     ({ slug }) => slug === selectedVariantSlug,
@@ -87,9 +86,7 @@ const VariantsPanel = ({
     ...(selected ? [{ label: selected.name }] : []),
   ];
 
-  // Piezas del detalle de la variante: desktop y mobile las ordenan distinto.
   const detail = selected && {
-    // Nombre de la variante (centrado) con el botón de favoritos a la derecha.
     nav: (
       <div className="relative h-12.5 lg:h-20 shrink-0 border-b border-primary-01 flex items-center justify-end px-6.5">
         <div className="absolute inset-0 px-16 flex items-center justify-center">
@@ -114,7 +111,6 @@ const VariantsPanel = ({
       </div>
     ),
 
-    // Foto de la variante, precio y disponibilidad.
     info: (
       <div className="relative h-auto w-full shrink-0  flex flex-col items-center">
         <div className="h-full w-full flex justify-center items-center py-12">
@@ -169,27 +165,34 @@ const VariantsPanel = ({
 
     downloads: (
       <div className="lg:mt-auto w-full lg:h-16.25 shrink-0 border-t border-primary-00 flex flex-col lg:flex-row justify-center lg:gap-5 max-lg:divide-y max-lg:divide-primary-01">
-        {(selected.downloads.length > 0
-          ? selected.downloads
-          : MOCKUP_DOWNLOADS
-        ).map(({ label, href }) => (
-          <a
-            key={label}
-            href={href ?? undefined}
-            download={href ? true : undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cursor-pointer underline py-3.75 lg:py-0 lg:h-full flex items-center justify-center btn-sm uppercase text-primary-00 hover:text-secondary-01 transition-colors duration-300 ease-in-out"
-          >
-            {label}
-          </a>
-        ))}
+        {(selected.downloads ?? MOCKUP_DOWNLOADS).map(({ label, href }) =>
+          href ? (
+            <a
+              key={label}
+              href={href}
+              download
+              target="_blank"
+              // nofollow: que los buscadores no bajen los archivos (pesan
+              // varios MB y consumen el tráfico del plan de Sanity).
+              rel="nofollow noopener noreferrer"
+              className="cursor-pointer underline py-3.75 lg:py-0 lg:h-full flex items-center justify-center btn-sm uppercase text-primary-00 hover:text-secondary-01 transition-colors duration-300 ease-in-out"
+            >
+              {label}
+            </a>
+          ) : (
+            <span
+              key={label}
+              aria-disabled="true"
+              className="underline py-3.75 lg:py-0 lg:h-full flex items-center justify-center btn-sm uppercase text-primary-00 opacity-30 cursor-default"
+            >
+              {label}
+            </span>
+          ),
+        )}
       </div>
     ),
   };
 
-  // Desktop: carrusel a la izquierda, el resto a la derecha. Si no hay fotos
-  // de muestra, el carrusel muestra la foto de catálogo.
   const desktopDetail = selected && (
     <div className="grid grid-cols-2 h-[calc(100dvh-6.25rem)]">
       <div className="border-r border-primary-00 relative flex flex-col">
@@ -216,7 +219,6 @@ const VariantsPanel = ({
     </div>
   );
 
-  // Mobile: todo en una columna. El carrusel solo aparece si hay fotos de muestra.
   const mobileDetail = selected && (
     <div>
       <div className="h-12.5 lg:h-21.75 border-b border-primary-00 lg:border-primary-01 flex items-center justify-center px-7.25">
@@ -241,14 +243,11 @@ const VariantsPanel = ({
 
   return (
     <>
-      {/* Solo desktop: en mobile se vuelve con el "atrás" del teléfono (elegir
-          una variante agrega una entrada al historial). */}
       <div className="hidden lg:flex w-full items-center px-3.75 lg:px-7.25 h-12.5 border-b border-primary-00">
         <Breadcrumbs items={breadcrumbs} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 lg:h-[calc(100dvh-6.25rem)] lg:overflow-hidden">
-        {/* Con una variante elegida, en mobile se ve directamente su detalle. */}
         <div className={selected ? "hidden lg:contents" : "contents"}>
           {children}
         </div>
@@ -257,8 +256,6 @@ const VariantsPanel = ({
           {selected ? (
             isMobile ? mobileDetail : desktopDetail
           ) : (
-            // Mobile: cada tarjeta mide lo que su contenido (imagen cuadrada).
-            // Desktop: 2 filas por pantalla.
             <div className="grid grid-cols-2 gap-px bg-primary-01 lg:auto-rows-[calc((100dvh-6.25rem-2px)/2)]">
               {variants.map((variant, index) => {
                 const { name, slug, catalogPhoto } = variant;
@@ -279,8 +276,6 @@ const VariantsPanel = ({
                   {hasTopCross(index, 2) && <GridCross />}
 
                   {isMobile ? (
-                    // Mobile: favoritos arriba a la derecha, la imagen y debajo
-                    // nombre, "Precio sugerido", precio X M2 y disponibilidad.
                     <VariantCardMobile
                       name={name}
                       image={catalogPhoto}
@@ -341,7 +336,6 @@ const VariantsPanel = ({
   );
 };
 
-// En desktop el panel tiene su propio scroll; en mobile es un bloque más de la página.
 const PanelScroll = ({ isMobile, children }) =>
   isMobile ? (
     <div>{children}</div>

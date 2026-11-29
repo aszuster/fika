@@ -53,7 +53,7 @@ const existing = new Set(
 const toWrite = replace ? docs : docs.filter((doc) => !existing.has(doc._id));
 
 const describe = (doc) =>
-  [doc.province, doc.city, doc.studio, doc.name, doc.title].filter(Boolean).join(" · ");
+  [doc.province, doc.city, doc.studio, doc.name, doc.title].filter(Boolean).join(" · ") || doc._id;
 for (const doc of docs) {
   const status = existing.has(doc._id) ? (replace ? "se pisa" : "ya existe (no se toca)") : "nuevo";
   console.log(`  ${describe(doc).padEnd(70)} ${status}`);

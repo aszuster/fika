@@ -106,13 +106,20 @@ export const variant = defineType({
         }),
       ],
     }),
+    // Descargas propias de la variante. El plano DWG es del producto.
     defineField({
-      name: "downloads",
-      title: "Descargas propias",
-      type: "array",
-      description:
-        "Solo si esta variante tiene archivos distintos (por ejemplo, su propia ficha). Vacío = usa las del producto.",
-      of: [defineArrayMember({ type: "download" })],
+      name: "sheetFile",
+      title: "Ficha",
+      type: "file",
+      description: "Vacío = el link se ve pero no se puede clickear.",
+      options: { accept: ".pdf" },
+    }),
+    defineField({
+      name: "skpFile",
+      title: "3D SKP",
+      type: "file",
+      description: "Modelo 3D de SketchUp. Vacío = el link se ve pero no se puede clickear.",
+      options: { accept: ".skp" },
     }),
   ],
   preview: {

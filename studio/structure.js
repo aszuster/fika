@@ -29,6 +29,16 @@ export const structure = (S) =>
               { field: "name", direction: "asc" },
             ]),
         ),
+      // Documento único: se abre directo, sin lista.
+      S.listItem()
+        .title("Muestras")
+        .id("muestrasSettings")
+        .child(
+          S.document()
+            .schemaType("muestrasSettings")
+            .documentId("muestrasSettings")
+            .title("Muestras"),
+        ),
       S.documentTypeListItem("siteDownload")
         .title("Descargas")
         .child(
