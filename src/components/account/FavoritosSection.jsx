@@ -2,6 +2,7 @@
 
 import { useState, Fragment, useTransition } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import Button from "@/components/buttons/Button";
 import { getFillerCount } from "@/components/grid/GridFillers";
 import AddToProjectPanel from "@/components/account/AddToProjectPanel";
@@ -27,6 +28,13 @@ const FavoritosSection = ({ favorites, projects, catalog }) => {
   const [isPending, startTransition] = useTransition();
   const [addToProjectFavorite, setAddToProjectFavorite] = useState(null);
   const [isAddPanelOpen, setIsAddPanelOpen] = useState(false);
+  // Mobile: favorito cuyo menú de opciones (los 3 puntitos) está abierto.
+  const [menuFavorite, setMenuFavorite] = useState(null);
+
+  const openAddToProject = (favorite) => {
+    setAddToProjectFavorite(favorite);
+    setIsAddPanelOpen(true);
+  };
 
   if (favorites.length === 0) {
     return (
@@ -88,6 +96,7 @@ const FavoritosSection = ({ favorites, projects, catalog }) => {
           const col = index % 3;
 
           const details = getProductDetails(product, variant);
+          const name = variant?.name ?? favorite.variant_slug;
 
           return (
             <div
@@ -96,13 +105,22 @@ const FavoritosSection = ({ favorites, projects, catalog }) => {
             >
               {row > 0 && col > 0 && <Cross position="top" />}
               {row === lastRow && col > 0 && <Cross position="bottom" />}
-              <div className="h-17.5 shrink-0 border-b border-primary-01 w-full flex flex-col items-center justify-center px-4">
-                <p className="hl-sm uppercase text-center">
-                  {variant?.name ?? favorite.variant_slug}
-                </p>
+              {/* Mobile: en vez de la barra de botones, el menú de los 3 puntitos. */}
+              <button
+                type="button"
+                onClick={() => setMenuFavorite({ favorite, name })}
+                aria-label={`Opciones de ${name}`}
+                className="lg:hidden absolute top-0 right-0 z-2 h-12.5 px-5 flex items-center gap-1 cursor-pointer"
+              >
+                {[0, 1, 2].map((dot) => (
+                  <span key={dot} className="size-1 rounded-full bg-primary-00" />
+                ))}
+              </button>
+              <div className="h-12.5 lg:h-17.5 shrink-0 border-b border-primary-01 w-full flex flex-col items-center justify-center px-14 lg:px-4">
+                <p className="hl-sm uppercase text-center">{name}</p>
               </div>
-              <div className="flex items-start">
-              <div className=" w-1/2 flex justify-center items-center p-5 lg:p-8.25 border-r border-primary-01">
+              <div className="flex flex-col lg:flex-row items-center lg:items-start">
+              <div className=" w-1/2 flex justify-center items-center p-5 lg:p-8.25 lg:border-r border-primary-01">
                 <div className="relative w-full aspect-198/185 lg:aspect-auto lg:h-46.25 lg:w-49.5 ">
                   <Image
                     src={variant?.catalogPhoto ?? product?.image}
@@ -113,7 +131,7 @@ const FavoritosSection = ({ favorites, projects, catalog }) => {
                   />
                 </div>
               </div>
-              <div className="h-auto grid grid-cols-2 w-1/2 gap-px bg-primary-01 border-b  border-primary-01">
+              <div className="h-auto grid grid-cols-2 w-full lg:w-1/2 gap-px bg-primary-01 border-t lg:border-t-0 lg:border-b border-primary-01">
                 {details.map(({ label, value }) => (
                   <Fragment key={label}>
                     <div className="h-auto bg-primary-03 px-2.5 py-1 ">
@@ -126,7 +144,7 @@ const FavoritosSection = ({ favorites, projects, catalog }) => {
                 ))}
               </div>
               </div>
-              <div className="flex mt-auto border-t border-primary-01">
+              <div className="hidden lg:flex mt-auto border-t border-primary-01">
                 <Button
                   copy="Quitar de favoritos"
                   variant="primary"
@@ -140,10 +158,7 @@ const FavoritosSection = ({ favorites, projects, catalog }) => {
                   copy="Agregar a proyecto"
                   variant="primary"
                   className="bg-primary-03! border-t border-primary-00! text-primary-00! hover:bg-primary-00! hover:text-primary-03!"
-                  onClick={() => {
-                    setAddToProjectFavorite(favorite);
-                    setIsAddPanelOpen(true);
-                  }}
+                  onClick={() => openAddToProject(favorite)}
                 />
               </div>
             </div>
@@ -171,6 +186,67 @@ const FavoritosSection = ({ favorites, projects, catalog }) => {
           ))}
         </div>
       </div>
+      {/* Mobile: menú de opciones del favorito, desde abajo y por encima de
+          todo (también del navbar), con el resto de la pantalla oscurecido. */}
+      <AnimatePresence>
+        {menuFavorite && (
+          <>
+            <motion.div
+              key="backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              onClick={() => setMenuFavorite(null)}
+              data-lenis-prevent
+              className="lg:hidden fixed inset-0 z-50 bg-primary-00/40"
+            />
+            <motion.div
+              key="sheet"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Opciones de ${menuFavorite.name}`}
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
+              data-lenis-prevent
+              className="lg:hidden fixed inset-x-0 bottom-0 z-50 bg-primary-03 border-t border-primary-00 pb-[env(safe-area-inset-bottom)]"
+            >
+              <p className="hl-xs text-[15px]! uppercase px-5 pt-3.5 pb-3 border-b border-primary-00 truncate">
+                {menuFavorite.name}
+              </p>
+              {[
+                {
+                  label: "Agregar a proyecto",
+                  onSelect: () => openAddToProject(menuFavorite.favorite),
+                },
+                {
+                  label: "Quitar de favoritos",
+                  disabled: isPending,
+                  onSelect: () =>
+                    startTransition(() =>
+                      removeFavorite(menuFavorite.favorite.id),
+                    ),
+                },
+              ].map(({ label, disabled, onSelect }) => (
+                <button
+                  key={label}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => {
+                    setMenuFavorite(null);
+                    onSelect();
+                  }}
+                  className="w-full h-12.5 border-b border-primary-01 last:border-b-0 flex items-center px-5 btn-sm uppercase cursor-pointer disabled:text-secondary-02 disabled:cursor-default"
+                >
+                  {label}
+                </button>
+              ))}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
       <AddToProjectPanel
         isOpen={isAddPanelOpen}
         favorite={addToProjectFavorite}
