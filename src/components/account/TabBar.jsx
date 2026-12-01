@@ -4,10 +4,6 @@ import { useEffect, useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Chevron from "@/svg/Chevron";
 
-// Mobile: en vez de los tabs, una barra con el nombre de la sección activa (o
-// mobileLabel, "Mi cuenta", si no hay ninguna) que al tocarla despliega las
-// secciones debajo. Los nombres van a 25px. La sección activa se marca con fondo
-// negro, igual que en el menú mobile del navbar.
 const TabMenu = ({ tabs, activeTab, onSelect, label }) => {
   const [isOpen, setIsOpen] = useState(false);
   const listId = useId();
@@ -30,7 +26,7 @@ const TabMenu = ({ tabs, activeTab, onSelect, label }) => {
   };
 
   return (
-    <div className="lg:hidden relative z-30 w-full h-12.5 border-b border-primary-00 bg-primary-03">
+    <div className="md:hidden relative z-30 w-full h-12.5 border-b border-primary-00 bg-primary-03">
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
@@ -51,7 +47,6 @@ const TabMenu = ({ tabs, activeTab, onSelect, label }) => {
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Tocar afuera cierra el menú. */}
             <div
               aria-hidden="true"
               className="fixed inset-0 -z-10"
@@ -100,8 +95,8 @@ const TabBar = ({
   fullWidth = true,
   mobileLabel,
 }) => {
-  const tabsRow = (
-    <div className={`${className} w-full h-full flex items-center justify-center gap-px border-x border-primary-00 bg-primary-00`}>
+  const renderTabsRow = (extraClassName = "") => (
+    <div className={`${className} ${extraClassName} w-full h-full flex items-center justify-center gap-px border-x border-primary-00 bg-primary-00`}>
       {tabs.map(({ key, label }) => (
         <div
           key={key}
@@ -123,19 +118,14 @@ const TabBar = ({
     </div>
   );
 
-  // fullWidth=false: la barra ya vive adentro de una columna angosta, así
-  // que no hace falta ese espacio vacío extra (PerfilSection).
   if (!fullWidth) {
     return (
       <div className="flex w-full h-12.5 border-b border-primary-00">
-        {tabsRow}
+        {renderTabsRow()}
       </div>
     );
   }
 
-  // fullWidth=true: la barra ocupa toda la página y deja libres los costados
-  // (AccountTabs, donde conviven con las grillas decorativas a los lados).
-  // Con mobileLabel, en mobile se reemplaza por el menú desplegable.
   return (
     <>
       {mobileLabel && (
@@ -147,10 +137,10 @@ const TabBar = ({
         />
       )}
       <div
-        className={`${mobileLabel ? "hidden lg:flex" : "flex"} w-full relative h-12.5 border-b border-primary-00`}
+        className={`${mobileLabel ? "hidden md:flex" : "flex"} w-full relative h-12.5 border-b border-primary-00`}
       >
         <div className="w-full"></div>
-        {tabsRow}
+        {renderTabsRow("md:w-1/2 md:shrink-0 xl:w-full xl:shrink")}
         <div className="w-full"></div>
       </div>
     </>

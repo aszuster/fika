@@ -77,7 +77,6 @@ export default function RegistroPage() {
     RULES,
   );
 
-  // Props comunes de cada campo de texto: valor, error y validación al salir.
   const fieldProps = (name) => ({
     id: name,
     value: form[name],
@@ -93,7 +92,6 @@ export default function RegistroPage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    // Enter en el paso 1 pasa al siguiente en vez de enviar.
     if (step === 1) {
       goToStep2();
       return;
@@ -134,8 +132,8 @@ export default function RegistroPage() {
 
   if (step === "done") {
     return (
-      <div className="flex min-h-[calc(100dvh-3.125rem)] lg:h-[calc(100dvh-3.125rem)] relative">
-        <div className="hidden lg:block w-full h-full relative">
+      <div className="flex min-h-[calc(100dvh-3.125rem)] md:h-[calc(100dvh-3.125rem)] relative">
+        <div className="hidden md:block w-full h-full relative">
           <div className="grid grid-cols-2 bg-primary-01 gap-px w-full h-full">
             <div className="bg-primary-03"></div>
             <div className="bg-primary-03"></div>
@@ -151,9 +149,9 @@ export default function RegistroPage() {
             </div>
           </div>
         </div>
-        <div className="bg-primary-03 lg:border-x border-primary-01 w-full flex items-center justify-center py-10 lg:py-0">
+        <div className="bg-primary-03 md:border-x border-primary-01 md:w-1/2 md:shrink-0 xl:w-full xl:shrink w-full flex items-center justify-center py-10 md:py-0">
           <div className="w-full h-full flex flex-col justify-between items-center text-center">
-            <div className="h-full flex flex-col justify-center px-5 py-15 lg:p-20">
+            <div className="h-full flex flex-col justify-center px-5 py-15 md:p-12 xl:p-20">
               <p className="hl-sm uppercase pb-6">Gracias por registrarte</p>
               {needsEmailConfirmation ? (
                 <p className="by-sm">
@@ -178,11 +176,11 @@ export default function RegistroPage() {
               copy="Ver productos"
               url="/"
               variant="tertiary"
-              className="mb-10 lg:mb-20"
+              className="mb-10 md:mb-20"
             />
           </div>
         </div>
-        <div className="hidden lg:block w-full h-full relative">
+        <div className="hidden md:block w-full h-full relative">
           <div className="grid grid-cols-2 bg-primary-01 gap-px w-full h-full">
             <div className="bg-primary-03"></div>
             <div className="bg-primary-03"></div>
@@ -203,8 +201,8 @@ export default function RegistroPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100dvh-3.125rem)] lg:h-[calc(100dvh-3.125rem)] relative">
-      <div className="hidden lg:block w-full h-full relative">
+    <div className="flex min-h-[calc(100dvh-3.125rem)] md:h-[calc(100dvh-3.125rem)] relative">
+      <div className="hidden md:block w-full h-full relative">
         <div className="grid grid-cols-2 bg-primary-01 gap-px w-full h-full">
           <div className="bg-primary-03"></div>
           <div className="bg-primary-03"></div>
@@ -220,7 +218,7 @@ export default function RegistroPage() {
           </div>
         </div>
       </div>
-      <div className="bg-primary-03 lg:border-x border-primary-01 w-full flex items-center justify-center py-10 lg:py-0">
+      <div className="bg-primary-03 md:border-x border-primary-01 md:w-1/2 md:shrink-0 xl:w-full xl:shrink w-full flex items-center justify-center py-10 md:py-0">
         <form noValidate onSubmit={handleSubmit} className="w-full flex flex-col">
           <div className="flex flex-col items-center px-5">
             <p className="hl-lg uppercase text-center max-w-105">
@@ -403,7 +401,7 @@ export default function RegistroPage() {
           </div>
         </form>
       </div>
-      <div className="hidden lg:block w-full h-full relative">
+      <div className="hidden md:block w-full h-full relative">
         <div className="grid grid-cols-2 bg-primary-01 gap-px w-full h-full">
           <div className="bg-primary-03"></div>
           <div className="bg-primary-03"></div>

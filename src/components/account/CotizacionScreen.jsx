@@ -12,10 +12,6 @@ import { getVariantPrice, isVariantAvailable } from "@/utils/variantMockup";
 import FieldError from "@/components/forms/FieldError";
 import { MESSAGES } from "@/utils/validation";
 
-// Final de cada fila: la columna del total y el lugar del botón Quitar/Agregar.
-// Se repite igual en el recuadro del total estimado para que los montos queden
-// en la misma columna. El botón ocupa siempre lo que mide la palabra más
-// ancha (copias invisibles superpuestas), así "Agregar" no corre el total.
 const TotalColumn = ({ total, action = null }) => (
   <div className="flex items-center gap-7.5 shrink-0">
     <div className="w-36 flex justify-center">{total}</div>
@@ -50,8 +46,6 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
     getQuantityError(quantities[item.id]),
   );
 
-  // Cantidades cuyo error ya se muestra: al salir del campo, o al pasar el
-  // mouse por "Pedir cotización" deshabilitado (para explicar por qué).
   const [touchedIds, setTouchedIds] = useState(new Set());
   const touchItem = (itemId) =>
     setTouchedIds((prev) =>
@@ -85,7 +79,6 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
   const setQuantity = (itemId, value) =>
     setQuantities((prev) => ({ ...prev, [itemId]: value }));
 
-  // Datos de cada fila (los usan la vista mobile y la de desktop).
   const getItemData = (item) => {
     const product = catalog[item.product_slug];
     const variantIndex =
@@ -122,14 +115,12 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
   };
 
   return (
-    // Mobile: pantalla completa (tapa también el navbar). Desktop: debajo del
-    // navbar.
     <div
       data-lenis-prevent
-      className="fixed inset-x-0 top-0 lg:top-12.5 bottom-0 z-50 bg-primary-03 flex flex-col"
+      className="fixed inset-x-0 top-0 xl:top-12.5 bottom-0 z-50 bg-primary-03 flex flex-col"
     >
       {/* ---------- Mobile ---------- */}
-      <div className="lg:hidden flex-1 min-h-0 flex flex-col">
+      <div className="xl:hidden flex-1 min-h-0 flex flex-col">
         <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center justify-between">
           <button
             type="button"
@@ -198,7 +189,6 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                     />
                   </div>
                 </div>
-                {/* M2 a completar y el total de la línea. */}
                 <div className="border-t border-primary-01 px-5 py-3 flex items-start justify-between gap-5">
                   <div className="flex flex-col">
                     <div className="flex items-center border-b border-primary-00">
@@ -251,10 +241,8 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
             asesor te contacta con la cotización final.
           </p>
         </div>
-        {/* En el celular no hay hover: tocar el botón deshabilitado (que deja
-            pasar el toque al contenedor) muestra qué cantidades faltan. */}
         <div
-          className="h-12.5 lg:h-16.25 shrink-0 border-t border-primary-00"
+          className="h-12.5 xl:h-16.25 shrink-0 border-t border-primary-00"
           onClick={() => hasMissingQuantity && touchAll()}
         >
           <Button
@@ -262,13 +250,13 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
             variant="primary"
             disabled={isPending || includedCount === 0 || hasMissingQuantity}
             onClick={handleRequest}
-            className="h-12.5 lg:h-16.25 disabled:pointer-events-none disabled:text-secondary-02!"
+            className="h-12.5 xl:h-16.25 disabled:pointer-events-none disabled:text-secondary-02!"
           />
         </div>
       </div>
 
       {/* ---------- Desktop ---------- */}
-      <div className="hidden lg:flex flex-1 min-h-0 flex-col">
+      <div className="hidden xl:flex flex-1 min-h-0 flex-col">
         <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center px-7.5">
           <button
             type="button"
@@ -321,8 +309,6 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                         {variant?.name ?? item.variant_slug}
                       </p>
                       <div className="flex w-full justify-between items-center pl-20">
-                        {/* Las dos versiones del tag, invisibles y superpuestas, hacen que
-                        la columna mida siempre lo del más ancho y no corra lo que sigue. */}
                         <div className="grid justify-items-start *:col-start-1 *:row-start-1">
                           <div className="invisible" aria-hidden="true">
                             <AvailabilityTag available />
@@ -360,13 +346,11 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                             className="by-sm w-38  bg-transparent py-1 outline-none text-right"
                           />
                           <span className="hl-xs text-primary-00">M2</span>
-                          {/* Debajo de la línea, sin mover el resto de la fila. */}
                           <FieldError
                             message={quantityError}
                             className="absolute top-full right-0 px-0! pb-0! pt-1 whitespace-nowrap"
                           />
                         </div>
-                        {/* Total de la línea: precio por la cantidad de M2. */}
                         <TotalColumn
                           total={
                             <p className="hl-xs whitespace-nowrap">
@@ -396,10 +380,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                 );
               })}
             </ScrollArea>
-
-            {/* Recuadro fijo debajo de la lista: no scrollea con los productos. */}
             <div className="shrink-0 border-t border-primary-00 flex items-center justify-between gap-7.5 pl-12.5 pr-10.75 py-12">
-              {/* TODO: texto provisorio, reemplazar por el definitivo. */}
               <p className="by-sm text-[14px]! leading-4! text-secondary-01 font-normal! max-w-100">
                 Sujeto a confirmación. <br />
                 Esto es una consulta, no una compra: <br />
@@ -428,7 +409,6 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
             </span>{" "}
             {includedCount === 1 ? "agregado" : "agregados"}
           </p>
-          {/* El botón deshabilitado no recibe eventos: el hover va en el contenedor. */}
           <div
             className="h-full"
             onMouseEnter={() => hasMissingQuantity && touchAll()}
@@ -445,11 +425,11 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
       </div>
 
       {sentNumber !== null && (
-        <div className="absolute inset-0 z-10 bg-primary-00/40 flex items-center justify-center lg:px-4">
+        <div className="absolute inset-0 z-10 bg-primary-00/40 flex items-center justify-center md:px-4">
           <div
             role="dialog"
             aria-modal="true"
-            className="bg-primary-03 h-full w-full lg:h-[70%] lg:w-[30%] flex flex-col items-center justify-between  py-12.5"
+            className="bg-primary-03 h-full w-full md:h-[70%] md:w-[60%] xl:w-[30%] flex flex-col items-center justify-between  py-12.5"
           >
             <p className="btn-sm text-primary-00">
               Solicitud #{String(sentNumber).padStart(2, "0")}

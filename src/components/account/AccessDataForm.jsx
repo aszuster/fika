@@ -70,8 +70,6 @@ const PasswordField = ({
 
 const AccessDataForm = () => {
   const [currentEmail, setCurrentEmail] = useState("");
-  // "email" | "password" | null — como un acordeón, solo uno puede estar
-  // abierto a la vez.
   const [openSection, setOpenSection] = useState(null);
   const [emailForm, setEmailForm] = useState(emptyEmailForm);
   const [emailSaving, setEmailSaving] = useState(false);
@@ -108,10 +106,6 @@ const AccessDataForm = () => {
       setCurrentEmail(data.user?.email ?? "");
     });
 
-    // Cuando se confirma el link de cambio de email (desde la casilla
-    // nueva, y la vieja si "Secure email change" está activo), Supabase
-    // actualiza la sesión y dispara este evento — recién ahí el email
-    // cambió de verdad.
     const { data: listener } = supabase.auth.onAuthStateChange(
       (event, session) => {
         if (event === "USER_UPDATED") {
@@ -196,8 +190,6 @@ const AccessDataForm = () => {
       return;
     }
 
-    // El email todavía no cambió — recién lo hace cuando se confirma el
-    // link (ver el listener de USER_UPDATED más arriba).
     setPopup({
       title: "Revisá tu email",
       message:
@@ -214,9 +206,6 @@ const AccessDataForm = () => {
     setPasswordSaving(true);
     const supabase = createClient();
 
-    // Supabase no pide la contraseña actual para updateUser() por defecto
-    // (ya hay sesión activa) — la validamos nosotros reautenticando con
-    // ella; si está mal, esto falla.
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email: currentEmail,
       password: passwordForm.currentPassword,
@@ -407,10 +396,10 @@ const AccessDataForm = () => {
       </div>
 
       {popup && (
-        <div data-lenis-prevent className="fixed inset-x-0 bottom-0 top-12.5 lg:top-0 z-50 bg-primary-00/40 flex items-center justify-center">
-          <div className="bg-primary-03 h-full lg:h-[70%] w-full lg:w-[30%] px-5 lg:px-0 flex flex-col items-center justify-between  py-12.5">
+        <div data-lenis-prevent className="fixed inset-x-0 bottom-0 top-12.5 md:top-0 z-50 bg-primary-00/40 flex items-center justify-center">
+          <div className="bg-primary-03 h-full md:h-[70%] w-full md:w-[60%] xl:w-[30%] px-5 md:px-0 flex flex-col items-center justify-between  py-12.5">
             <div className="flex flex-col justify-center h-full max-w-74 gap-5.5">
-            <p className="hl-sm max-lg:text-[1.5625rem]! max-lg:leading-8.25! uppercase text-center">{popup.title}</p>
+            <p className="hl-sm max-md:text-[1.5625rem]! max-md:leading-8.25! uppercase text-center">{popup.title}</p>
             <p className="by-sm text-secondary-02 text-center">{popup.message}</p>
             </div>
             <Button

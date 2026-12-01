@@ -27,8 +27,6 @@ export default function RecuperarContrasenaPage() {
       redirectTo: `${window.location.origin}/restablecer-contrasena`,
     });
 
-    // Siempre mostramos el mismo mensaje, exista o no esa cuenta, para no
-    // revelar qué emails están registrados.
     setLoading(false);
     setSent(true);
   };
@@ -53,8 +51,8 @@ export default function RecuperarContrasenaPage() {
   }
 
   return (
-    <div className="flex h-[calc(100dvh-3.125rem)]  relative">
-      <div className="w-full h-full relative">
+    <div className="flex min-h-[calc(100dvh-3.125rem)] md:h-[calc(100dvh-3.125rem)] relative">
+      <div className="hidden md:block w-full h-full relative">
         <div className="grid grid-cols-2 bg-primary-01 gap-px w-full h-full">
           <div className="bg-primary-03"></div>
           <div className="bg-primary-03"></div>
@@ -70,11 +68,11 @@ export default function RecuperarContrasenaPage() {
           </div>
         </div>
       </div>
-      <div className="bg-primary-03 h-full  w-full border-x border-primary-01 relative">
-        <form noValidate onSubmit={handleSubmit} className="w-full flex flex-col h-full ">
-          <div className="h-full w-full flex flex-col justify-between">
-            <div className="w-full h-full flex justify-center items-center">
-              <div className="w-full flex flex-col items-center">
+      <div className="bg-primary-03 w-full flex flex-col md:border-x border-primary-01 md:w-1/2 md:shrink-0 xl:w-full xl:shrink relative">
+        <form noValidate onSubmit={handleSubmit} className="w-full flex-1 flex flex-col">
+          <div className="flex-1 w-full flex flex-col justify-between">
+            <div className="w-full flex-1 flex justify-center items-center px-5 py-12 md:px-0 md:py-0">
+              <div className="w-full flex flex-col items-center gap-6.25 md:gap-0">
                 <p className="hl-md uppercase text-center max-w-98.75">
                   Recuperar contraseña
                 </p>
@@ -101,7 +99,7 @@ export default function RecuperarContrasenaPage() {
               </div>
             </div>
           </div>
-          <div className="h-full w-full flex flex-col justify-between">
+          <div className="flex-1 w-full flex flex-col justify-between">
             <Button
             className="border-x-0!"
               copy={loading ? "Enviando..." : "Enviar instrucciones"}
@@ -110,7 +108,7 @@ export default function RecuperarContrasenaPage() {
               disabled={loading || !isValid}
             />
 
-            <p className="by-sm text-center pb-20.75">
+            <p className="by-sm text-center pt-12 pb-12 md:pt-0 md:pb-20.75">
               <Link
                 href="/ingresar"
                 className="underline btn-sm hover:text-secondary-01 transition-all"
@@ -121,7 +119,7 @@ export default function RecuperarContrasenaPage() {
           </div>
         </form>
       </div>
-      <div className="w-full h-full relative">
+      <div className="hidden md:block w-full h-full relative">
         <div className="grid grid-cols-2 bg-primary-01 gap-px w-full h-full">
           <div className="bg-primary-03"></div>
           <div className="bg-primary-03"></div>
