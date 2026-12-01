@@ -20,16 +20,19 @@ import Search from "@/svg/Search";
 import Filter from "@/svg/Filter";
 import { useIntroPlaying } from "@/utils/intro";
 import { useLenis } from "@/utils/lenis";
-import useIsMobile from "@/hooks/useIsMobile";
+import useScreen from "@/hooks/useScreen";
 
-// En mobile la grilla es siempre de 2 columnas; las vistas son solo de desktop.
+// En mobile la grilla es siempre de 2 columnas y en tablet de 3; las vistas
+// (el zoom de la grilla) son solo de desktop.
 const MOBILE_COLS = 2;
+const TABLET_COLS = 3;
+const TABLET_ROWS = 3;
 
 const grids = {
-  3: "lg:grid-cols-3",
-  4: "lg:grid-cols-4",
-  5: "lg:grid-cols-5",
-  6: "lg:grid-cols-6",
+  3: "xl:grid-cols-3",
+  4: "xl:grid-cols-4",
+  5: "xl:grid-cols-5",
+  6: "xl:grid-cols-6",
 };
 
 
@@ -43,8 +46,8 @@ const titles = {
 };
 
 const autoRaws = {
-  2: "lg:auto-rows-[calc((100dvh-6.25rem-2px)/2)]",
-  3: "lg:auto-rows-[calc((100dvh-6.25rem-2px)/3)]",
+  2: "xl:auto-rows-[calc((100dvh-6.25rem-2px)/2)]",
+  3: "xl:auto-rows-[calc((100dvh-6.25rem-2px)/3)]",
 };
 
 const emptyFilters = {
@@ -142,12 +145,12 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [appliedFilters, setAppliedFilters] = useState(initialFilters);
   const [searchQuery, setSearchQuery] = useState(savedView?.searchQuery ?? "");
-  const isMobile = useIsMobile();
+  const { isMobile, isTablet } = useScreen();
   // Columnas reales en pantalla (las usan las cruces y los rellenos de la grilla).
-  const cols = isMobile ? MOBILE_COLS : desktopCols;
-  const imageSizes = `(max-width: 1023px) ${Math.ceil(100 / MOBILE_COLS)}vw, ${Math.ceil(100 / desktopCols)}vw`;
+  const cols = isMobile ? MOBILE_COLS : isTablet ? TABLET_COLS : desktopCols;
+  const imageSizes = `(max-width: 767px) ${Math.ceil(100 / MOBILE_COLS)}vw, (max-width: 1279px) ${Math.ceil(100 / TABLET_COLS)}vw, ${Math.ceil(100 / desktopCols)}vw`;
   const desktopVisibleRows = desktopCols === 6 ? 3 : 2;
-  const visibleRows = isMobile ? 2 : desktopVisibleRows;
+  const visibleRows = isMobile ? 2 : isTablet ? TABLET_ROWS : desktopVisibleRows;
   const lenis = useLenis();
   const isIntroPlaying = useIntroPlaying();
   const { isLoggedIn, isFavorited, toggleFavorite } = useFavorites();
@@ -184,20 +187,20 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
   return (
     <div className="bg-primary-03 h-[calc(100%-3.125rem)]">
       <div data-catalog-toolbar className="sticky top-12.5 z-20 w-full bg-primary-03">
-        <div className="flex  w-full justify-between items-center px-3.75 lg:px-7.25  h-12.5 border-b border-primary-00">
-          <div className="flex flex-row-reverse lg:flex-row  items-center gap-7.25 h-full min-w-0 flex-1 lg:flex-none">
+        <div className="flex  w-full justify-between items-center px-3.75 md:px-7.25  h-12.5 border-b border-primary-00">
+          <div className="flex flex-row-reverse md:flex-row  items-center gap-7.25 h-full min-w-0 flex-1 md:flex-none">
             <div className="shrink-0">
               <Button
                 copy={
                   <>
                     {/* Mobile: ícono (con la cantidad de filtros aplicados). */}
-                    <span className="lg:hidden flex items-center gap-1.5">
+                    <span className="md:hidden flex items-center gap-1.5">
                       <Filter />
                       <span className="sr-only">Filtros</span>
                       {appliedFiltersCount > 0 && `(${appliedFiltersCount})`}
                     </span>
-                    {/* Desktop: texto. */}
-                    <span className="hidden lg:inline">
+                    {/* Tablet y desktop: texto. */}
+                    <span className="hidden md:inline">
                       {appliedFiltersCount > 0
                         ? `Filtros (${appliedFiltersCount})`
                         : "Filtros"}
@@ -209,7 +212,7 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
                 onClick={() => setIsFiltersOpen((open) => !open)}
               />
             </div>
-            <div className="lg:border-l border-primary-00 lg:pl-7.25 h-full flex items-center min-w-0 flex-1 lg:flex-none">
+            <div className="md:border-l border-primary-00 md:pl-7.25 h-full flex items-center min-w-0 flex-1 md:flex-none">
               <Search />
               <input
                 type="text"
@@ -217,12 +220,13 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="¿Qué estás buscando?"
                 aria-label="Buscar productos"
-                className="by-sm w-full min-w-0 lg:w-56 bg-transparent outline-none placeholder:text-transparent lg:placeholder:text-primary-00 pl-2.5"
+                className="by-sm w-full min-w-0 md:w-56 bg-transparent outline-none placeholder:text-transparent md:placeholder:text-primary-00 pl-2.5"
               />
             </div>
           </div>
 
-          <div className="hidden lg:flex h-full items-center gap-8  pl-7.25">
+          {/* Solo desktop: en tablet la grilla es siempre de 3 columnas. */}
+          <div className="hidden xl:flex h-full items-center gap-8  pl-7.25">
             {/* Testing de cambio de tipografía a más chico en 12px */}
             <p className="font-mono text-[14px] uppercase">Vista</p>
             <input
@@ -261,7 +265,7 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
 
       <div>
         <div
-          className={`grid grid-cols-2 ${showsVariants ? "" : "auto-rows-47"} ${grids[desktopCols]} ${autoRaws[desktopVisibleRows]} gap-px bg-primary-01`}
+          className={`grid grid-cols-2 md:grid-cols-3 ${showsVariants ? "md:auto-rows-[calc(100vw/3+7rem)]" : "auto-rows-47 md:auto-rows-[calc(100vw/3+4rem)]"} ${grids[desktopCols]} ${autoRaws[desktopVisibleRows]} gap-px bg-primary-01`}
         >
           {gridItems.map(({ key, href, title, subtitle, image: src, hoverImage, productSlug, variantSlug, price, variant, variantIndex }, index) => {
             const isVariant = Boolean(variantSlug);
@@ -299,8 +303,8 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
                   />
                 ) : (
                 <>
-                <div className={`${isMobile ? "h-12.5" : cols === 6 ? "h-16.25" : "h-21.75"} relative shrink-0 border-b border-primary-01 w-full flex items-center justify-center`}>
-                  <p className={` ${isVariant || isMobile ? "hl-xs max-w-50 text-center 2xl:max-w-100" : titles[cols]} ${isMobile && isVariant ? "pr-12.5 pl-2" : "px-2"} hl-sm uppercase `}>{title} {subtitle}</p>
+                <div className={`${isMobile ? "h-12.5" : isTablet || cols === 6 ? "h-16.25" : "h-21.75"} relative shrink-0 border-b border-primary-01 w-full flex items-center justify-center`}>
+                  <p className={` ${isVariant || isMobile ? "hl-xs max-w-50 text-center 2xl:max-w-100" : isTablet ? "hl-sm" : titles[cols]} ${isMobile && isVariant ? "pr-12.5 pl-2" : "px-2"} hl-sm uppercase `}>{title} {subtitle}</p>
                                 {isVariant && (
                 <FavoriteButton
                   isFavorited={isFavorited(productSlug, variantSlug)}
@@ -309,11 +313,11 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
                       ? toggleFavorite(productSlug, variantSlug)
                       : setIsFavoritesModalOpen(true)
                   }
-                  className="absolute px-4 lg:px-8.25 right-0 h-full border-l border-primary-00"
+                  className="absolute px-4 md:px-5 xl:px-8.25 right-0 h-full border-l border-primary-00"
                 />
               )}
                 </div>
-                <div className="min-h-0 w-full flex-1 p-5 lg:p-12">
+                <div className="min-h-0 w-full flex-1 p-5 md:p-8 xl:p-12">
                   <div className="relative h-full w-full">
                     <Image
                       src={src}

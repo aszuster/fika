@@ -85,9 +85,9 @@ const HalfGrid = ({ cols, rows, dashedRows }) => (
 export default function FormatChooser({ formats }) {
   return (
     // En mobile los formatos van uno debajo del otro (una fila cada uno);
-    // en desktop, uno al lado del otro.
+    // en tablet y desktop, uno al lado del otro.
     <div
-      className="fixed inset-0 z-46 bg-primary-00 grid gap-px grid-cols-1 grid-rows-[repeat(var(--format-count),minmax(0,1fr))] lg:grid-rows-1 lg:grid-cols-[repeat(var(--format-count),minmax(0,1fr))]"
+      className="fixed inset-0 z-46 bg-primary-00 grid gap-px grid-cols-1 grid-rows-[repeat(var(--format-count),minmax(0,1fr))] md:grid-rows-1 md:grid-cols-[repeat(var(--format-count),minmax(0,1fr))]"
       style={{ "--format-count": formats.length }}
     >
       <RememberFormatChooser cookieName={FORMAT_CHOOSER_SEEN_COOKIE} />
@@ -97,11 +97,11 @@ export default function FormatChooser({ formats }) {
         href={`/?formato=${ALL_FORMATS_PARAM}`}
         replace
         aria-label="Cerrar"
-        className="lg:hidden absolute top-0 right-0 z-20 flex items-center bg-primary-03 p-4"
+        className="md:hidden absolute top-0 right-0 z-20 flex items-center bg-primary-03 p-4"
       >
         <Close />
       </Link>
-      <div className="hidden absolute top-0 right-0 z-20 lg:flex items-center bg-primary-03 p-7.25">
+      <div className="hidden absolute top-0 right-0 z-20 md:flex items-center bg-primary-03 p-7.25">
         <Button copy="Cerrar" url={`/?formato=${ALL_FORMATS_PARAM}`} variant="tertiary" className="text-[15px]!" replace />
       </div>
       {formats.map(({ label, note }, formatIndex) => {
@@ -130,7 +130,7 @@ export default function FormatChooser({ formats }) {
                 no hay línea vertical entre formatos, así que no hay cruce. */}
             <div className="relative z-5 h-px shrink-0 bg-primary-00">
               {formatIndex > 0 && (
-                <div className="hidden lg:contents">
+                <div className="hidden md:contents">
                   <GridCross />
                 </div>
               )}

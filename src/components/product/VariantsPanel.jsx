@@ -12,7 +12,7 @@ import FavoriteButton from "@/components/product/FavoriteButton";
 import VariantCardMobile from "@/components/product/VariantCardMobile";
 import FavoritesLoginModal from "@/components/modals/FavoritesLoginModal";
 import useFavorites from "@/hooks/useFavorites";
-import useIsMobile from "@/hooks/useIsMobile";
+import useScreen from "@/hooks/useScreen";
 import ScrollArea from "@/components/scrollbar/ScrollArea";
 import AvailabilityTag from "@/components/product/AvailabilityTag";
 import { priceFormatter } from "@/utils/price";
@@ -39,9 +39,9 @@ const MOCKUP_DOWNLOADS = [
 
 const PriceAndAvailability = ({ variant, index, className = "" }) => (
   <div
-    className={`flex gap-2 justify-between items-end lg:items-center w-full ${className}`}
+    className={`flex gap-2 justify-between items-end md:items-center w-full ${className}`}
   >
-    <div className="w-full flex flex-col lg:flex-row lg:flex-wrap justify-start gap-x-2">
+    <div className="w-full flex flex-col md:flex-row md:flex-wrap justify-start gap-x-2">
       <p className="btn-sm text-secondary-02">Precio sugerido</p>
       <div className="flex flex-row gap-x-2">
       <p className="btn-sm text-[15px]!">{priceFormatter.format(getVariantPrice(variant))}</p>
@@ -61,7 +61,10 @@ const VariantsPanel = ({
   mobileFooter = null,
   children,
 }) => {
-  const isMobile = useIsMobile();
+  // Mobile: tarjetas de variante de mobile. Tablet: tarjetas de desktop en 3
+  // columnas, pero la página apilada como en mobile (sin scroll propio).
+  const { isMobile, isTablet, isDesktop } = useScreen();
+  const variantCols = isTablet ? 3 : 2;
   const foundIndex = variants.findIndex(
     ({ slug }) => slug === selectedVariantSlug,
   );
@@ -88,7 +91,7 @@ const VariantsPanel = ({
 
   const detail = selected && {
     nav: (
-      <div className="relative h-12.5 lg:h-20 shrink-0 border-b border-primary-01 flex items-center justify-end px-6.5">
+      <div className="relative h-12.5 md:h-16.25 xl:h-20 shrink-0 border-b border-primary-01 flex items-center justify-end px-6.5">
         <div className="absolute inset-0 px-16 flex items-center justify-center">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
@@ -114,7 +117,7 @@ const VariantsPanel = ({
     info: (
       <div className="relative h-auto w-full shrink-0  flex flex-col items-center">
         <div className="h-full w-full flex justify-center items-center py-12">
-          <div className="relative w-40 h-40 lg:h-full 2xl:h-60 2xl:w-61.25 ">
+          <div className="relative w-40 h-40 md:w-60 md:h-60 xl:w-40 xl:h-full 2xl:h-60 2xl:w-61.25 ">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={selectedIndex}
@@ -128,7 +131,7 @@ const VariantsPanel = ({
                   src={selected.catalogPhoto}
                   alt=""
                   fill
-                  sizes="(max-width: 1023px) 160px, 25vw"
+                  sizes="(max-width: 767px) 160px, (max-width: 1279px) 240px, 25vw"
                   className="object-contain"
                 />
               </motion.div>
@@ -138,23 +141,23 @@ const VariantsPanel = ({
         <PriceAndAvailability
           variant={selected}
           index={selectedIndex}
-          className="px-7.25 lg:px-7.5 pb-6.25"
+          className="px-7.25 md:px-7.5 pb-6.25"
         />
       </div>
     ),
 
     technicalSheet: (
       <div className=" border-t border-primary-00">
-        <div className="h-12.5 flex justify-center items-center border-b border-primary-00 lg:border-primary-01">
+        <div className="h-12.5 flex justify-center items-center border-b border-primary-00 xl:border-primary-01">
           <p className="hl-xs uppercase">Ficha técnica</p>
         </div>
         <div className="grid grid-cols-2 gap-px bg-primary-01 border-b border-primary-01">
           {getProductDetails(specs, selected).map(({ label, value }) => (
             <Fragment key={label}>
-              <div className="pl-3.75 lg:pl-9.75 py-1 lg:py-0.5 flex items-center bg-primary-03">
+              <div className="pl-3.75 md:pl-7.5 xl:pl-9.75 py-1 xl:py-0.5 flex items-center bg-primary-03">
                 <p className="text-secondary-01 by-sm">{label}</p>
               </div>
-              <div className="pl-3.75 lg:pl-9.75 flex items-center bg-primary-03">
+              <div className="pl-3.75 md:pl-7.5 xl:pl-9.75 flex items-center bg-primary-03">
                 <p className="by-sm">{value}</p>
               </div>
             </Fragment>
@@ -164,7 +167,7 @@ const VariantsPanel = ({
     ),
 
     downloads: (
-      <div className="lg:mt-auto w-full lg:h-16.25 shrink-0 border-t border-primary-00 flex flex-col lg:flex-row justify-center lg:gap-5 max-lg:divide-y max-lg:divide-primary-01">
+      <div className="xl:mt-auto w-full md:h-16.25 shrink-0 border-t border-primary-00 flex flex-col md:flex-row justify-center md:gap-5 max-md:divide-y max-md:divide-primary-01">
         {(selected.downloads ?? MOCKUP_DOWNLOADS).map(({ label, href }) =>
           href ? (
             <a
@@ -175,7 +178,7 @@ const VariantsPanel = ({
               // nofollow: que los buscadores no bajen los archivos (pesan
               // varios MB y consumen el tráfico del plan de Sanity).
               rel="nofollow noopener noreferrer"
-              className="cursor-pointer underline py-3.75 lg:py-0 lg:h-full flex items-center justify-center btn-sm uppercase text-primary-00 hover:text-secondary-01 transition-colors duration-300 ease-in-out"
+              className="cursor-pointer underline py-3.75 md:py-0 md:h-full flex items-center justify-center btn-sm uppercase text-primary-00 hover:text-secondary-01 transition-colors duration-300 ease-in-out"
             >
               {label}
             </a>
@@ -183,7 +186,7 @@ const VariantsPanel = ({
             <span
               key={label}
               aria-disabled="true"
-              className="underline py-3.75 lg:py-0 lg:h-full flex items-center justify-center btn-sm uppercase text-primary-00 opacity-30 cursor-default"
+              className="underline py-3.75 md:py-0 md:h-full flex items-center justify-center btn-sm uppercase text-primary-00 opacity-30 cursor-default"
             >
               {label}
             </span>
@@ -221,12 +224,12 @@ const VariantsPanel = ({
 
   const mobileDetail = selected && (
     <div>
-      <div className="h-12.5 lg:h-21.75 border-b border-primary-00 lg:border-primary-01 flex items-center justify-center px-7.25">
+      <div className="h-12.5 md:h-16.25 border-b border-primary-00 flex items-center justify-center px-7.25">
         <p className="hl-lg uppercase text-center">{productTitle}</p>
       </div>
       {detail.nav}
       {selected.samplePhotos.length > 0 && (
-        <div className="h-[100vw] max-h-[70dvh] border-b border-primary-01">
+        <div className="h-[100vw] max-h-[70dvh] md:h-[70vw] md:max-h-[60dvh] border-b border-primary-01">
           <Carousel
             key={selectedIndex}
             images={selected.samplePhotos}
@@ -243,20 +246,20 @@ const VariantsPanel = ({
 
   return (
     <>
-      <div className="hidden lg:flex w-full items-center px-3.75 lg:px-7.25 h-12.5 border-b border-primary-00">
+      <div className="hidden md:flex w-full items-center px-7.25 h-12.5 border-b border-primary-00">
         <Breadcrumbs items={breadcrumbs} />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 lg:h-[calc(100dvh-6.25rem)] lg:overflow-hidden">
-        <div className={selected ? "hidden lg:contents" : "contents"}>
+      <div className="grid grid-cols-1 xl:grid-cols-3 xl:h-[calc(100dvh-6.25rem)] xl:overflow-hidden">
+        <div className={selected ? "hidden xl:contents" : "contents"}>
           {children}
         </div>
 
-        <PanelScroll isMobile={isMobile}>
+        <PanelScroll isDesktop={isDesktop}>
           {selected ? (
-            isMobile ? mobileDetail : desktopDetail
+            isDesktop ? desktopDetail : mobileDetail
           ) : (
-            <div className="grid grid-cols-2 gap-px bg-primary-01 lg:auto-rows-[calc((100dvh-6.25rem-2px)/2)]">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-2 gap-px bg-primary-01 md:auto-rows-[calc(100vw/3+7rem)] xl:auto-rows-[calc((100dvh-6.25rem-2px)/2)]">
               {variants.map((variant, index) => {
                 const { name, slug, catalogPhoto } = variant;
                 return (
@@ -273,7 +276,7 @@ const VariantsPanel = ({
                   }}
                   className="relative flex h-full flex-col bg-primary-03 cursor-pointer group hover:text-primary-00 hover:bg-[#EFEFEF] transition-all duration-300 ease-in-out text-left"
                 >
-                  {hasTopCross(index, 2) && <GridCross />}
+                  {hasTopCross(index, variantCols) && <GridCross />}
 
                   {isMobile ? (
                     <VariantCardMobile
@@ -286,25 +289,25 @@ const VariantsPanel = ({
                     />
                   ) : (
                   <>
-                  <div className="h-15 lg:h-21.75 relative shrink-0 border-b border-primary-01 w-full flex items-center justify-center">
+                  <div className="h-15 md:h-16.25 xl:h-21.75 relative shrink-0 border-b border-primary-01 w-full flex items-center justify-center">
                     <p
-                      className={`${isMobile ? "hl-xs" : "hl-sm"} pl-2 pr-12.5 lg:px-0 uppercase max-w-50 text-center 2xl:max-w-100`}
+                      className={`${isMobile ? "hl-xs" : "hl-sm"} pl-2 pr-12.5 md:px-12.5 xl:px-0 uppercase max-w-50 text-center 2xl:max-w-100`}
                     >
                       {name}
                     </p>
                     <FavoriteButton
                       isFavorited={isFavorited(productSlug, slug)}
                       onToggle={() => handleFavorite(slug)}
-                      className="absolute px-4 lg:px-8.25 right-0 h-full"
+                      className="absolute px-4 md:px-5 xl:px-8.25 right-0 h-full"
                     />
                   </div>
-                  <div className="min-h-0 w-full flex-1 p-5 lg:p-8">
+                  <div className="min-h-0 w-full flex-1 p-5 md:p-8">
                     <div className="relative h-full w-full">
                       <Image
                         src={catalogPhoto}
                         alt=""
                         fill
-                        sizes="(max-width: 1023px) 50vw, 25vw"
+                        sizes="(max-width: 767px) 50vw, (max-width: 1279px) 34vw, 25vw"
                         className="object-contain"
                       />
                     </div>
@@ -313,7 +316,7 @@ const VariantsPanel = ({
                   <PriceAndAvailability
                     variant={variant}
                     index={index}
-                    className="py-3 lg:h-8 lg:py-7 shrink-0 px-3 lg:px-7.5 "
+                    className="py-3 md:h-8 md:py-7 shrink-0 px-3 md:px-5 xl:px-7.5 "
                   />
                   {/* )} */}
                   </>
@@ -321,7 +324,12 @@ const VariantsPanel = ({
                 </div>
                 );
               })}
-              <GridFillers items={variants} cols={2} minRows={2} crosses />
+              <GridFillers
+                items={variants}
+                cols={variantCols}
+                minRows={isTablet ? 1 : 2}
+                crosses
+              />
             </div>
           )}
           {mobileFooter}
@@ -336,8 +344,9 @@ const VariantsPanel = ({
   );
 };
 
-const PanelScroll = ({ isMobile, children }) =>
-  isMobile ? (
+// Solo en desktop el panel tiene scroll propio; en mobile y tablet scrollea la página.
+const PanelScroll = ({ isDesktop, children }) =>
+  !isDesktop ? (
     <div>{children}</div>
   ) : (
     <ScrollArea className="col-span-2" lenisOptions={{ orientation: "vertical" }}>
