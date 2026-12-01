@@ -31,7 +31,6 @@ function FilterSection({
   onToggle,
   renderItem,
 }) {
-  // En mobile cada categoría es un acordeón de una columna; en tablet y desktop, una grilla de 2.
   const { isMobile } = useScreen();
   const [isExpanded, setIsExpanded] = useState(false);
   const contentId = useId();
@@ -81,7 +80,6 @@ function FilterSection({
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="flex"
           >
-            {/* currentColor: el chevron toma el color del texto y transiciona con él. */}
             <Chevron color="currentColor" />
           </motion.span>
         </button>

@@ -97,9 +97,6 @@ export const MaterialBoxList = ({ chips, onRemove, readOnly = false }) => {
   );
 };
 
-// Panel lateral con los chips elegidos. Va entre el navbar y la barra inferior
-// de la página (que queda visible para poder cerrarlo con "Seguir editando").
-// En mobile tapa también el navbar, para tener más lugar.
 const MaterialBoxPanel = ({ isOpen, chips, onRemove, onClose }) => {
   return (
     <>

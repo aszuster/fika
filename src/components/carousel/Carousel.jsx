@@ -10,8 +10,6 @@ const SWIPE_VELOCITY = 500;
 
 const slideTransition = { duration: 0.35, ease: "easeInOut" };
 
-// dotsClassName: posición de los puntitos; por defecto la de la ficha de
-// producto, debajo del carrusel.
 const Carousel = ({
   images,
   sizes = "25vw",

@@ -12,7 +12,6 @@ import {
   MUESTRAS_SELECCION_KEY,
 } from "@/data/muestras";
 
-// sessionStorage no avisa cambios en la misma pestaña: alcanza con leerlo.
 const subscribe = () => () => {};
 const getOrderSnapshot = () => {
   try {
@@ -21,7 +20,6 @@ const getOrderSnapshot = () => {
     return null;
   }
 };
-// En el servidor no hay pedido: el modal aparece al hidratar.
 const getServerSnapshot = () => undefined;
 
 const dateFormatter = new Intl.DateTimeFormat("es-AR", {
@@ -35,7 +33,6 @@ export default function PedidoEnviado() {
   const lenis = useLenis();
   const titleId = useId();
 
-  // undefined: todavía en el servidor. null: no hay pedido guardado.
   const rawOrder = useSyncExternalStore(
     subscribe,
     getOrderSnapshot,
@@ -48,8 +45,6 @@ export default function PedidoEnviado() {
 
   const backToMuestras = useCallback(() => router.push("/muestras"), [router]);
 
-  // El pedido ya se envió: uno nuevo arranca con la selección y el
-  // formulario vacíos.
   useEffect(() => {
     try {
       sessionStorage.removeItem(MUESTRAS_CONTACTO_KEY);
@@ -57,7 +52,6 @@ export default function PedidoEnviado() {
     } catch {}
   }, []);
 
-  // Si se entra sin haber hecho un pedido, no hay nada que confirmar.
   useEffect(() => {
     if (rawOrder === null) router.replace("/muestras");
   }, [rawOrder, router]);
@@ -121,8 +115,10 @@ export default function PedidoEnviado() {
               <p className="by-sm text-secondary-01 font-normal! max-w-70 md:max-w-80 mx-auto pt-5">
                 ¡Gracias por contactarte con nosotros!
                 <br />
-                Tu pedido está siendo procesado. <br/> Te enviamos el detalle por mail. <br/>
-Nos comunicaremos con vos a la brevedad para contarte los próximos pasos.
+                Tu pedido está siendo procesado. <br /> Te enviamos el detalle
+                por mail. <br />
+                Nos comunicaremos con vos a la brevedad para contarte los
+                próximos pasos.
               </p>
             </div>
 

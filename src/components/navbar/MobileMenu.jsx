@@ -6,7 +6,6 @@ import { useLenis } from "@/utils/lenis";
 import { MOBILE_QUERY } from "@/hooks/useIsMobile";
 import Close from "@/svg/Close";
 
-// Botón "Menu" que, con el menú abierto, se cambia por una cruz para cerrarlo.
 export const MenuToggle = ({ isOpen, onClick }) => (
   <button
     type="button"
@@ -31,7 +30,6 @@ export const MenuToggle = ({ isOpen, onClick }) => (
   </button>
 );
 
-// Panel de pantalla completa que baja debajo de la navbar (solo mobile).
 const MobileMenu = ({ isOpen, onClose, items, pathname, isLoggedIn }) => {
   const lenis = useLenis();
 
@@ -44,7 +42,6 @@ const MobileMenu = ({ isOpen, onClose, items, pathname, isLoggedIn }) => {
     };
     window.addEventListener("keydown", handleKeyDown);
 
-    // Si se agranda la pantalla a desktop, el menú se cierra solo.
     const mobile = window.matchMedia(MOBILE_QUERY);
     const handleResize = (event) => !event.matches && onClose();
     mobile.addEventListener("change", handleResize);
@@ -62,8 +59,6 @@ const MobileMenu = ({ isOpen, onClose, items, pathname, isLoggedIn }) => {
       : { label: "Iniciar sesión", url: "/ingresar" },
   ];
 
-  // Contenido de cada ítem (el <li> lo pone quien lo usa). textSize: tamaño
-  // de la tipografía, por si un ítem necesita otro distinto al de las secciones.
   const renderLink = (
     { label, url, isActive, disabled },
     { textSize = "text-[25px]" } = {},
@@ -83,7 +78,6 @@ const MobileMenu = ({ isOpen, onClose, items, pathname, isLoggedIn }) => {
 
     const active = isActive ? isActive(pathname) : pathname === url;
 
-    // La sección en la que estamos se marca con fondo negro y texto blanco.
     return (
       <Link
         href={url}
@@ -108,7 +102,7 @@ const MobileMenu = ({ isOpen, onClose, items, pathname, isLoggedIn }) => {
           animate={{ clipPath: "inset(0 0 0% 0)" }}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-          className="lg:hidden fixed top-12.5 inset-x-0 h-[calc(100dvh-3.125rem)] overflow-y-auto overscroll-contain bg-primary-03 pb-[env(safe-area-inset-bottom)] flex flex-col justify-between"
+          className="xl:hidden fixed top-12.5 inset-x-0 h-[calc(100dvh-3.125rem)] overflow-y-auto overscroll-contain bg-primary-03 pb-[env(safe-area-inset-bottom)] flex flex-col justify-between"
         >
           <motion.ul
             initial="hidden"

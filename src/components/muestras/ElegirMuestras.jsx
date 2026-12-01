@@ -9,8 +9,6 @@ import GridCross, { hasTopCross } from "@/components/grid/GridCross";
 import MaterialBoxPanel from "@/components/muestras/MaterialBoxPanel";
 import { MAX_MUESTRAS, MUESTRAS_SELECCION_KEY } from "@/data/muestras";
 
-// Columnas de la grilla: 2 en mobile, 4 en tablet y 6 en desktop (las cruces
-// y los rellenos se calculan para cada una).
 const COLS = 6;
 const TABLET_COLS = 4;
 const MOBILE_COLS = 2;
@@ -169,10 +167,6 @@ export default function ElegirMuestras({ chips }) {
         </div>
       </div>
 
-      {/* Mobile: solo la fila de botones (50px + 1px de borde = 51px:
-          MaterialBoxPanel deja ese lugar, si cambia hay que cambiarlo allá
-          también). Tablet y desktop: 1 fila con los chips y los botones (en
-          tablet los botones ocupan la mitad y sin el texto de "Elegí hasta"). */}
       <div data-bottom-toolbar className="sticky bottom-0 z-10 w-full md:h-16.25 bg-primary-03 border-t border-primary-00 flex flex-col md:flex-row md:items-center justify-between md:gap-6">
 
         <div className="hidden md:flex h-12.5 md:h-auto shrink-0 items-center justify-between md:justify-start gap-4 min-w-0 px-3.75 md:pr-0 md:pl-7.25 border-b border-primary-00 md:border-b-0">

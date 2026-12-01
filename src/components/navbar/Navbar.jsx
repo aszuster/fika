@@ -45,18 +45,17 @@ const Navbar = () => {
     return () => listener.subscription.unsubscribe();
   }, []);
 
-  // Los ítems con requiresAuth solo se muestran con la sesión iniciada.
   const visibleItems = navItems.filter(
     ({ requiresAuth }) => !requiresAuth || isLoggedIn,
   );
 
   return (
-    <nav className="sticky top-0 z-45 h-12.5 px-3.75 lg:px-7.25 border-b border-primary-00 bg-primary-03 [view-transition-name:site-navbar]">
+    <nav className="sticky top-0 z-45 h-12.5 px-3.75 md:px-7.25 border-b border-primary-00 bg-primary-03 [view-transition-name:site-navbar]">
       <div className="flex justify-between w-full h-full items-center relative">
         <Link href="/" onClick={closeMenu}>
           <Image src="/img/logo.svg" width={67} height={25} alt="Fika logo" />
         </Link>
-        <div className="hidden lg:block">
+        <div className="hidden xl:block">
           <ul className="flex gap-10.5 absolute top-1/2 left-1/2 -translate-1/2">
             {visibleItems.map(({ label, url, isActive, disabled }) => {
               if (disabled) {
@@ -85,13 +84,13 @@ const Navbar = () => {
             })}
           </ul>
         </div>
-        <div className="h-full flex items-center lg:hidden">
+        <div className="h-full flex items-center xl:hidden">
           <MenuToggle
             isOpen={isMenuOpen}
             onClick={() => setIsMenuOpen((open) => !open)}
           />
         </div>
-        <div className="h-full hidden lg:flex items-center">
+        <div className="h-full hidden xl:flex items-center">
           {isLoggedIn && (
             <Link
               href="/mi-cuenta?tab=favoritos"

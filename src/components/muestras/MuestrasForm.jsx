@@ -125,7 +125,6 @@ export default function MuestrasForm({
             className="border-primary-00!"
           />
         </div>
-        {/* Botón invisible: permite enviar con Enter desde cualquier campo. */}
         <button type="submit" hidden />
       </form>
       <div className="hidden xl:block w-40 shrink-0 border-l  border-primary-00"></div>
