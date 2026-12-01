@@ -228,9 +228,9 @@ export async function requestQuote({ projectId, items: selections }) {
 
   if (countError) throw new Error(countError.message);
 
-  // Aviso por mail a la empresa, que después le manda el presupuesto al
-  // cliente por su cuenta. El pedido ya quedó guardado: si el mail falla no
-  // se corta el flujo (queda registrado en la consola del servidor).
+  // Aviso por mail a la empresa (que después le manda el presupuesto al
+  // cliente) y confirmación al cliente. El pedido ya quedó guardado: si un
+  // mail falla no se corta el flujo (queda registrado en la consola).
   await sendQuoteEmail({
     supabase,
     user,
@@ -327,6 +327,27 @@ async function sendQuoteEmail({ supabase, user, project, items, catalog, number 
             .join("")}
         </table>
       `,
+    });
+
+    // Confirmación al cliente, al mail de su cuenta (solo texto por ahora).
+    const firstName = profile?.full_name?.trim().split(/\s+/)[0] || user.email;
+    await sendEmail({
+      label: "cotizacion",
+      to: user.email,
+      replyTo: getCompanyEmails("COTIZACIONES_EMAIL_TO"),
+      subject: `Recibimos tu pedido de cotización – ${project.name}`,
+      text: [
+        `¡Hola ${firstName}!`,
+        "",
+        `Recibimos tu pedido de cotización del proyecto "${project.name}" (${requestLabel}). Lo estamos revisando y te vamos a enviar el presupuesto por este medio.`,
+        "",
+        "Productos",
+        ...lines.map((line, index) => `${index + 1}. ${line.name} — ${line.quantity} M2`),
+        "",
+        "Podés ver tus pedidos en Mi cuenta → Proyectos.",
+        "",
+        "Fika Revestimientos",
+      ].join("\n"),
     });
   } catch (error) {
     console.error("[cotizacion] Error al armar el mail", error);
