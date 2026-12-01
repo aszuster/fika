@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
+import useScreen from "@/hooks/useScreen";
 
 const EASE = [0.76, 0, 0.24, 1];
 const LINE_OFFSET = 80;
@@ -92,7 +93,155 @@ const SplitGrid = ({ className, show }) => {
   );
 };
 
-const CuentaIntro = ({ phase, name }) => {
+// ---------------------------------------------------------------------------
+// Tablet y desktop
+// ---------------------------------------------------------------------------
+
+const DESKTOP_LINE_OFFSET = 65;
+const EXIT_TRANSITION = { duration: 1.2, ease: EASE };
+
+const DesktopScene = ({ isSplit, name, sideCenter, border }) => {
+  const draw = (axis, delay) => ({
+    initial: { [axis]: 0 },
+    animate: { [axis]: isSplit ? 1 : 0 },
+    transition: { duration: 0.8, ease: EASE, delay: isSplit ? delay : 0 },
+  });
+
+  return (
+    <div className="absolute inset-x-0 top-12.5 bottom-0">
+      {[-1, 1].map((direction) => (
+        <motion.div
+          key={`h-${direction}`}
+          initial={{ scaleX: 0, y: 0 }}
+          animate={{
+            scaleX: 1,
+            y: isSplit ? direction * DESKTOP_LINE_OFFSET : 0,
+          }}
+          transition={{
+            scaleX: { duration: 0.8, ease: EASE },
+            y: { duration: 0.9, ease: EASE, delay: isSplit ? SPLIT_DELAY : 0 },
+          }}
+          className="absolute inset-x-0 top-1/2 h-px bg-primary-01"
+        />
+      ))}
+
+      {[border, 100 - border].map((target) => (
+        <motion.div
+          key={`v-${target}`}
+          initial={{ scaleY: 0, left: "50%" }}
+          animate={{ scaleY: 1, left: isSplit ? `${target}%` : "50%" }}
+          transition={{
+            scaleY: { duration: 0.8, ease: EASE },
+            left: { duration: 0.9, ease: EASE, delay: isSplit ? SPLIT_DELAY : 0 },
+          }}
+          className="absolute inset-y-0 w-px -ml-px bg-primary-01"
+        />
+      ))}
+
+      {[sideCenter, 100 - sideCenter].flatMap((center) =>
+        [-DESKTOP_LINE_OFFSET, 0, DESKTOP_LINE_OFFSET].map((offset) => (
+          <motion.div
+            key={`s-${center}-${offset}`}
+            {...draw("scaleY", 0.45)}
+            style={{ left: `calc(${center}% + ${offset}px)` }}
+            className="absolute inset-y-0 w-px bg-primary-01"
+          />
+        )),
+      )}
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={CROSS_FLICKER}
+        transition={CROSS_FLICKER_TRANSITION}
+        className="absolute inset-0"
+      >
+        <motion.div
+          initial={false}
+          animate={isSplit ? { scaleX: 0, opacity: 0 } : { scaleX: 1, opacity: 1 }}
+          transition={{ duration: 0.3, ease: "easeIn" }}
+          className="absolute top-1/2 left-1/2 h-5 w-32.5 -translate-1/2 bg-primary-00"
+        />
+        {[sideCenter, 100 - sideCenter].map((target) => (
+          <motion.div
+            key={`t-${target}`}
+            initial={false}
+            animate={{ left: isSplit ? `${target}%` : "50%" }}
+            transition={SPLIT_TRANSITION}
+            className="absolute top-1/2 h-32.5 w-5 -translate-1/2 bg-primary-00"
+          />
+        ))}
+      </motion.div>
+
+      <div className="absolute top-1/2 left-1/2 -translate-1/2 w-1/2 xl:w-1/3 px-5 overflow-hidden">
+        <motion.p
+          initial={{ y: "110%", opacity: 0 }}
+          animate={isSplit ? { y: 0, opacity: 1 } : { y: "110%", opacity: 0 }}
+          transition={{ duration: 0.7, ease: EASE, delay: isSplit ? 0.6 : 0 }}
+          className="hl-lg text-center uppercase"
+        >
+          Hola{name ? ` ${name}` : ""}
+        </motion.p>
+      </div>
+    </div>
+  );
+};
+
+const halves = [
+  {
+    key: "left",
+    variants: {
+      enter: { clipPath: "inset(0% 50% 0% 0%)" },
+      exit: { clipPath: "inset(0% 100% 0% 0%)", transition: EXIT_TRANSITION },
+    },
+  },
+  {
+    key: "right",
+    variants: {
+      enter: { clipPath: "inset(0% 0% 0% 50%)" },
+      exit: { clipPath: "inset(0% 0% 0% 100%)", transition: EXIT_TRANSITION },
+    },
+  },
+];
+
+const CuentaIntroDesktop = ({ phase, name }) => {
+  const { isDesktop } = useScreen();
+  const isSplit = phase >= 2;
+  const sceneProps = {
+    isSplit,
+    name,
+    sideCenter: isDesktop ? 100 / 6 : 12.5,
+    border: isDesktop ? 100 / 3 : 25,
+  };
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial="enter"
+      animate="enter"
+      exit="exit"
+      variants={{ enter: { opacity: 1 }, exit: { opacity: 1, transition: EXIT_TRANSITION } }}
+      className="absolute inset-x-0 -top-12.5 bottom-0 z-41"
+    >
+      {halves.map(({ key, variants }) => (
+        <motion.div
+          key={key}
+          variants={variants}
+          className="absolute inset-0 bg-primary-03 overflow-hidden"
+        >
+          <DesktopScene {...sceneProps} />
+        </motion.div>
+      ))}
+    </motion.div>
+  );
+};
+
+// Mobile
+const CuentaIntro = (props) => {
+  const { isMobile } = useScreen();
+  return isMobile ? <CuentaIntroMobile {...props} /> : <CuentaIntroDesktop {...props} />;
+};
+
+const CuentaIntroMobile = ({ phase, name }) => {
   const isSplit = phase >= 2;
 
   return (
@@ -101,7 +250,7 @@ const CuentaIntro = ({ phase, name }) => {
       initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
       exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
       transition={{ duration: 1.2, ease: EASE }}
-      className="md:hidden absolute inset-x-0 -top-12.5 bottom-0 z-40 bg-primary-03 overflow-hidden"
+      className="absolute inset-x-0 -top-12.5 bottom-0 z-40 bg-primary-03 overflow-hidden"
     >
       <motion.div
         initial={{ scaleY: 0 }}

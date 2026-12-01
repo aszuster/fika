@@ -21,13 +21,12 @@ const TABS = [
 
 const INTRO_SEEN_KEY = "fika-cuenta-intro-visto";
 const INTRO_PHASE_2_AT = 2000;
-const INTRO_PHASE_3_AT = 4700;
+const INTRO_PHASE_3_AT = 2500;
 
 const subscribeNoop = () => () => {};
 const getPlayIntroServer = () => null;
 const getPlayIntro = () =>
   !sessionStorage.getItem(INTRO_SEEN_KEY) &&
-  window.matchMedia("(max-width: 767.98px)").matches &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const AccountTabs = ({
@@ -78,7 +77,7 @@ const AccountTabs = ({
         <div
           className={`transition-opacity duration-600 ease-in-out ${
             playIntro === null || isIntroRunning
-              ? "max-md:opacity-0 max-md:pointer-events-none"
+              ? "opacity-0 pointer-events-none"
               : ""
           }`}
         >
@@ -144,7 +143,7 @@ const AccountTabs = ({
           </div>
 
           {playIntro === null && (
-            <div className="md:hidden absolute inset-x-0 -top-12.5 bottom-0 z-40 bg-primary-03" />
+            <div className="absolute inset-x-0 -top-12.5 bottom-0 z-41 bg-primary-03" />
           )}
           <AnimatePresence
             onExitComplete={() => sessionStorage.setItem(INTRO_SEEN_KEY, "1")}
