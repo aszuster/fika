@@ -7,26 +7,33 @@ import ProjectImageTransition, {
 } from "@/components/transitions/ProjectImageTransition";
 import { getProjects } from "@/data/projects";
 
-const cols = 3;
+const TABLET_COLS = 2;
+const DESKTOP_COLS = 3;
 
 const hoverTransition =
   "duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none";
 
-// La imagen se recorta hasta un círculo. El diámetro sale del lado más corto
-// del panel (84cqmin = 84%), así queda redondo en cualquier proporción. El radio
-// va en cqmin porque en inset() un % se mide sobre la caja entera, no sobre el recorte.
 const imageHover =
   "[clip-path:inset(0_round_0)] group-hover:[clip-path:inset(calc(50%-42cqmin)_calc(50%-42cqmin)_round_42cqmin)] group-focus-visible:[clip-path:inset(calc(50%-42cqmin)_calc(50%-42cqmin)_round_42cqmin)] transition-[clip-path]";
 
 export default async function Proyectos() {
   const projects = await getProjects();
-  const fillerCount = getFillerCount(projects.length, cols);
+  const fillers = [
+    {
+      key: "tablet",
+      count: getFillerCount(projects.length, TABLET_COLS),
+      className: "hidden md:flex xl:hidden",
+    },
+    {
+      key: "desktop",
+      count: getFillerCount(projects.length, DESKTOP_COLS),
+      className: "hidden xl:flex",
+    },
+  ];
 
   return (
     <div className="bg-primary-03 h-[calc(100%-3.125rem)]">
-      {/* Mobile: 1 columna, cada proyecto a 70% del alto de la pantalla y sin
-          los rellenos de la grilla de 3. */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-primary-00 auto-rows-[70dvh] lg:auto-rows-[calc(100dvh-3.125rem)]">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-px bg-primary-00 auto-rows-[70dvh] md:auto-rows-[60dvh] xl:auto-rows-[calc(100dvh-3.125rem)]">
         {projects.map(({ slug, studio, image, imagePosition }, index) => (
           <Link
             key={slug}
@@ -34,22 +41,20 @@ export default async function Proyectos() {
             transitionTypes={[PROJECT_OPEN_TRANSITION]}
             className="group bg-primary-03 flex flex-col"
           >
-            <div className="h-15 lg:h-20 shrink-0 border-b border-primary-01 w-full flex items-center justify-center px-5">
+            <div className="h-15 md:h-17.5 xl:h-20 shrink-0 border-b border-primary-01 w-full flex items-center justify-center px-5">
               <p className="hl-sm uppercase">{studio}</p>
             </div>
             <ProjectImageTransition slug={slug}>
               <div className="relative min-h-0 w-full flex-1 @container-size">
-                {/* Mismo sizes que en la página de proyecto: así es el mismo
-                    archivo y ya está cargado cuando arranca la transición. */}
                 {image && (
                   <Image
                     src={image}
                     alt={studio}
                     fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    sizes="(min-width: 1280px) 50vw, 100vw"
                     className={`object-cover ${imageHover} ${hoverTransition}`}
                     style={{ objectPosition: imagePosition }}
-                    loading={index < cols ? "eager" : undefined}
+                    loading={index < DESKTOP_COLS ? "eager" : undefined}
                   />
                 )}
                 <div
@@ -60,9 +65,10 @@ export default async function Proyectos() {
           </Link>
         ))}
 
-        {Array.from({ length: fillerCount }, (_, index) => (
-          <div key={`filler-${index}`} className="hidden bg-primary-03 lg:flex flex-col">
-            <div className="h-21.75 shrink-0 border-b border-primary-01 w-full" />
+        {fillers.flatMap(({ key, count, className }) =>
+          Array.from({ length: count }, (_, index) => (
+          <div key={`filler-${key}-${index}`} className={`${className} bg-primary-03 flex-col`}>
+            <div className="h-17.5 xl:h-21.75 shrink-0 border-b border-primary-01 w-full" />
             <div className="min-h-0 w-full flex-1 grid grid-cols-2 grid-rows-2 gap-px bg-primary-01">
               <div className="bg-primary-03" />
               <div className="bg-primary-03" />
@@ -72,7 +78,8 @@ export default async function Proyectos() {
               </div>
             </div>
           </div>
-        ))}
+          )),
+        )}
       </div>
     </div>
   );

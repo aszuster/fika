@@ -2,12 +2,9 @@
 
 import { AnimatePresence, motion } from "motion/react";
 
-// Igual que el barrido final del intro.
 const SWEEP_DURATION = 0.9;
 const EASE_IN_OUT = [0.76, 0, 0.24, 1];
 
-// Cuando el servidor deja de mandar la elección, la mantiene montada para
-// barrerla hacia arriba: debajo ya está el catálogo.
 export default function FormatChooserPresence({ children }) {
   return (
     <AnimatePresence>

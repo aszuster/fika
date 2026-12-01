@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Button from "@/components/buttons/Button";
+import Arrow from "@/svg/Arrow";
 import ScrollArea from "@/components/scrollbar/ScrollArea";
 import MuestrasForm, { initialForm } from "@/components/muestras/MuestrasForm";
 import { MaterialBoxList } from "@/components/muestras/MaterialBoxPanel";
@@ -16,6 +17,7 @@ import {
 } from "@/data/muestras";
 import { sendMuestrasOrder } from "@/app/muestras/actions";
 import { useValidation } from "@/utils/useValidation";
+import { priceFormatter } from "@/utils/price";
 
 const readJson = (key) => {
   try {
@@ -26,7 +28,6 @@ const readJson = (key) => {
   }
 };
 
-// sessionStorage no avisa cambios en la misma pestaña: alcanza con leerlo.
 const subscribe = () => () => {};
 const getSelectionSnapshot = () => {
   try {
@@ -35,10 +36,9 @@ const getSelectionSnapshot = () => {
     return null;
   }
 };
-// En el servidor todavía no se sabe (undefined).
 const getServerSnapshot = () => undefined;
 
-export default function CompletarPedido() {
+export default function CompletarPedido({ boxPrice }) {
   const router = useRouter();
   const rawSelection = useSyncExternalStore(
     subscribe,
@@ -53,26 +53,21 @@ export default function CompletarPedido() {
   if (!Array.isArray(chips)) chips = [];
   const hasChips = chips.length > 0;
 
-  // Sin chips elegidos no hay nada que pedir: se vuelve a elegir.
   useEffect(() => {
     if (rawSelection !== undefined && !hasChips)
       router.replace("/muestras/elegir");
   }, [rawSelection, hasChips, router]);
 
-  // El contenido se monta recién en el cliente, así puede leer sessionStorage
-  // al crear su estado.
   if (!hasChips) {
     return <div className="bg-primary-03 w-full h-[calc(100dvh-3.125rem)]" />;
   }
-  return <CompletarPedidoContent chips={chips} />;
+  return <CompletarPedidoContent chips={chips} boxPrice={boxPrice} />;
 }
 
-function CompletarPedidoContent({ chips: initialChips }) {
+function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
   const router = useRouter();
   const [chips, setChips] = useState(initialChips);
 
-  // Quita un chip del pedido y actualiza la selección guardada (así también se
-  // refleja si se vuelve a elegir). Si no queda ninguno, se vuelve a elegir.
   const removeChip = (key) => {
     const next = chips.filter((chip) => chip.key !== key);
     setChips(next);
@@ -86,8 +81,6 @@ function CompletarPedidoContent({ chips: initialChips }) {
     ...readJson(MUESTRAS_CONTACTO_KEY),
   }));
   const [isSending, setIsSending] = useState(false);
-  // Mobile: paso 1 el formulario, paso 2 la lista de chips y "Solicitar".
-  // Desktop muestra todo junto.
   const [mobileStep, setMobileStep] = useState(1);
   const [sendError, setSendError] = useState(null);
 
@@ -96,8 +89,6 @@ function CompletarPedidoContent({ chips: initialChips }) {
     CONTACT_RULES,
   );
 
-  // Se guarda a medida que se completa, para no perderlo si se vuelve a
-  // editar la selección.
   const handleChange = (name, value) =>
     setForm((prev) => {
       const next = { ...prev, [name]: value };
@@ -112,8 +103,6 @@ function CompletarPedidoContent({ chips: initialChips }) {
     setMobileStep(2);
   };
 
-  // Envía el pedido (datos de contacto + chips elegidos) por mail y va a la
-  // confirmación.
   const submitOrder = async () => {
     if (isSending || !validate()) return;
 
@@ -154,44 +143,53 @@ function CompletarPedidoContent({ chips: initialChips }) {
   };
 
   return (
-    // Mobile: los 2 pasos ocupan toda la pantalla (tapan el navbar). Desktop:
-    // debajo del navbar.
-    <div className="bg-primary-03 w-full max-lg:fixed max-lg:inset-0 max-lg:z-50 h-dvh lg:h-[calc(100dvh-3.125rem)] flex flex-col">
-      <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center px-3.75 lg:px-7.25">
+    <div className="bg-primary-03 w-full max-md:fixed max-md:inset-0 max-md:z-50 h-dvh md:h-[calc(100dvh-3.125rem)] flex flex-col">
+      <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center px-3.75 md:px-7.25">
         {mobileStep === 2 && (
-          <div className="lg:hidden">
-            <Button
-              copy="Volver a tus datos"
-              variant="tertiary"
+          <div className="md:hidden">
+            <button
+              aria-label="Volver a tus datos"
               disabled={isSending}
               onClick={() => setMobileStep(1)}
-            />
+              className=" md:hidden!"
+            >
+              <Arrow className="rotate-180 w-5 -mb-2" />
+            </button>
           </div>
         )}
-        <div className={mobileStep === 2 ? "hidden lg:block" : ""}>
+        <div className={mobileStep === 2 ? "hidden md:block" : ""}>
           <Button
             copy="Volver a muestras"
             url="/muestras/elegir"
             variant="tertiary"
+            className="hidden! md:block!"
           />
+          <button
+            aria-label="Volver a muestras"
+            type="button"
+            onClick={() => router.push("/muestras/elegir")}
+            className=" md:hidden! h-6 -mb-2  pb-2"
+          >
+            <Arrow className="rotate-180 w-5 -mb-2" />
+          </button>
         </div>
       </div>
       <div
         data-lenis-prevent
-        className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-visible no-scrollbar"
+        className="flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-visible no-scrollbar"
       >
         <div
           data-lenis-prevent
-          className={`w-full lg:w-1/2 lg:h-full shrink-0 lg:shrink lg:overflow-y-auto no-scrollbar flex flex-col ${
-            mobileStep === 2 ? "max-lg:hidden" : ""
+          className={`w-full md:w-1/2 md:h-full shrink-0 md:shrink md:overflow-y-auto no-scrollbar flex flex-col ${
+            mobileStep === 2 ? "max-md:hidden" : ""
           }`}
         >
           <div className="my-auto w-full flex flex-col py-10">
-            <div className="flex flex-col items-center px-5 pb-10 lg:pb-15">
-              <h1 className="hl-lg text-[25px]! lg:text-[40px]! uppercase text-center max-w-105">
+            <div className="flex flex-col items-center px-5 pb-10 md:pb-15">
+              <h1 className="hl-lg text-[25px]! md:text-[40px]! uppercase text-center max-w-105">
                 Completar pedido
               </h1>
-              <p className="by-sm text-secondary-02 text-center max-w-60 lg:max-w-75 lg:py-6.25">
+              <p className="by-sm text-secondary-02 text-center max-w-60 md:max-w-75 md:py-6.25">
                 Por favor completá tus datos para el envío del material box.
               </p>
             </div>
@@ -200,9 +198,8 @@ function CompletarPedidoContent({ chips: initialChips }) {
               errors={errors}
               onChange={handleChange}
               onBlur={touch}
-              // En mobile, Enter en el formulario pasa al paso 2.
               onSubmit={() =>
-                window.matchMedia("(min-width: 1024px)").matches
+                window.matchMedia("(min-width: 768px)").matches
                   ? submitOrder()
                   : goToStep2()
               }
@@ -210,45 +207,63 @@ function CompletarPedidoContent({ chips: initialChips }) {
           </div>
         </div>
         <div
-          className={`w-full lg:w-1/2 lg:h-full shrink-0 lg:shrink lg:border-l border-primary-00 flex flex-col ${
-            mobileStep === 1 ? "max-lg:hidden" : ""
+          className={`w-full md:w-1/2 md:h-full shrink-0 md:shrink md:border-l border-primary-00 flex flex-col ${
+            mobileStep === 1 ? "max-md:hidden" : ""
           }`}
         >
-          <div className="h-12.5 lg:h-18 shrink-0 border-b border-primary-00 flex items-center justify-center px-5 lg:px-7.5">
-            <p className="hl-xs text-[25px]! text-center! uppercase">Tu material box</p>
+          <div className="h-12.5 md:h-18 shrink-0 border-b border-primary-00 flex items-center justify-center px-5 md:px-7.5">
+            <p className="hl-xs text-[25px]! text-center! uppercase">
+              Tu material box
+            </p>
           </div>
 
-          {/* Mobile: la lista de "Ver selección", en modo lectura. */}
-          <div className="lg:hidden flex flex-col">
-            {/* Solo para revisar: sin el aviso ni los botones de quitar. */}
+          <div className="md:hidden flex flex-col">
             <MaterialBoxList chips={chips} readOnly />
+            <div className="px-5 h-12.5 flex items-center justify-between border-t border-primary-00">
+              <p className="font-mono uppercase">Material box</p>
+              <div>
+                <p className="font-sans">
+                  {boxPrice != null
+                    ? priceFormatter.format(boxPrice)
+                    : "A consultar"}
+                </p>
+              </div>
+            </div>
+            <div className="px-5 h-12.5 flex items-center justify-between border-y border-b-border-primary-00 border-t-primary-01">
+              <p className="font-mono uppercase">Envío</p>
+              <div>
+                <p className="font-sans">A coordinar</p>
+              </div>
+            </div>
           </div>
 
           <ScrollArea
-            className="hidden lg:block lg:flex-1"
+            className="hidden md:block md:flex-1"
             viewportClassName="flex flex-col"
           >
             {chips.map((chip, index) => (
               <div
                 key={chip.key}
-                className="h-20 shrink-0 border-b border-primary-01 grid grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_2fr_1fr] items-center gap-5 px-5 lg:px-7.5"
+                className="h-20 shrink-0 border-b border-primary-01 grid grid-cols-[auto_1fr_auto]  items-center justify-between px-5 md:px-7.5"
               >
-                <p className="hl-xs text-primary-00">{index + 1}</p>
-                <div className="min-w-0 flex gap-5 items-center">
-                  <div className="relative size-12.5 shrink-0">
-                    {chip.image && (
-                      <Image
-                        src={chip.image}
-                        alt=""
-                        fill
-                        sizes="50px"
-                        className="object-contain"
-                      />
-                    )}
+                <div className="flex items-center gap-5">
+                  <p className="hl-xs text-primary-00">{index + 1}</p>
+                  <div className="min-w-0 flex gap-5 items-center">
+                    <div className="relative size-12.5 shrink-0">
+                      {chip.image && (
+                        <Image
+                          src={chip.image}
+                          alt=""
+                          fill
+                          sizes="50px"
+                          className="object-contain"
+                        />
+                      )}
+                    </div>
+                    <p className="hl-xs uppercase flex-1 min-w-0 truncate">
+                      {chip.productTitle} {chip.variantName}
+                    </p>
                   </div>
-                  <p className="hl-xs uppercase flex-1 min-w-0 truncate">
-                    {chip.productTitle} {chip.variantName}
-                  </p>
                 </div>
                 <div className="justify-self-end">
                   <Button
@@ -260,9 +275,25 @@ function CompletarPedidoContent({ chips: initialChips }) {
                 </div>
               </div>
             ))}
+            <div className="px-5 h-12.5 flex items-center justify-between border-t border-primary-00">
+              <p className="font-mono uppercase">Material box</p>
+              <div>
+                <p className="font-sans">
+                  {boxPrice != null
+                    ? priceFormatter.format(boxPrice)
+                    : "A consultar"}
+                </p>
+              </div>
+            </div>
+            <div className="px-5 h-12.5 flex items-center justify-between border-y border-b-border-primary-00 border-t-primary-01">
+              <p className="font-mono uppercase">Envío</p>
+              <div>
+                <p className="font-sans">A coordinar</p>
+              </div>
+            </div>
           </ScrollArea>
-          <div className="hidden lg:flex h-16.25 shrink-0 border-t border-primary-00 items-center justify-between gap-6">
-            <div className="min-w-0 flex items-center gap-4 pl-5 lg:pl-7.5">
+          <div className="hidden md:flex h-16.25 shrink-0 border-t border-primary-00 items-center justify-between gap-6">
+            <div className="min-w-0 flex items-center gap-4 pl-5 md:pl-7.5">
               <p className="hl-xs text-[14px]! uppercase shrink-0">
                 {chips.length}{" "}
                 {chips.length === 1 ? "chip agregado" : "chips agregados"}
@@ -291,13 +322,13 @@ function CompletarPedidoContent({ chips: initialChips }) {
         </div>
       </div>
 
-      <div className="lg:hidden shrink-0 border-t border-primary-00">
+      <div className="md:hidden shrink-0 border-t border-primary-00">
         {mobileStep === 2 && sendError && (
           <p className="by-sm text-[14px]! text-[#A20000] px-5 py-2 border-b border-primary-00">
             {sendError}
           </p>
         )}
-        <div className="h-12.5 lg:h-16.25">
+        <div className="h-12.5 md:h-16.25">
           {mobileStep === 1 ? (
             <Button
               copy="Continuar"

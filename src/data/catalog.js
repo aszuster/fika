@@ -35,11 +35,14 @@ const productsQuery = `*[_type == "product" && defined(slug.current)] | order(or
       "image": coalesce(chip.image.asset->url, catalogPhoto.asset->url, ^.image.asset->url),
       "available": chip.available != false
     },
-    "downloads": coalesce(
-      downloads[]{ label, "href": file.asset->url },
-      ^.downloads[]{ label, "href": file.asset->url },
-      []
-    )
+    // Siempre las mismas 3: el plano es del producto (igual en todas sus
+    // variantes); la ficha y el 3D, de la variante. Sin archivo, href null.
+    // "?dl=" hace que se descargue con el nombre original del archivo.
+    "downloads": [
+      { "label": "Plano DWG", "href": ^.dwgFile.asset->url + "?dl=" },
+      { "label": "Ficha", "href": sheetFile.asset->url + "?dl=" },
+      { "label": "3D SKP", "href": skpFile.asset->url + "?dl=" }
+    ]
   }
 }`;
 

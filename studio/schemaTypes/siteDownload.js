@@ -1,7 +1,7 @@
 import { defineField, defineType } from "sanity";
 
 // Archivo de la página /descargas (manuales, catálogo). No confundir con las
-// descargas de cada producto o variante (tipo "download": fichas, DWG…).
+// descargas de cada producto (Plano DWG) o variante (Ficha, 3D SKP).
 export const siteDownload = defineType({
   name: "siteDownload",
   title: "Descarga general",

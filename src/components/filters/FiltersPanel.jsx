@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Button from "@/components/buttons/Button";
 import GridFillers from "@/components/grid/GridFillers";
 import ScrollArea from "@/components/scrollbar/ScrollArea";
-import useIsMobile from "@/hooks/useIsMobile";
+import useScreen from "@/hooks/useScreen";
 import Close from "@/svg/Close";
 import Chevron from "@/svg/Chevron";
 
@@ -31,13 +31,12 @@ function FilterSection({
   onToggle,
   renderItem,
 }) {
-  // En mobile cada categoría es un acordeón de una columna; en desktop, una grilla de 2.
-  const isMobile = useIsMobile();
+  const { isMobile } = useScreen();
   const [isExpanded, setIsExpanded] = useState(false);
   const contentId = useId();
 
   const options = (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-primary-01">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-primary-01">
       {items.map((item, index) => {
         const value = getValue(item);
         const isSelected = selected.includes(value);
@@ -48,7 +47,7 @@ function FilterSection({
             type="button"
             onClick={() => onToggle(value)}
             aria-pressed={isSelected}
-            className="h-12.5 flex w-full items-center px-3.75 lg:px-7.5 text-left cursor-pointer bg-primary-03 hover:bg-primary-02"
+            className="h-12.5 flex w-full items-center px-3.75 md:px-7.5 text-left cursor-pointer bg-primary-03 hover:bg-primary-02"
           >
             {renderItem(item, isSelected)}
           </button>
@@ -66,7 +65,7 @@ function FilterSection({
           onClick={() => setIsExpanded((open) => !open)}
           aria-expanded={isExpanded}
           aria-controls={contentId}
-          className={`h-12.5 w-full flex justify-between items-center px-3.75 lg:px-7.25 border-b border-primary-00 cursor-pointer transition-colors duration-300 ease-in-out ${
+          className={`h-12.5 w-full flex justify-between items-center px-3.75 md:px-7.25 border-b border-primary-00 cursor-pointer transition-colors duration-300 ease-in-out ${
             isExpanded
               ? "bg-primary-00 text-primary-03"
               : "bg-primary-03 text-primary-00"
@@ -81,7 +80,6 @@ function FilterSection({
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="flex"
           >
-            {/* currentColor: el chevron toma el color del texto y transiciona con él. */}
             <Chevron color="currentColor" />
           </motion.span>
         </button>
@@ -153,9 +151,9 @@ const FiltersPanel = ({
       initial={false}
       animate={{ x: isOpen ? 0 : "-100%" }}
       transition={{ duration: 0.35, ease: "easeInOut" }}
-      className="absolute top-0 left-0 w-full lg:w-160 bg-primary-03 h-[calc(100dvh-3.125rem)] lg:border-r border-primary-00 flex flex-col"
+      className="absolute top-0 left-0 w-full md:w-160 bg-primary-03 h-[calc(100dvh-3.125rem)] md:border-r border-primary-00 flex flex-col"
     >
-      <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center justify-between px-3.75 lg:px-7.5">
+      <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center justify-between px-3.75 md:px-7.5">
         <p className="hl-xs uppercase border rounded-sm px-1.5">Filtros</p>
         <button
           type="button"
@@ -167,7 +165,7 @@ const FiltersPanel = ({
         </button>
       </div>
       <ScrollArea className="flex-1">
-        <div className="lg:border-b border-primary-00">
+        <div className="md:border-b border-primary-00">
         <FilterSection
           title="Color"
           items={colors}

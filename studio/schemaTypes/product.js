@@ -124,13 +124,16 @@ export const product = defineType({
       of: [defineArrayMember({ type: "variant" })],
       validation: (rule) => rule.required().min(1),
     }),
+    // Descargas: el plano es uno por producto (se muestra en todas sus
+    // variantes); la ficha y el 3D se cargan en cada variante.
     defineField({
-      name: "downloads",
-      title: "Descargas",
-      type: "array",
+      name: "dwgFile",
+      title: "Plano DWG",
+      type: "file",
       group: "downloads",
-      description: "Archivos para todas las variantes (plano, ficha, modelo 3D).",
-      of: [defineArrayMember({ type: "download" })],
+      description:
+        "Se muestra en todas las variantes del producto. La ficha y el 3D SKP se cargan en cada variante. Vacío = el link se ve pero no se puede clickear.",
+      options: { accept: ".dwg" },
     }),
   ],
   orderings: [

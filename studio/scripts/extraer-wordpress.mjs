@@ -371,7 +371,7 @@ const INSTRUCTIONS = [
   "Hojas",
   "• Productos: una fila por producto (Arch, Stackbond…). Material y aplicación son los de todas sus variantes.",
   "• Variantes: una fila por color/terminación. producto_slug indica a qué producto pertenece.",
-  "• Descargas: archivos para descargar (plano DWG, ficha, 3D SKP). Con variante_slug vacío valen para todo el producto.",
+  "• Descargas: archivos para descargar. etiqueta: Plano DWG (del producto, variante_slug vacío), Ficha o 3D SKP (de cada variante, con su variante_slug).",
   "• Colores, Materiales, Formatos, Aplicaciones: las opciones de los filtros. Las columnas de las otras hojas se eligen de estas listas.",
   "",
   "Cómo completar",
