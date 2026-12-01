@@ -52,7 +52,7 @@ export default function MuestrasForm({
 
   return (
     <div className="flex w-full">
-      <div className="hidden lg:block w-40 shrink-0 border-r  border-primary-00"></div>
+      <div className="hidden xl:block w-40 shrink-0 border-r  border-primary-00"></div>
       <form
         noValidate
         onSubmit={(event) => {
@@ -61,16 +61,16 @@ export default function MuestrasForm({
         }}
         className="flex-1 min-w-0 flex flex-col justify-between relative"
       >
-        <div className="hidden lg:block absolute -top-0.5 -left-0.5">
+        <div className="hidden xl:block absolute -top-0.5 -left-0.5">
         <Corner/>
         </div>
-        <div className="hidden lg:block absolute -rotate-90 -bottom-0.5 -left-0.5">
+        <div className="hidden xl:block absolute -rotate-90 -bottom-0.5 -left-0.5">
         <Corner/>
         </div>
-        <div className="hidden lg:block absolute rotate-90 -top-0.5 -right-0.5">
+        <div className="hidden xl:block absolute rotate-90 -top-0.5 -right-0.5">
         <Corner/>
         </div>
-        <div className="hidden lg:block absolute rotate-180 -bottom-0.5 -right-0.5">
+        <div className="hidden xl:block absolute rotate-180 -bottom-0.5 -right-0.5">
         <Corner/>
         </div>
         <div className="border-t border-primary-00">
@@ -128,7 +128,7 @@ export default function MuestrasForm({
         {/* Botón invisible: permite enviar con Enter desde cualquier campo. */}
         <button type="submit" hidden />
       </form>
-      <div className="hidden lg:block w-40 shrink-0 border-l  border-primary-00"></div>
+      <div className="hidden xl:block w-40 shrink-0 border-l  border-primary-00"></div>
     </div>
   );
 }

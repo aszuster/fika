@@ -13,20 +13,20 @@ export const MaterialBoxList = ({ chips, onRemove, readOnly = false }) => {
   return (
     <>
       {!readOnly && (
-        <div className="min-h-12.5 py-0 shrink-0 border-b border-primary-00 flex items-center px-5 lg:px-7.5">
+        <div className="min-h-12.5 py-0 shrink-0 border-b border-primary-00 flex items-center px-5 md:px-7.5">
           <p className="by-sm text-[14px]! leading-4!">
             {remaining > 0 ? (
               <>
                 <span className="font-medium!">
                   ¡Podés sumar {remaining} chips más!{" "}
-                  <br className="lg:hidden" />
+                  <br className="md:hidden" />
                 </span>{" "}
                 Revisá tu selección antes de solicitar
               </>
             ) : (
               <>
                 <span className="font-medium!">¡Tu box está completo!</span>{" "}
-                <br className="lg:hidden" />
+                <br className="md:hidden" />
                 Revisá tu selección antes de solicitar
               </>
             )}
@@ -40,9 +40,9 @@ export const MaterialBoxList = ({ chips, onRemove, readOnly = false }) => {
           return (
             <div
               key={chip?.key ?? `empty-${index}`}
-              className="h-14 lg:h-20 shrink-0 border-b border-primary-01 flex items-center lg:gap-5 px-5 lg:px-7.5"
+              className="h-14 md:h-20 shrink-0 border-b border-primary-01 flex items-center md:gap-5 px-5 md:px-7.5"
             >
-              <p className="hidden lg:block hl-xs w-5 shrink-0 text-primary-00">
+              <p className="hidden md:block hl-xs w-5 shrink-0 text-primary-00">
                 {String(index + 1).padStart(1)}
               </p>
               {readOnly && (
@@ -72,11 +72,11 @@ export const MaterialBoxList = ({ chips, onRemove, readOnly = false }) => {
                         type="button"
                         onClick={() => onRemove(chip.key)}
                         aria-label={`Quitar ${chip.productTitle} ${chip.variantName}`}
-                        className="lg:hidden shrink-0 -m-2 p-2 cursor-pointer"
+                        className="md:hidden shrink-0 -m-2 p-2 cursor-pointer"
                       >
                         <div className="w-3.5 h-px bg-primary-00"></div>
                       </button>
-                      <div className="hidden lg:block">
+                      <div className="hidden md:block">
                         <Button
                           copy="Quitar"
                           variant="tertiary"
@@ -109,7 +109,7 @@ const MaterialBoxPanel = ({ isOpen, chips, onRemove, onClose }) => {
         transition={{ duration: 0.35, ease: "easeInOut" }}
         onClick={onClose}
         data-lenis-prevent
-        className={`fixed inset-x-0 top-0 lg:top-12.5 bottom-12.75 lg:bottom-16 z-50 lg:z-20 bg-primary-00/40 ${
+        className={`fixed inset-x-0 top-0 md:top-12.5 bottom-12.75 md:bottom-16 z-50 md:z-20 bg-primary-00/40 ${
           isOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
       />
@@ -118,9 +118,9 @@ const MaterialBoxPanel = ({ isOpen, chips, onRemove, onClose }) => {
         animate={{ x: isOpen ? 0 : "100%" }}
         transition={{ duration: 0.35, ease: "easeInOut" }}
         data-lenis-prevent
-        className="fixed top-0 lg:top-12.5 bottom-12.75 lg:bottom-16.5 right-0 z-50 lg:z-30 w-full lg:w-1/3 bg-primary-03 lg:border-l border-primary-00 flex flex-col"
+        className="fixed top-0 md:top-12.5 bottom-12.75 md:bottom-16.5 right-0 z-50 md:z-30 w-full md:w-1/2 xl:w-1/3 bg-primary-03 md:border-l border-primary-00 flex flex-col"
       >
-        <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center justify-between px-5 lg:px-7.5">
+        <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center justify-between px-5 md:px-7.5">
           <p className="hl-xs uppercase">Tu material box</p>
           <button
             type="button"

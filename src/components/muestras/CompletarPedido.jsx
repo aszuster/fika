@@ -143,32 +143,32 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
   };
 
   return (
-    <div className="bg-primary-03 w-full max-lg:fixed max-lg:inset-0 max-lg:z-50 h-dvh lg:h-[calc(100dvh-3.125rem)] flex flex-col">
-      <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center px-3.75 lg:px-7.25">
+    <div className="bg-primary-03 w-full max-md:fixed max-md:inset-0 max-md:z-50 h-dvh md:h-[calc(100dvh-3.125rem)] flex flex-col">
+      <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center px-3.75 md:px-7.25">
         {mobileStep === 2 && (
-          <div className="lg:hidden">
+          <div className="md:hidden">
             <button
               aria-label="Volver a tus datos"
               disabled={isSending}
               onClick={() => setMobileStep(1)}
-              className=" lg:hidden!"
+              className=" md:hidden!"
             >
               <Arrow className="rotate-180 w-5 -mb-2" />
             </button>
           </div>
         )}
-        <div className={mobileStep === 2 ? "hidden lg:block" : ""}>
+        <div className={mobileStep === 2 ? "hidden md:block" : ""}>
           <Button
             copy="Volver a muestras"
             url="/muestras/elegir"
             variant="tertiary"
-            className="hidden! lg:block!"
+            className="hidden! md:block!"
           />
           <button
             aria-label="Volver a muestras"
             type="button"
             onClick={() => router.push("/muestras/elegir")}
-            className=" lg:hidden! h-6 -mb-2  pb-2"
+            className=" md:hidden! h-6 -mb-2  pb-2"
           >
             <Arrow className="rotate-180 w-5 -mb-2" />
           </button>
@@ -176,20 +176,20 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
       </div>
       <div
         data-lenis-prevent
-        className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-visible no-scrollbar"
+        className="flex-1 min-h-0 flex flex-col md:flex-row overflow-y-auto md:overflow-visible no-scrollbar"
       >
         <div
           data-lenis-prevent
-          className={`w-full lg:w-1/2 lg:h-full shrink-0 lg:shrink lg:overflow-y-auto no-scrollbar flex flex-col ${
-            mobileStep === 2 ? "max-lg:hidden" : ""
+          className={`w-full md:w-1/2 md:h-full shrink-0 md:shrink md:overflow-y-auto no-scrollbar flex flex-col ${
+            mobileStep === 2 ? "max-md:hidden" : ""
           }`}
         >
           <div className="my-auto w-full flex flex-col py-10">
-            <div className="flex flex-col items-center px-5 pb-10 lg:pb-15">
-              <h1 className="hl-lg text-[25px]! lg:text-[40px]! uppercase text-center max-w-105">
+            <div className="flex flex-col items-center px-5 pb-10 md:pb-15">
+              <h1 className="hl-lg text-[25px]! md:text-[40px]! uppercase text-center max-w-105">
                 Completar pedido
               </h1>
-              <p className="by-sm text-secondary-02 text-center max-w-60 lg:max-w-75 lg:py-6.25">
+              <p className="by-sm text-secondary-02 text-center max-w-60 md:max-w-75 md:py-6.25">
                 Por favor completá tus datos para el envío del material box.
               </p>
             </div>
@@ -199,7 +199,7 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
               onChange={handleChange}
               onBlur={touch}
               onSubmit={() =>
-                window.matchMedia("(min-width: 1024px)").matches
+                window.matchMedia("(min-width: 768px)").matches
                   ? submitOrder()
                   : goToStep2()
               }
@@ -207,17 +207,17 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
           </div>
         </div>
         <div
-          className={`w-full lg:w-1/2 lg:h-full shrink-0 lg:shrink lg:border-l border-primary-00 flex flex-col ${
-            mobileStep === 1 ? "max-lg:hidden" : ""
+          className={`w-full md:w-1/2 md:h-full shrink-0 md:shrink md:border-l border-primary-00 flex flex-col ${
+            mobileStep === 1 ? "max-md:hidden" : ""
           }`}
         >
-          <div className="h-12.5 lg:h-18 shrink-0 border-b border-primary-00 flex items-center justify-center px-5 lg:px-7.5">
+          <div className="h-12.5 md:h-18 shrink-0 border-b border-primary-00 flex items-center justify-center px-5 md:px-7.5">
             <p className="hl-xs text-[25px]! text-center! uppercase">
               Tu material box
             </p>
           </div>
 
-          <div className="lg:hidden flex flex-col">
+          <div className="md:hidden flex flex-col">
             <MaterialBoxList chips={chips} readOnly />
             <div className="px-5 h-12.5 flex items-center justify-between border-t border-primary-00">
               <p className="font-mono uppercase">Material box</p>
@@ -238,13 +238,13 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
           </div>
 
           <ScrollArea
-            className="hidden lg:block lg:flex-1"
+            className="hidden md:block md:flex-1"
             viewportClassName="flex flex-col"
           >
             {chips.map((chip, index) => (
               <div
                 key={chip.key}
-                className="h-20 shrink-0 border-b border-primary-01 grid grid-cols-[auto_1fr_auto]  items-center justify-between px-5 lg:px-7.5"
+                className="h-20 shrink-0 border-b border-primary-01 grid grid-cols-[auto_1fr_auto]  items-center justify-between px-5 md:px-7.5"
               >
                 <div className="flex items-center gap-5">
                   <p className="hl-xs text-primary-00">{index + 1}</p>
@@ -292,8 +292,8 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
               </div>
             </div>
           </ScrollArea>
-          <div className="hidden lg:flex h-16.25 shrink-0 border-t border-primary-00 items-center justify-between gap-6">
-            <div className="min-w-0 flex items-center gap-4 pl-5 lg:pl-7.5">
+          <div className="hidden md:flex h-16.25 shrink-0 border-t border-primary-00 items-center justify-between gap-6">
+            <div className="min-w-0 flex items-center gap-4 pl-5 md:pl-7.5">
               <p className="hl-xs text-[14px]! uppercase shrink-0">
                 {chips.length}{" "}
                 {chips.length === 1 ? "chip agregado" : "chips agregados"}
@@ -322,13 +322,13 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
         </div>
       </div>
 
-      <div className="lg:hidden shrink-0 border-t border-primary-00">
+      <div className="md:hidden shrink-0 border-t border-primary-00">
         {mobileStep === 2 && sendError && (
           <p className="by-sm text-[14px]! text-[#A20000] px-5 py-2 border-b border-primary-00">
             {sendError}
           </p>
         )}
-        <div className="h-12.5 lg:h-16.25">
+        <div className="h-12.5 md:h-16.25">
           {mobileStep === 1 ? (
             <Button
               copy="Continuar"
