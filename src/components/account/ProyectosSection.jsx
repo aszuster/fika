@@ -86,8 +86,7 @@ const ProyectosSection = ({ projects, quoteRequests, catalog }) => {
 
   return (
     <>
-
-        {projects.length === 0 ? (
+        {projects.length === 0 && !isCreating ? (
       <div className="flex h-[calc(100dvh-6.25rem)] relative w-full">
         <div className="hidden md:block w-full h-full relative">
           <div className="grid grid-cols-2 grid-rows-[3fr_7fr] bg-primary-03 gap-px w-full h-full">
@@ -107,8 +106,8 @@ const ProyectosSection = ({ projects, quoteRequests, catalog }) => {
               <div>
               <Button
                 copy="Crear proyecto"
-                url="/"
                 variant="tertiary"
+                onClick={() => setIsCreating(true)}
                 className="mb-12 md:mb-20 font-normal!"
               />
               </div>
