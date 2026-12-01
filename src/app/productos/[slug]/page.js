@@ -22,8 +22,6 @@ export default async function ProductPage({ params }) {
   const { title, image, chipSize, meshSize, meshesPerBox, m2PerBox, variants } =
     product;
 
-  // Solo lo que necesita la ficha técnica: el panel la arma junto con los
-  // datos de la variante elegida.
   const specs = { chipSize, meshSize, meshesPerBox, m2PerBox };
 
   const lotNotice = (
@@ -41,8 +39,6 @@ export default async function ProductPage({ params }) {
   );
 
   const productColumn = (
-    // Mobile y tablet: el producto arriba y las variantes debajo. Desktop: una
-    // columna a la izquierda.
     <div className="relative border-b xl:border-b-0 xl:border-r border-primary-00 xl:h-full min-w-0 flex flex-col justify-center items-center">
       <div className="h-12.5 md:h-16.25 xl:h-21.75 shrink-0 border-b border-primary-01 flex items-center justify-center px-7.5 w-full">
         <p className="hl-lg uppercase text-center">{title}</p>
@@ -56,7 +52,6 @@ export default async function ProductPage({ params }) {
           className="object-contain"
         />
       </div>
-      {/* En desktop el aviso va sobre la columna; en mobile y tablet, al final de la página. */}
       <div className="hidden xl:block absolute bottom-7.5 left-7.5 w-65.5 font-sans text-[10px] leading-3.5">
         {lotNotice}
       </div>

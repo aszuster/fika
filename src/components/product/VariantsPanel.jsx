@@ -61,8 +61,6 @@ const VariantsPanel = ({
   mobileFooter = null,
   children,
 }) => {
-  // Mobile: tarjetas de variante de mobile. Tablet: tarjetas de desktop en 3
-  // columnas, pero la página apilada como en mobile (sin scroll propio).
   const { isMobile, isTablet, isDesktop } = useScreen();
   const variantCols = isTablet ? 3 : 2;
   const foundIndex = variants.findIndex(
@@ -75,7 +73,6 @@ const VariantsPanel = ({
   const [isFavoritesModalOpen, setIsFavoritesModalOpen] = useState(false);
   const closeFavoritesModal = useCallback(() => setIsFavoritesModalOpen(false), []);
 
-  // Sin sesión, en vez de guardar el favorito se abre el popup para crear cuenta.
   const handleFavorite = (variantSlug) =>
     isLoggedIn
       ? toggleFavorite(productSlug, variantSlug)
@@ -344,7 +341,6 @@ const VariantsPanel = ({
   );
 };
 
-// Solo en desktop el panel tiene scroll propio; en mobile y tablet scrollea la página.
 const PanelScroll = ({ isDesktop, children }) =>
   !isDesktop ? (
     <div>{children}</div>

@@ -10,14 +10,6 @@ export const ALL_FORMATS_PARAM = "todos";
 // Con esta cookie la home ya no muestra la elección: va al catálogo completo.
 export const FORMAT_CHOOSER_SEEN_COOKIE = "fika-format-chooser-seen";
 
-// Grilla de fondo de cada formato (columnas x filas); la escala del formato
-// se lee en el tamaño de las celdas. Las filas deben ser pares: la línea del
-// medio va en primary-00 y siempre es continua.
-// dashedCols: líneas verticales punteadas, de izquierda a derecha desde 0
-// (0 = el borde izquierdo de la columna, 1 = la primera línea interna…
-// cols = el borde derecho).
-// dashedRows: líneas horizontales punteadas, de arriba hacia abajo desde 1
-// (1 = la primera línea interna; rows / 2 es la del medio y se ignora).
 const backgrounds = {
   Mosaik: {
     cols: 10,
@@ -29,21 +21,14 @@ const backgrounds = {
 };
 const defaultBackground = { cols: 4, rows: 4 };
 
-// Trazos de 3px con 2px de separación.
 const DASH = 3;
 const GAP = 2;
 
-// Las líneas son el gap de 1px entre celdas, así que la posición de la línea
-// n sale del tamaño de las celdas: (100% - gaps) / celdas por cada celda,
-// más 1px por cada gap anterior.
 const linePosition = (index, count) =>
   index === 0
     ? "-1px"
     : `calc((100% - ${count - 1}px) / ${count} * ${index} + ${index - 1}px)`;
 
-// Tapa una línea de la grilla con una punteada del mismo color. Los bordes
-// verticales de la columna son la línea entre columnas, en primary-00; las
-// internas, en primary-01.
 const DashedLine = ({ index, count, horizontal = false }) => {
   const isEdge = index === 0 || index === count;
   const color = isEdge ? "var(--color-primary-00)" : "var(--color-primary-01)";
@@ -63,8 +48,6 @@ const DashedLine = ({ index, count, horizontal = false }) => {
   );
 };
 
-// Media grilla (las filas de arriba o las de abajo de la línea del medio).
-// dashedRows acá se cuentan dentro de esta mitad.
 const HalfGrid = ({ cols, rows, dashedRows }) => (
   <div
     className="relative flex-1 grid gap-px bg-primary-01"
@@ -84,15 +67,11 @@ const HalfGrid = ({ cols, rows, dashedRows }) => (
 
 export default function FormatChooser({ formats }) {
   return (
-    // En mobile los formatos van uno debajo del otro (una fila cada uno);
-    // en tablet y desktop, uno al lado del otro.
     <div
       className="fixed inset-0 z-46 bg-primary-00 grid gap-px grid-cols-1 grid-rows-[repeat(var(--format-count),minmax(0,1fr))] md:grid-rows-1 md:grid-cols-[repeat(var(--format-count),minmax(0,1fr))]"
       style={{ "--format-count": formats.length }}
     >
       <RememberFormatChooser cookieName={FORMAT_CHOOSER_SEEN_COOKIE} />
-      {/* Saltea la elección y va al catálogo completo. */}
-      {/* Mobile: una cruz en vez de "Cerrar". */}
       <Link
         href={`/?formato=${ALL_FORMATS_PARAM}`}
         replace
@@ -125,9 +104,6 @@ export default function FormatChooser({ formats }) {
               rows={half}
               dashedRows={dashedRows.filter((index) => index < half)}
             />
-            {/* Línea del medio. Desde la segunda columna, lleva la cruz en su
-                borde izquierdo: el cruce con la línea entre columnas. En mobile
-                no hay línea vertical entre formatos, así que no hay cruce. */}
             <div className="relative z-5 h-px shrink-0 bg-primary-00">
               {formatIndex > 0 && (
                 <div className="hidden md:contents">

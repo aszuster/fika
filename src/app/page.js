@@ -17,20 +17,16 @@ const INTRO_SEEN_COOKIE = "fika-intro-seen";
 const isDocumentRequest = (requestHeaders) =>
   requestHeaders.get("sec-fetch-dest") === "document";
 
-// Ctrl+Shift+R pide el documento con "Cache-Control: no-cache".
 const isHardReload = (requestHeaders) =>
   isDocumentRequest(requestHeaders) &&
   Boolean(requestHeaders.get("cache-control")?.includes("no-cache"));
 
-// El intro queda fuera del Suspense para llegar al navegador sin esperar los
-// datos del catálogo: la home carga detrás.
 export default async function Home({ searchParams }) {
   const [{ intro }, cookieStore, requestHeaders] = await Promise.all([
     searchParams,
     cookies(),
     headers(),
   ]);
-  // /?intro y Ctrl+Shift+R lo muestran siempre, para poder revisarlo.
   const showIntro =
     intro !== undefined ||
     isHardReload(requestHeaders) ||
@@ -62,8 +58,6 @@ async function HomeContent({ searchParams }) {
 
   const chooserSeen = cookieStore.has(FORMAT_CHOOSER_SEEN_COOKIE);
 
-  // "Cerrar" en la elección, o volver a la home después de haberla visto: el
-  // catálogo completo, sin filtrar por formato.
   const showAllFormats =
     formato === ALL_FORMATS_PARAM || (!selectedFormat && chooserSeen);
   const showChooser =

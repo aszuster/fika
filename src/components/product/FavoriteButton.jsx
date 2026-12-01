@@ -16,7 +16,6 @@ const FavoriteButton = ({ isFavorited, onToggle, className = "" }) => (
 
     ${className}`}
   >
-    {/* Mobile (debajo de md): 20px en vez de 24px (el viewBox es de 24, así que escala). */}
     {isFavorited ? (
       <Minus className="max-md:size-5" />
     ) : (

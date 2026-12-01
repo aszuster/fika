@@ -22,8 +22,6 @@ import { useIntroPlaying } from "@/utils/intro";
 import { useLenis } from "@/utils/lenis";
 import useScreen from "@/hooks/useScreen";
 
-// En mobile la grilla es siempre de 2 columnas y en tablet de 3; las vistas
-// (el zoom de la grilla) son solo de desktop.
 const MOBILE_COLS = 2;
 const TABLET_COLS = 3;
 const TABLET_ROWS = 3;
@@ -120,7 +118,6 @@ const getGridItems = (allProducts, filters, query) => {
       )
       .map((variant) => ({
         key: `${product.slug}-${variant.slug}`,
-        // Para la tarjeta mobile: precio y disponibilidad como en el producto.
         variant,
         variantIndex: product.variants.indexOf(variant),
         href: `/productos/${product.slug}?variante=${variant.slug}`,
@@ -135,7 +132,6 @@ const getGridItems = (allProducts, filters, query) => {
 };
 
 export default function Catalog({ products, filterOptions, initialFormat }) {
-  // Lo que estaba puesto al salir del catálogo gana sobre el formato de la URL.
   const savedView = getCatalogView();
   const initialFilters =
     savedView?.filters ??
@@ -146,7 +142,6 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
   const [appliedFilters, setAppliedFilters] = useState(initialFilters);
   const [searchQuery, setSearchQuery] = useState(savedView?.searchQuery ?? "");
   const { isMobile, isTablet } = useScreen();
-  // Columnas reales en pantalla (las usan las cruces y los rellenos de la grilla).
   const cols = isMobile ? MOBILE_COLS : isTablet ? TABLET_COLS : desktopCols;
   const imageSizes = `(max-width: 767px) ${Math.ceil(100 / MOBILE_COLS)}vw, (max-width: 1279px) ${Math.ceil(100 / TABLET_COLS)}vw, ${Math.ceil(100 / desktopCols)}vw`;
   const desktopVisibleRows = desktopCols === 6 ? 3 : 2;
@@ -180,8 +175,6 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
   const gridItems = isFiltersOpen
     ? []
     : getGridItems(products, appliedFilters, searchQuery);
-  // Con búsqueda o filtros la grilla muestra variantes: en mobile cada celda
-  // mide lo que su tarjeta (imagen cuadrada + textos) en vez de 188px.
   const showsVariants = Boolean(gridItems[0]?.variantSlug);
 
   return (
@@ -193,13 +186,11 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
               <Button
                 copy={
                   <>
-                    {/* Mobile: ícono (con la cantidad de filtros aplicados). */}
                     <span className="md:hidden flex items-center gap-1.5">
                       <Filter />
                       <span className="sr-only">Filtros</span>
                       {appliedFiltersCount > 0 && `(${appliedFiltersCount})`}
                     </span>
-                    {/* Tablet y desktop: texto. */}
                     <span className="hidden md:inline">
                       {appliedFiltersCount > 0
                         ? `Filtros (${appliedFiltersCount})`
@@ -225,9 +216,7 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
             </div>
           </div>
 
-          {/* Solo desktop: en tablet la grilla es siempre de 3 columnas. */}
           <div className="hidden xl:flex h-full items-center gap-8  pl-7.25">
-            {/* Testing de cambio de tipografía a más chico en 12px */}
             <p className="font-mono text-[14px] uppercase">Vista</p>
             <input
               type="range"
