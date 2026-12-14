@@ -1,12 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    // Fotos del catálogo, servidas por el CDN de Sanity (solo las de este proyecto).
-    remotePatterns: [
-      new URL(
-        `https://cdn.sanity.io/images/${process.env.SANITY_PROJECT_ID}/${process.env.SANITY_DATASET ?? "production"}/**`,
-      ),
-    ],
+    // Las fotos de Sanity las achica su propio CDN (ver el loader).
+    loader: "custom",
+    loaderFile: "./src/utils/sanityImageLoader.js",
   },
   // Páginas del WordPress anterior que no tienen equivalente exacto. Los
   // productos y categorías viejos se resuelven en app/producto y
