@@ -78,6 +78,8 @@ export default async function ProductPage({ params }) {
           alt=""
           fill
           sizes="(max-width: 767px) 75vw, 400px"
+          loading="eager"
+          fetchPriority="high"
           className="object-contain"
         />
       </div>

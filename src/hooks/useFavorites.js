@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { loadClient } from "@/utils/supabase/lazyClient";
 import { addFavorite, removeFavoriteByVariant } from "@/app/productos/actions";
 
 const favoriteKey = (productSlug, variantSlug) =>
@@ -15,43 +15,55 @@ export default function useFavorites(productSlug = null) {
   const [pendingKeys, setPendingKeys] = useState(new Set());
 
   useEffect(() => {
-    const supabase = createClient();
+    let isCancelled = false;
+    let subscription;
 
-    const loadFavorites = async (userId) => {
-      let query = supabase
-        .from("favorites")
-        .select("product_slug, variant_slug")
-        .eq("user_id", userId);
-      if (productSlug) query = query.eq("product_slug", productSlug);
-
-      const { data } = await query;
-      setFavoriteKeys(
-        new Set(
-          (data ?? []).map((row) =>
-            favoriteKey(row.product_slug, row.variant_slug),
+    const start = (supabase) => {
+      const loadFavorites = async (userId) => {
+        let query = supabase
+          .from("favorites")
+          .select("product_slug, variant_slug")
+          .eq("user_id", userId);
+        if (productSlug) query = query.eq("product_slug", productSlug);
+  
+        const { data } = await query;
+        if (isCancelled) return;
+        setFavoriteKeys(
+          new Set(
+            (data ?? []).map((row) =>
+              favoriteKey(row.product_slug, row.variant_slug),
+            ),
           ),
-        ),
-      );
+        );
+      };
+  
+      supabase.auth.getSession().then(({ data }) => {
+        if (isCancelled) return;
+        const user = data.session?.user;
+        setIsLoggedIn(Boolean(user));
+        if (user) loadFavorites(user.id);
+      });
+  
+      ({ data: { subscription } } = supabase.auth.onAuthStateChange(
+        (_event, session) => {
+          setIsLoggedIn(Boolean(session));
+          if (session?.user) {
+            loadFavorites(session.user.id);
+          } else {
+            setFavoriteKeys(new Set());
+          }
+        },
+      ));
     };
 
-    supabase.auth.getSession().then(({ data }) => {
-      const user = data.session?.user;
-      setIsLoggedIn(Boolean(user));
-      if (user) loadFavorites(user.id);
+    loadClient().then((supabase) => {
+      if (!isCancelled) start(supabase);
     });
 
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        setIsLoggedIn(Boolean(session));
-        if (session?.user) {
-          loadFavorites(session.user.id);
-        } else {
-          setFavoriteKeys(new Set());
-        }
-      },
-    );
-
-    return () => listener.subscription.unsubscribe();
+    return () => {
+      isCancelled = true;
+      subscription?.unsubscribe();
+    };
   }, [productSlug]);
 
   const isFavorited = (productSlug, variantSlug) =>

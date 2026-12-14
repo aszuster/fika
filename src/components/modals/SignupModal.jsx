@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import AuthPromptModal from "@/components/modals/AuthPromptModal";
-import { createClient } from "@/utils/supabase/client";
+import { loadClient } from "@/utils/supabase/lazyClient";
 import { useIntroPlaying } from "@/utils/intro";
 
 const DELAY_MS = 2000;
@@ -26,7 +26,7 @@ export default function SignupModal() {
     if (isIntroPlaying || wasDismissed()) return;
 
     const timer = setTimeout(async () => {
-      const { data } = await createClient().auth.getSession();
+      const { data } = await (await loadClient()).auth.getSession();
       if (!data.session) setIsOpen(true);
     }, DELAY_MS);
 
