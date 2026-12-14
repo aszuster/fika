@@ -1,3 +1,6 @@
+// Para habilitar muestras: true.
+export const MUESTRAS_ENABLED = false;
+
 export const PROVINCIAS = [
   "Buenos Aires",
   "CABA",

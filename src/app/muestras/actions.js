@@ -1,6 +1,6 @@
 "use server";
 
-import { CONTACT_RULES, MAX_MUESTRAS } from "@/data/muestras";
+import { CONTACT_RULES, MAX_MUESTRAS, MUESTRAS_ENABLED } from "@/data/muestras";
 import { getErrors } from "@/utils/validation";
 import {
   escapeHtml,
@@ -25,6 +25,10 @@ const CONTACT_FIELDS = [
 const clean = (value) => (typeof value === "string" ? value.trim() : "");
 
 export async function sendMuestrasOrder({ contact, chips }) {
+  // Sección deshabilitada: no se aceptan pedidos aunque llamen directo.
+  if (!MUESTRAS_ENABLED) {
+    return { ok: false, error: "Los pedidos de muestras no están disponibles." };
+  }
   // Validación: el navegador ya valida, pero esto llega desde afuera.
   const data = Object.fromEntries(
     CONTACT_FIELDS.map(([name]) => [name, clean(contact?.[name])]),
