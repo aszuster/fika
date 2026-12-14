@@ -245,8 +245,8 @@ export default async function Nosotros() {
         <div className="h-full flex flex-col lg:flex-row gap-8 lg:gap-0 justify-between relative  border-t border-primary-00 lg:border-0 lg:px-12.5 lg:py-12.5">
           <div className="flex flex-col items-center lg:flex-row  lg:gap-10">
             <div className="w-full lg:w-auto h-12.5 lg:h-auto px-6.25 lg:px-0 flex lg:block flex-col items-center justify-center border-b border-primary-01 lg:border-0">
-              <a
-                href=""
+              <a target="_blank"
+                href="https://www.instagram.com/fikarevestimientos/"
                 className=" hl-xs underline uppercase transition-all duration-300 hover:text-secondary-01"
               >
                 Instagram
