@@ -2,6 +2,7 @@
 
 import { CONTACT_RULES, MAX_MUESTRAS, MUESTRAS_ENABLED } from "@/data/muestras";
 import { getErrors } from "@/utils/validation";
+import { isSpam } from "@/utils/spam";
 import {
   escapeHtml,
   formatDateTime,
@@ -24,10 +25,15 @@ const CONTACT_FIELDS = [
 
 const clean = (value) => (typeof value === "string" ? value.trim() : "");
 
-export async function sendMuestrasOrder({ contact, chips }) {
+export async function sendMuestrasOrder({ contact, chips, honeypot }) {
   // Sección deshabilitada: no se aceptan pedidos aunque llamen directo.
   if (!MUESTRAS_ENABLED) {
     return { ok: false, error: "Los pedidos de muestras no están disponibles." };
+  }
+  // Bot: se le contesta como si hubiera salido bien, pero no se manda nada.
+  if (isSpam(honeypot)) {
+    console.warn("[muestras] Pedido descartado por anti-spam");
+    return { ok: true };
   }
   // Validación: el navegador ya valida, pero esto llega desde afuera.
   const data = Object.fromEntries(

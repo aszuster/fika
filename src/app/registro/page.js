@@ -11,6 +11,7 @@ import Hidden from "@/svg/Hidden";
 import Select from "@/components/forms/Select";
 import FieldError from "@/components/forms/FieldError";
 import { useValidation } from "@/utils/useValidation";
+import { useHoneypot } from "@/components/forms/useHoneypot";
 
 const initialForm = {
   email: "",
@@ -69,6 +70,7 @@ export default function RegistroPage() {
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const honeypot = useHoneypot();
 
   const { errors, touch, validate, isValid, isValidFor } = useValidation(
     form,
@@ -103,7 +105,7 @@ export default function RegistroPage() {
     // la aprueba desde el mail que le llega (ver registro/actions.js).
     let result;
     try {
-      result = await requestAccount(form);
+      result = await requestAccount(form, honeypot.read());
     } catch {
       result = { ok: false, error: "No pudimos crear tu cuenta. Intentá de nuevo." };
     }
@@ -201,6 +203,7 @@ export default function RegistroPage() {
       </div>
       <div className="bg-primary-03 md:border-x border-primary-01 md:w-1/2 md:shrink-0 xl:w-full xl:shrink w-full flex items-center justify-center py-10 md:py-0">
         <form noValidate onSubmit={handleSubmit} className="w-full flex flex-col">
+          {honeypot.field}
           <div className="flex flex-col items-center px-5">
             <p className="hl-lg uppercase text-center max-w-105">
               Creá tu cuenta

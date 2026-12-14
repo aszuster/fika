@@ -6,9 +6,38 @@ import VariantsPanel, {
   VariantsPanelFromUrl,
 } from "@/components/product/VariantsPanel";
 import { getProducts, getProductBySlug } from "@/data/catalog";
+import { BASE_OPEN_GRAPH } from "@/utils/siteUrl";
 
 export async function generateStaticParams() {
   return (await getProducts()).map((product) => ({ slug: product.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) return {};
+
+  const { title, image, variants } = product;
+  const variantNames = variants.map(({ name }) => name).filter(Boolean);
+  const description = [
+    `${title}, revestimiento de Fika.`,
+    variantNames.length > 0 && `Variantes: ${variantNames.join(", ")}.`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/productos/${slug}` },
+    openGraph: {
+      ...BASE_OPEN_GRAPH,
+      title,
+      description,
+      // Foto en el tamaño que piden WhatsApp, Facebook, etc. (Sanity la recorta).
+      ...(image && { images: [`${image}?w=1200&h=630&fit=fill&bg=ffffff&fm=jpg`] }),
+    },
+  };
 }
 
 export default async function ProductPage({ params }) {

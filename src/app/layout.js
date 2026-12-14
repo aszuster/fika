@@ -6,6 +6,7 @@ import Navbar from "@/components/navbar/Navbar";
 import Scrollbar from "@/components/scrollbar/Scrollbar";
 import LenisAutoResize from "@/components/lenis/LenisAutoResize";
 import PageTransition from "@/components/transitions/PageTransition";
+import { BASE_OPEN_GRAPH, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/utils/siteUrl";
 
 
 
@@ -19,14 +20,17 @@ const publicSans = Public_Sans({
 });
 
 export const metadata = {
-  title: "Fika",
-  description: "Fika website",
+  metadataBase: new URL(SITE_URL),
+  // Cada página pone su título y queda "Productos | Fika Revestimientos".
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  openGraph: BASE_OPEN_GRAPH,
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="es"
       className={`${jetBrainsMono.variable} ${publicSans.variable} h-full antialiased no-scrollbar`}
     >
       <ReactLenis root>
