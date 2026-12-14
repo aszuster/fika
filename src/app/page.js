@@ -17,6 +17,11 @@ const INTRO_SEEN_COOKIE = "fika-intro-seen";
 const isDocumentRequest = (requestHeaders) =>
   requestHeaders.get("sec-fetch-dest") === "document";
 
+// Recarga forzada: vuelve a mostrar la elección de formato.
+const isHardReload = (requestHeaders) =>
+  isDocumentRequest(requestHeaders) &&
+  Boolean(requestHeaders.get("cache-control")?.includes("no-cache"));
+
 export default async function Home({ searchParams }) {
   const [cookieStore, requestHeaders] = await Promise.all([cookies(), headers()]);
   const showIntro =

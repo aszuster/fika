@@ -4,7 +4,7 @@ import Image from "next/image";
 import Button from "../buttons/Button";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createClient } from "@/utils/supabase/client";
+import { loadClient } from "@/utils/supabase/lazyClient";
 import Plus from "@/svg/Plus";
 import MobileMenu, { MenuToggle } from "./MobileMenu";
 import { MUESTRAS_ENABLED } from "@/data/muestras";
@@ -31,19 +31,27 @@ const Navbar = () => {
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    let isCancelled = false;
+    let subscription;
 
-    supabase.auth.getSession().then(({ data }) => {
-      setIsLoggedIn(Boolean(data.session));
+    loadClient().then((supabase) => {
+      if (isCancelled) return;
+
+      supabase.auth.getSession().then(({ data }) => {
+        if (!isCancelled) setIsLoggedIn(Boolean(data.session));
+      });
+
+      ({ data: { subscription } } = supabase.auth.onAuthStateChange(
+        (_event, session) => {
+          setIsLoggedIn(Boolean(session));
+        },
+      ));
     });
 
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        setIsLoggedIn(Boolean(session));
-      },
-    );
-
-    return () => listener.subscription.unsubscribe();
+    return () => {
+      isCancelled = true;
+      subscription?.unsubscribe();
+    };
   }, []);
 
   const visibleItems = navItems.filter(
