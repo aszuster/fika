@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useId, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import Button from "@/components/buttons/Button";
 import GridFillers from "@/components/grid/GridFillers";
+import ScrollArea from "@/components/scrollbar/ScrollArea";
+import useScreen from "@/hooks/useScreen";
 import Close from "@/svg/Close";
-import { colors, materials, formats, applications } from "@/data/filters";
+import Chevron from "@/svg/Chevron";
 
 const emptySelection = {
   color: [],
@@ -14,9 +16,7 @@ const emptySelection = {
   application: [],
 };
 
-// Same treatment as Button's "secondary" variant active state: a border
-// that's already reserved (transparent) so it doesn't shift the text when
-// it turns black on selection.
+
 const wordSelectClass = (isSelected) =>
   `border rounded-[3px] p-1 -m-1 transition-colors duration-300 ease-in-out ${
     isSelected ? "border-primary-00" : "border-transparent"
@@ -31,6 +31,76 @@ function FilterSection({
   onToggle,
   renderItem,
 }) {
+  const { isMobile } = useScreen();
+  const [isExpanded, setIsExpanded] = useState(false);
+  const contentId = useId();
+
+  const options = (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-primary-01">
+      {items.map((item, index) => {
+        const value = getValue(item);
+        const isSelected = selected.includes(value);
+
+        return (
+          <button
+            key={index}
+            type="button"
+            onClick={() => onToggle(value)}
+            aria-pressed={isSelected}
+            className="h-12.5 flex w-full items-center px-3.75 md:px-7.5 text-left cursor-pointer bg-primary-03 hover:bg-primary-02"
+          >
+            {renderItem(item, isSelected)}
+          </button>
+        );
+      })}
+      {!isMobile && <GridFillers items={items} cols={2} />}
+    </div>
+  );
+
+  if (isMobile) {
+    return (
+      <div>
+        <button
+          type="button"
+          onClick={() => setIsExpanded((open) => !open)}
+          aria-expanded={isExpanded}
+          aria-controls={contentId}
+          className={`h-12.5 w-full flex justify-between items-center px-3.75 md:px-7.25 border-b border-primary-00 cursor-pointer transition-colors duration-300 ease-in-out ${
+            isExpanded
+              ? "bg-primary-00 text-primary-03"
+              : "bg-primary-03 text-primary-00"
+          }`}
+        >
+          <p className="hl-xs uppercase">
+            {title}
+            {selected.length > 0 && ` (${selected.length})`}
+          </p>
+          <motion.span
+            animate={{ rotate: isExpanded ? -90 : 90 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="flex"
+          >
+            <Chevron color="currentColor" />
+          </motion.span>
+        </button>
+        <AnimatePresence initial={false}>
+          {isExpanded && (
+            <motion.div
+              id={contentId}
+              initial={{ height: 0 }}
+              animate={{ height: "auto" }}
+              exit={{ height: 0 }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
+              <div className="border-b border-primary-00">{options}</div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    );
+  }
+
   return (
     <div>
       <div
@@ -40,31 +110,22 @@ function FilterSection({
       >
         <p className="hl-xs uppercase">{title}</p>
       </div>
-      <div className="grid grid-cols-2 gap-px bg-primary-01">
-        {items.map((item, index) => {
-          const value = getValue(item);
-          const isSelected = selected.includes(value);
-
-          return (
-            <button
-              key={index}
-              type="button"
-              onClick={() => onToggle(value)}
-              aria-pressed={isSelected}
-              className="h-12.5 flex w-full items-center px-7.5 text-left cursor-pointer bg-primary-03 hover:bg-primary-02"
-            >
-              {renderItem(item, isSelected)}
-            </button>
-          );
-        })}
-        <GridFillers items={items} cols={2} />
-      </div>
+      {options}
     </div>
   );
 }
 
-const FiltersPanel = ({ isOpen, onApply, onClear, onClose }) => {
-  const [draft, setDraft] = useState(emptySelection);
+
+const FiltersPanel = ({
+  options,
+  initialSelection = emptySelection,
+  isOpen,
+  onApply,
+  onClear,
+  onClose,
+}) => {
+  const { colors, materials, formats, applications } = options;
+  const [draft, setDraft] = useState(initialSelection);
 
   const toggle = (category, value) => {
     setDraft((prev) => {
@@ -90,9 +151,9 @@ const FiltersPanel = ({ isOpen, onApply, onClear, onClose }) => {
       initial={false}
       animate={{ x: isOpen ? 0 : "-100%" }}
       transition={{ duration: 0.35, ease: "easeInOut" }}
-      className="absolute top-0 left-0 w-160 bg-primary-03 h-[calc(100dvh-4.5rem)] border-r border-primary-00 flex flex-col"
+      className="absolute top-0 left-0 w-full md:w-160 bg-primary-03 h-[calc(100dvh-3.125rem)] md:border-r border-primary-00 flex flex-col"
     >
-      <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center justify-between px-7.5">
+      <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center justify-between px-3.75 md:px-7.5">
         <p className="hl-xs uppercase border rounded-sm px-1.5">Filtros</p>
         <button
           type="button"
@@ -103,8 +164,8 @@ const FiltersPanel = ({ isOpen, onApply, onClear, onClose }) => {
           <Close />
         </button>
       </div>
-      <div className="flex-1 min-h-0 overflow-y-auto" data-lenis-prevent>
-        <div className="border-b border-primary-00">
+      <ScrollArea className="flex-1">
+        <div className="md:border-b border-primary-00">
         <FilterSection
           title="Color"
           items={colors}
@@ -167,7 +228,7 @@ const FiltersPanel = ({ isOpen, onApply, onClear, onClose }) => {
           )}
         />
         </div>
-      </div>
+      </ScrollArea>
       <div className="w-full h-18 shrink-0 border-t border-primary-00 flex">
         <div className="w-full flex justify-center items-center border-r border-primary-00">
           <Button copy="Borrar" variant="tertiary" onClick={handleClear} />

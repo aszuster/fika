@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Button from "../buttons/Button";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Plus from "@/svg/Plus";
+import MobileMenu, { MenuToggle } from "./MobileMenu";
 
 const navItems = [
   {
@@ -14,18 +15,19 @@ const navItems = [
     isActive: (pathname) =>
       pathname === "/" || pathname.startsWith("/productos"),
   },
-  { label: "Colecciones", url: "" },
+  // { label: "Colecciones", disabled: true },
   { label: "Proyectos", url: "/proyectos" },
-  { label: "Distribuidores", url: "" },
-  { label: "Nosotros", url: "" },
-  { label: "Boxes", url: "" },
+  { label: "Distribuidores", url: "/distribuidores" },
+  { label: "Nosotros", url: "/nosotros" },
+  { label: "Muestras", url: "/muestras" },
+  { label: "Descargas", url: "/descargas" },
 ];
 
 const Navbar = () => {
   const pathname = usePathname();
-  // null = todavía no sabemos si hay sesión. Evita que se vea "Iniciar
-  // sesión" por un instante cuando en realidad la usuaria está logueada.
   const [isLoggedIn, setIsLoggedIn] = useState(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
   useEffect(() => {
     const supabase = createClient();
@@ -43,29 +45,52 @@ const Navbar = () => {
     return () => listener.subscription.unsubscribe();
   }, []);
 
+  const visibleItems = navItems.filter(
+    ({ requiresAuth }) => !requiresAuth || isLoggedIn,
+  );
+
   return (
-    <nav className="sticky top-0 z-20 h-18 px-7.25 border-b border-primary-00 bg-primary-03">
-      <div className="flex justify-between w-full h-full items-center">
-        <Link href="/">
+    <nav className="sticky top-0 z-45 h-12.5 px-3.75 md:px-7.25 border-b border-primary-00 bg-primary-03 [view-transition-name:site-navbar]">
+      <div className="flex justify-between w-full h-full items-center relative">
+        <Link href="/" onClick={closeMenu}>
           <Image src="/img/logo.svg" width={67} height={25} alt="Fika logo" />
         </Link>
-        <div>
-          <ul className="flex gap-10.5">
-            {navItems.map(({ label, url, isActive }) => {
+        <div className="hidden xl:block">
+          <ul className="flex gap-10.5 absolute top-1/2 left-1/2 -translate-1/2">
+            {visibleItems.map(({ label, url, isActive, disabled }) => {
+              if (disabled) {
+                return (
+                  <li key={label} className="relative">
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex items-center btn-sm p-1 border border-transparent text-secondary-02 cursor-default select-none"
+                    >
+                      {label}
+                    </span>
+                  </li>
+                );
+              }
+
               const active = isActive ? isActive(pathname) : pathname === url;
 
               return (
                 <li key={label} className="relative">
                   <Button copy={label} url={url} variant="secondary" />
                   {active && (
-                    <div className="absolute h-1 w-[70%] bg-primary-00 -bottom-5.5 left-1/2 -translate-x-1/2"></div>
+                    <div className="absolute h-1 w-[70%] bg-primary-00 -bottom-2.5 left-1/2 -translate-x-1/2"></div>
                   )}
                 </li>
               );
             })}
           </ul>
         </div>
-        <div className=" h-full flex items-center ">
+        <div className="h-full flex items-center xl:hidden">
+          <MenuToggle
+            isOpen={isMenuOpen}
+            onClick={() => setIsMenuOpen((open) => !open)}
+          />
+        </div>
+        <div className="h-full hidden xl:flex items-center">
           {isLoggedIn && (
             <Link
               href="/mi-cuenta?tab=favoritos"
@@ -84,12 +109,19 @@ const Navbar = () => {
                 className="active:border-0! focus:border-0!"
               />
               {(pathname === "/mi-cuenta" || pathname === "/ingresar") && (
-                <div className="absolute h-1 w-[70%] bg-primary-00 -bottom-5.5 left-1/2 -translate-x-1/2"></div>
+                <div className="absolute h-1 w-[70%] bg-primary-00 -bottom-2.5 left-1/2 -translate-x-1/2"></div>
               )}
             </div>
           </div>
         </div>
       </div>
+      <MobileMenu
+        isOpen={isMenuOpen}
+        onClose={closeMenu}
+        items={visibleItems}
+        pathname={pathname}
+        isLoggedIn={isLoggedIn}
+      />
     </nav>
   );
 };

@@ -8,10 +8,17 @@ import {
 } from "@headlessui/react";
 import Chevron from "@/svg/Chevron";
 
-const Select = ({ value, onChange, options, placeholder = "", className = "" }) => (
+const Select = ({
+  value,
+  onChange,
+  options,
+  placeholder = "",
+  className = "",
+  optionClassName = "",
+}) => (
   <Listbox value={value} onChange={onChange}>
     <ListboxButton
-      className={`group flex w-full items-center justify-between gap-4 text-left cursor-pointer outline-none ${className}`}
+      className={`select-button group flex w-full items-center justify-between gap-4 text-left cursor-pointer outline-none ${className}`}
     >
       <span className={`truncate ${value ? "" : "text-secondary-02"}`}>
         {value || placeholder}
@@ -29,7 +36,7 @@ const Select = ({ value, onChange, options, placeholder = "", className = "" }) 
         <ListboxOption
           key={option}
           value={option}
-          className="by-sm py-2.5 px-4 text-secondary-02 cursor-pointer data-selected:text-primary-00 data-focus:bg-primary-00 data-focus:text-secondary-02"
+          className={`by-sm py-2.5 px-4 text-primary-00 cursor-pointer data-focus:bg-primary-00 data-focus:text-primary-03 max-md:data-selected:bg-primary-00 max-md:data-selected:text-primary-03 ${optionClassName}`}
         >
           {option}
         </ListboxOption>

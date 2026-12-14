@@ -11,101 +11,171 @@
   --breakpoint-3xl: 1536px;
   --breakpoint-4xl: 1920px;
 
-  --color-primary-00: #2A2A2A;
-  --color-primary-01: #D2D2D1;
-  --color-primary-02: #EEEEEE;
-  --color-primary-03: #FFFFFF;
+  --color-primary-00: #2a2a2a;
+  --color-primary-01: #d2d2d1;
+  --color-primary-02: #eeeeee;
+  --color-primary-03: #ffffff;
 
   --color-secondary-00: #141414;
   --color-secondary-01: #666666;
-  --color-secondary-02: #9D9D9D;
-
+  --color-secondary-02: #9d9d9d;
 
   --font-mono: var(--font-jetbrains-mono);
   --font-sans: var(--font-public-sans);
-
 }
-
-
-
 
 /* fonts */
 
-  /* headlines */
+/* headlines */
 
-.hl-xs{
+.hl-xs {
   font-family: var(--font-mono);
-  font-size: .9375rem; /*15px*/
+  font-size: .875rem; /*14px*/
   font-weight: 300;
   line-height: 1.5625rem;
 }
-.hl-sm{
+
+ @media screen and (min-width: 1024px) {
+.hl-xs {
   font-family: var(--font-mono);
-  font-size: 1.5625rem; /*25px*/
+  font-size: 0.9375rem; /*15px*/
+  font-weight: 300;
+  line-height: 1.5625rem;
+}
+}
+.hl-sm {
+  font-family: var(--font-mono);
+  font-size: .9375rem; /*15px*/
+  font-weight: 300;
+  line-height: normal;
+}
+
+ @media screen and (min-width: 1024px) {
+.hl-sm {
+  font-family: var(--font-mono);
+  font-size: 1.25rem; /*20px*/
+  font-weight: 300;
+  line-height: 1.875rem;
+}
+}
+/* @media screen and (min-width: 1536px) {
+  .hl-sm {
+  font-family: var(--font-mono);
+  font-size: 1.5625rem; //25px
   font-weight: 300;
   line-height: 2.0625rem;
-}
-.hl-md{
+  }
+} */
+.hl-md {
   font-family: var(--font-mono);
   font-size: 2.5rem; /*40px*/
   font-weight: 300;
   line-height: 3rem;
 }
-.hl-lg{
+.hl-lg {
   font-family: var(--font-mono);
-  font-size: 3.125rem; /*50px*/
+  font-size: 1.25rem; /*20*/
   font-weight: 300;
-  line-height: 4.125rem;
+   line-height: 3rem;
 }
-.hl-xl{
+
+@media screen and (min-width: 1024px) {
+  .hl-lg {
+    font-family: var(--font-mono);
+  font-size: 2.5rem; /*40*/
+    font-weight: 300;
+   line-height: 3rem;
+  }
+}
+
+
+/* 
+size 50px
+@media screen and (min-width: 1536px) {
+  .hl-lg {
+    font-family: var(--font-mono);
+    font-size: 3.125rem; 
+    font-weight: 300;
+    line-height: 4.125rem;
+  }
+} */
+.hl-xl {
   font-family: var(--font-mono);
   font-size: 5rem; /*80px*/
   font-weight: 300;
   line-height: 6.625rem;
 }
-.hl-2xl{
+.hl-2xl {
   font-family: var(--font-mono);
   font-size: 6.875rem; /*110px*/
   font-weight: 300;
   line-height: 9.0625rem;
 }
 
-  /* body */
+/* body */
 
-.by-sm{
+.by-sm {
   font-family: var(--font-sans);
-  font-size: .9375rem; /*15px*/
+  font-size: .875rem; /*14px*/
   font-weight: 300;
   line-height: 1.3125rem;
 }
-.by-md{
+
+@media screen and (min-width: 1024px) {
+.by-sm {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem; /*15px*/
+  font-weight: 300;
+  line-height: 1.3125rem;
+}
+}
+
+.by-md {
   font-family: var(--font-sans);
   font-size: 1.875rem; /*30px*/
   font-weight: 300;
   line-height: 2.5rem;
 }
-.by-lg{
+.by-lg {
   font-family: var(--font-sans);
   font-size: 3.125rem; /*50px*/
   font-weight: 300;
   line-height: 4.9375rem;
 }
 
-  /* buttons */
+/* buttons */
 
-.btn-sm{
+.btn-sm {
   font-family: var(--font-mono);
-  font-size: .9375rem; /*15px*/
+  font-size: .875rem; /*14px*/
   font-weight: 300;
   text-transform: uppercase;
 }
-.btn-lg{
+
+
+@media screen and (min-width: 1024px) {
+.btn-sm {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem; /*15px*/
+  font-weight: 300;
+  text-transform: uppercase;
+}
+}
+.btn-lg {
   font-family: var(--font-mono);
   font-size: 1.125rem; /*18px*/
   font-weight: 300;
   text-transform: uppercase;
 }
 
+/* Scroll sin scrollbar visible, para que no le reste ancho a las columnas.
+   En <html> lo reemplaza CustomScrollbar, que se dibuja encima del contenido. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
 
 /* Lenis styles */
 
@@ -172,17 +242,34 @@ html.lenis body {
   background: var(--color-primary-00);
 }
 
-
 :root {
   /* Fix para viewport en mobile - previene saltos cuando aparecen/desaparecen las barras del navegador */
   --viewport-height: 100dvh;
 
   /* Soporte para nuevas unidades de viewport */
-  /* Usamos lvh (Large Viewport Height) para que use el viewport MÁS GRANDE (sin barras) */
-  /* Esto previene que los elementos se achiquen cuando aparecen las barras del navegador */
   @supports (height: 100lvh) {
     --viewport-height: 100lvh;
   }
+
+  /* Scrollbar from top minus navbar */
+  --page-scrollbar-top: 3.125rem;
+  /* Scrollbar from bottom (a fixed bottom bar) */
+  --page-scrollbar-bottom: 0rem;
+}
+
+
+:root:has([data-catalog-toolbar]) {
+  --page-scrollbar-top: 6.25rem;
+}
+
+
+:root:has([data-bottom-toolbar]) {
+  --page-scrollbar-bottom: 3.125rem;
+}
+
+
+:root:has(#mobile-menu) .page-scrollbar {
+  visibility: hidden;
 }
 
 body {
@@ -190,8 +277,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-mono);
 }
-
-
 
 /* Custom checkbox */
 
@@ -203,7 +288,7 @@ input[type="checkbox"] {
   font: inherit;
   width: 1.25rem;
   height: 1.25rem;
-  border: .0625rem solid var(--color-primary-00);
+  border: 0.0625rem solid var(--color-primary-00);
   border-radius: 100%;
   display: grid;
   place-content: center;
@@ -211,11 +296,11 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
-input[type="checkbox"]:not(:checked)::after{
+input[type="checkbox"]:not(:checked)::after {
   content: "";
-  width: .375rem;
-  height: .375rem;
-  border-radius:100%;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 100%;
   background-color: var(--color-primary-00);
 }
 
@@ -228,12 +313,11 @@ input[type="checkbox"]:checked {
 /* Add a checkmark icon when checked */
 input[type="checkbox"]:checked::after {
   content: "";
-  width: .375rem;
-  height: .375rem;
-  border-radius:100%;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 100%;
   background-color: var(--color-primary-03);
 }
-
 
 /*Select styles*/
 
@@ -249,7 +333,7 @@ select {
   font-size: 16px;
   cursor: pointer;
   min-width: 200px;
-  color:var(--color-secondary-02);
+  color: var(--color-secondary-02);
   font-weight: 400;
   /* Replace the native arrow with Chevron.jsx pointing down */
   appearance: none;
@@ -289,7 +373,8 @@ select:open {
     width: 16px;
     height: 9px;
     margin-inline-start: auto;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9' fill='none'%3E%3Cpath d='M0.35 0.35L8 8L15.65 0.35' stroke='%232A2A2A'/%3E%3C/svg%3E") no-repeat center / contain;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9' fill='none'%3E%3Cpath d='M0.35 0.35L8 8L15.65 0.35' stroke='%232A2A2A'/%3E%3C/svg%3E")
+      no-repeat center / contain;
     transition: rotate 0.2s ease;
   }
 
@@ -302,7 +387,7 @@ select:open {
     background-color: var(--color-primary-03);
     border: 1px solid var(--color-primary-01);
     padding: 5px 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
 
   /* Style individual option tags directly */
@@ -321,5 +406,130 @@ select:open {
   select option:focus-visible {
     background-color: var(--color-primary-00);
     color: var(--color-primary-03);
+  }
+}
+
+/* Transición entre páginas (PageTransition): primero sale una, después entra la otra. */
+::view-transition-old(.page-fade-out) {
+  animation: page-fade-out 200ms ease-in both;
+}
+
+::view-transition-new(.page-fade-in) {
+  animation: page-fade-in 300ms ease-out 200ms both;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* La navbar y el scroll tienen capa propia: quedan fijos y por encima del fade. */
+::view-transition-group(site-navbar),
+::view-transition-group(page-scrollbar) {
+  animation: none;
+  z-index: 2;
+}
+
+::view-transition-old(site-navbar),
+::view-transition-old(page-scrollbar) {
+  display: none;
+}
+
+::view-transition-new(site-navbar),
+::view-transition-new(page-scrollbar) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Al abrir un proyecto, el resto de la página entra cuando la imagen ya llegó. */
+::view-transition-new(.page-fade-in-after-image) {
+  animation: page-fade-in 300ms ease-out 700ms both;
+}
+
+/* Imagen de la lista de proyectos que se convierte en la de la página de proyecto. */
+::view-transition-group(.project-morph) {
+  z-index: 1;
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+::view-transition-old(.project-morph),
+::view-transition-new(.project-morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+/* La imagen vieja trae el punto blanco del hover: se va enseguida, por encima. */
+::view-transition-old(.project-morph) {
+  z-index: 1;
+  animation: page-fade-out 200ms ease-in both;
+}
+
+::view-transition-new(.project-morph) {
+  animation: none;
+}
+
+@media (hover: hover) {
+  ::view-transition-new(.project-morph) {
+    --project-panel-width: calc(100vw / 3);
+    --project-panel-height: calc(100dvh - 8.125rem);
+    --project-circle-radius: calc(
+      min(var(--project-panel-width), var(--project-panel-height)) * 0.42
+    );
+    --project-image-start: max(
+      var(--project-panel-width),
+      var(--project-panel-height) * 0.6737
+    );
+    top: 50%;
+    left: 50%;
+    height: auto;
+    translate: -50% -50%;
+    animation: project-circle-open 700ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+}
+
+@keyframes project-circle-open {
+  from {
+    width: var(--project-image-start);
+    clip-path: inset(
+      calc(50% - var(--project-circle-radius)) round var(--project-circle-radius)
+    );
+  }
+
+  to {
+    width: 100%;
+    clip-path: inset(0 round 0);
+  }
+}
+
+/* Mobile: los campos de texto van a 16px. Con menos, Safari en iPhone hace
+   zoom solo en la página al tocarlos. !important para ganarle a by-sm y a las
+   clases de tamaño de cada formulario. Desktop no cambia. */
+@media screen and (max-width: 1023.98px) {
+  input,
+  select,
+  textarea,
+  /* Los Select de los formularios (botón .select-button con by-sm), para que
+     se vean del mismo tamaño que los demás campos. El de Distribuidores no
+     usa by-sm y conserva su tamaño. */
+  .select-button.by-sm {
+    font-size: 1rem !important; /*16px*/
   }
 }

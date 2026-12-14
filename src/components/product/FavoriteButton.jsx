@@ -6,7 +6,6 @@ const FavoriteButton = ({ isFavorited, onToggle, className = "" }) => (
   <button
     type="button"
     onClick={(event) => {
-      // Que el click no abra la tarjeta/variante que está debajo.
       event.preventDefault();
       event.stopPropagation();
       onToggle();
@@ -17,7 +16,11 @@ const FavoriteButton = ({ isFavorited, onToggle, className = "" }) => (
 
     ${className}`}
   >
-    {isFavorited ? <Minus/> : <Plus/>}
+    {isFavorited ? (
+      <Minus className="max-md:size-5" />
+    ) : (
+      <Plus className="max-md:size-5" />
+    )}
   </button>
 );
 

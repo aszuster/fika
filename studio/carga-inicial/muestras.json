@@ -1,0 +1,7 @@
+[
+  {
+    "_id": "muestrasSettings",
+    "_type": "muestrasSettings",
+    "introImage": { "_type": "image", "_file": "../public/img/muestras/intro.webp" }
+  }
+]

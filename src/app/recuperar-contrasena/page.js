@@ -5,14 +5,21 @@ import Link from "next/link";
 import Button from "@/components/buttons/Button";
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
+import FieldError from "@/components/forms/FieldError";
+import { useValidation } from "@/utils/useValidation";
+
+const RULES = { email: { required: true, type: "email" } };
 
 export default function RecuperarContrasenaPage() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
 
+  const { errors, touch, validate, isValid } = useValidation({ email }, RULES);
+
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (loading || !validate()) return;
     setLoading(true);
 
     const supabase = createClient();
@@ -20,15 +27,13 @@ export default function RecuperarContrasenaPage() {
       redirectTo: `${window.location.origin}/restablecer-contrasena`,
     });
 
-    // Siempre mostramos el mismo mensaje, exista o no esa cuenta, para no
-    // revelar qué emails están registrados.
     setLoading(false);
     setSent(true);
   };
 
   if (sent) {
     return (
-      <div className="bg-primary-03 h-[calc(100%-4.5rem)] flex items-center justify-center">
+      <div className="bg-primary-03 h-[calc(100%-3.125rem)] flex items-center justify-center">
         <div className="w-full max-w-90 flex flex-col gap-6 px-7.25 text-center">
           <p className="hl-md uppercase">Revisá tu email</p>
           <p className="by-sm">
@@ -46,8 +51,8 @@ export default function RecuperarContrasenaPage() {
   }
 
   return (
-    <div className="flex h-[calc(100dvh-4.5rem)]  relative">
-      <div className="w-full h-full relative">
+    <div className="flex min-h-[calc(100dvh-3.125rem)] md:h-[calc(100dvh-3.125rem)] relative">
+      <div className="hidden md:block w-full h-full relative">
         <div className="grid grid-cols-2 bg-primary-01 gap-px w-full h-full">
           <div className="bg-primary-03"></div>
           <div className="bg-primary-03"></div>
@@ -63,11 +68,11 @@ export default function RecuperarContrasenaPage() {
           </div>
         </div>
       </div>
-      <div className="bg-primary-03 h-full  w-full border-x border-primary-01 relative">
-        <form onSubmit={handleSubmit} className="w-full flex flex-col h-full ">
-          <div className="h-full w-full flex flex-col justify-between">
-            <div className="w-full h-full flex justify-center items-center">
-              <div className="w-full flex flex-col items-center">
+      <div className="bg-primary-03 w-full flex flex-col md:border-x border-primary-01 md:w-1/2 md:shrink-0 xl:w-full xl:shrink relative">
+        <form noValidate onSubmit={handleSubmit} className="w-full flex-1 flex flex-col">
+          <div className="flex-1 w-full flex flex-col justify-between">
+            <div className="w-full flex-1 flex justify-center items-center px-5 py-12 md:px-0 md:py-0">
+              <div className="w-full flex flex-col items-center gap-6.25 md:gap-0">
                 <p className="hl-md uppercase text-center max-w-98.75">
                   Recuperar contraseña
                 </p>
@@ -77,29 +82,33 @@ export default function RecuperarContrasenaPage() {
                 </p>
               </div>
             </div>
-            <div className="flex flex-col gap-1 w-full pb-2">
-              <input
-                id="email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="Correo electrónico"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                className="w-full py-3.75 px-5 by-sm border-y border-primary-00 bg-transparent outline-none"
-              />
+            <div className="flex flex-col w-full pb-2">
+              <div className="border-y border-primary-00">
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="Correo electrónico"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  onBlur={() => touch("email")}
+                  aria-invalid={Boolean(errors.email)}
+                  className="w-full py-3.75 px-5 by-sm bg-transparent outline-none"
+                />
+                <FieldError message={errors.email} />
+              </div>
             </div>
           </div>
-          <div className="h-full w-full flex flex-col justify-between">
+          <div className="flex-1 w-full flex flex-col justify-between">
             <Button
             className="border-x-0!"
               copy={loading ? "Enviando..." : "Enviar instrucciones"}
               type="submit"
               variant="primary"
-              disabled={loading || !email.trim()}
+              disabled={loading || !isValid}
             />
 
-            <p className="by-sm text-center pb-20.75">
+            <p className="by-sm text-center pt-12 pb-12 md:pt-0 md:pb-20.75">
               <Link
                 href="/ingresar"
                 className="underline btn-sm hover:text-secondary-01 transition-all"
@@ -110,7 +119,7 @@ export default function RecuperarContrasenaPage() {
           </div>
         </form>
       </div>
-      <div className="w-full h-full relative">
+      <div className="hidden md:block w-full h-full relative">
         <div className="grid grid-cols-2 bg-primary-01 gap-px w-full h-full">
           <div className="bg-primary-03"></div>
           <div className="bg-primary-03"></div>
