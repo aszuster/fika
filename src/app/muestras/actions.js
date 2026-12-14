@@ -1,6 +1,6 @@
 "use server";
 
-import { CONTACT_RULES, MAX_MUESTRAS } from "@/data/muestras";
+import { CONTACT_RULES, MAX_MUESTRAS, MUESTRAS_ENABLED } from "@/data/muestras";
 import { getErrors } from "@/utils/validation";
 import {
   escapeHtml,
@@ -25,6 +25,10 @@ const CONTACT_FIELDS = [
 const clean = (value) => (typeof value === "string" ? value.trim() : "");
 
 export async function sendMuestrasOrder({ contact, chips }) {
+  // Sección deshabilitada: no se aceptan pedidos aunque llamen directo.
+  if (!MUESTRAS_ENABLED) {
+    return { ok: false, error: "Los pedidos de muestras no están disponibles." };
+  }
   // Validación: el navegador ya valida, pero esto llega desde afuera.
   const data = Object.fromEntries(
     CONTACT_FIELDS.map(([name]) => [name, clean(contact?.[name])]),
@@ -84,30 +88,28 @@ export async function sendMuestrasOrder({ contact, chips }) {
     label: "muestras",
     to: data.email,
     replyTo: companyEmails,
-    subject: "Recibimos tu pedido de material box",
+    subject: "Recibimos tu solicitud de muestras",
     text: [
       `¡Hola ${firstName}!`,
       "",
-      "Recibimos tu pedido de material box. ¡Gracias por contactarte con nosotros! En breve te responderemos.",
+      "Recibimos tu solicitud de muestras",
       "",
-      `Muestras elegidas (${items.length}/${MAX_MUESTRAS})`,
-      ...items.map((item, index) => `${index + 1}. ${item}`),
+      `Tu selección de muestras FIKA fue recibida correctamente.`,
       "",
-      "Dirección de envío",
-      `${data.address}, ${data.province} (CP ${data.postalCode})`,
+      "Nos pondremos en contacto con vos a la brevedad para gestionar el pago y coordinar los datos de envío.",
       "",
-      "Fika",
+      "Equipo Fika",
     ].join("\n"),
-    html: `
-      <p>¡Hola ${escapeHtml(firstName)}!</p>
-      <p>Recibimos tu pedido de material box. ¡Gracias por contactarte con nosotros! En breve te responderemos.</p>
-      <h3>Muestras elegidas (${items.length}/${MAX_MUESTRAS})</h3>
-      <ol>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
-      <h3>Dirección de envío</h3>
-      <p>${escapeHtml(data.address)}, ${escapeHtml(data.province)} (CP ${escapeHtml(data.postalCode)})</p>
-      <p>Fika</p>
-    `,
-  });
+  //   html: `
+  //     <p>¡Hola ${escapeHtml(firstName)}!</p>
+  //     <p>Recibimos tu pedido de material box. ¡Gracias por contactarte con nosotros! En breve te responderemos.</p>
+  //     <h3>Muestras elegidas (${items.length}/${MAX_MUESTRAS})</h3>
+  //     <ol>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
+  //     <h3>Dirección de envío</h3>
+  //     <p>${escapeHtml(data.address)}, ${escapeHtml(data.province)} (CP ${escapeHtml(data.postalCode)})</p>
+  //     <p>Fika</p>
+  //   `,
+ });
 
   return { ok: true };
 }

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Plus from "@/svg/Plus";
 import MobileMenu, { MenuToggle } from "./MobileMenu";
+import { MUESTRAS_ENABLED } from "@/data/muestras";
 
 const navItems = [
   {
@@ -19,7 +20,7 @@ const navItems = [
   { label: "Proyectos", url: "/proyectos" },
   { label: "Distribuidores", url: "/distribuidores" },
   { label: "Nosotros", url: "/nosotros" },
-  { label: "Muestras", url: "/muestras" },
+  { label: "Muestras", url: "/muestras", hidden: !MUESTRAS_ENABLED },
   { label: "Descargas", url: "/descargas" },
 ];
 
@@ -46,7 +47,7 @@ const Navbar = () => {
   }, []);
 
   const visibleItems = navItems.filter(
-    ({ requiresAuth }) => !requiresAuth || isLoggedIn,
+    ({ requiresAuth, hidden }) => !hidden && (!requiresAuth || isLoggedIn),
   );
 
   return (

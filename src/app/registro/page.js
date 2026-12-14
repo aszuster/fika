@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Button from "@/components/buttons/Button";
-import { createClient } from "@/utils/supabase/client";
-import { translateAuthError } from "@/utils/supabase/authErrors";
+import { requestAccount } from "@/app/registro/actions";
 import { PROFESSIONAL_ACTIVITIES } from "@/data/profile";
 import Image from "next/image";
 import Visible from "@/svg/Visible";
@@ -70,7 +69,6 @@ export default function RegistroPage() {
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [needsEmailConfirmation, setNeedsEmailConfirmation] = useState(false);
 
   const { errors, touch, validate, isValid, isValidFor } = useValidation(
     form,
@@ -101,32 +99,22 @@ export default function RegistroPage() {
     setError(null);
     setLoading(true);
 
-    const supabase = createClient();
-    const { data, error } = await supabase.auth.signUp({
-      email: form.email,
-      password: form.password,
-      options: {
-        data: {
-          full_name: form.fullName,
-          professional_activity: form.professionalActivity,
-          company: form.company || null,
-          website_or_instagram: form.websiteOrInstagram || null,
-          phone: form.phone,
-          country: form.country,
-          state_province: form.stateProvince,
-          city: form.city,
-        },
-      },
-    });
+    // La cuenta se crea en el servidor, pendiente de aprobación: la empresa
+    // la aprueba desde el mail que le llega (ver registro/actions.js).
+    let result;
+    try {
+      result = await requestAccount(form);
+    } catch {
+      result = { ok: false, error: "No pudimos crear tu cuenta. Intentá de nuevo." };
+    }
 
     setLoading(false);
 
-    if (error) {
-      setError(translateAuthError(error.message));
+    if (!result.ok) {
+      setError(result.error);
       return;
     }
 
-    setNeedsEmailConfirmation(!data.session);
     setStep("done");
   };
 
@@ -153,24 +141,17 @@ export default function RegistroPage() {
           <div className="w-full h-full flex flex-col justify-between items-center text-center">
             <div className="h-full flex flex-col justify-center px-5 py-15 md:p-12 xl:p-20">
               <p className="hl-sm uppercase pb-6">Gracias por registrarte</p>
-              {needsEmailConfirmation ? (
-                <p className="by-sm">
-                  Te enviamos un email para confirmar tu cuenta. Una vez
-                  confirmada, ya podés iniciar sesión.
+              <div className="flex flex-col gap-2 max-w-92.25">
+                <p className="by-sm text-secondary-01">
+                  Estamos revisando tus datos para activar tu cuenta
+                  profesional. Te contactaremos por correo electrónico una vez
+                  que el proceso haya finalizado.
                 </p>
-              ) : (
-                <div className="flex flex-col gap-2 max-w-92.25">
-                  <p className="by-sm text-secondary-01">
-                    Estamos revisando tus datos para activar tu cuenta
-                    profesional. Te contactaremos por correo electrónico una vez
-                    que el proceso haya finalizado.
-                  </p>
-                  <p className="by-sm text-secondary-01">
-                    Mientras tanto, podés continuar explorando el catálogo
-                    completo.
-                  </p>
-                </div>
-              )}
+                <p className="by-sm text-secondary-01">
+                  Mientras tanto, podés continuar explorando el catálogo
+                  completo.
+                </p>
+              </div>
             </div>
             <Button
               copy="Ver productos"
