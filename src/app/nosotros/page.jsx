@@ -23,6 +23,10 @@ const LinesBand = () => (
   </div>
 );
 
+export const metadata = {
+  title: "Nosotros",
+};
+
 export default async function Nosotros() {
   return (
     <div className="bg-primary-03 h-full w-full @container">

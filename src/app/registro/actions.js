@@ -4,6 +4,7 @@ import { createAdminClient } from "@/utils/supabase/admin";
 import { PROFESSIONAL_ACTIVITIES } from "@/data/profile";
 import { getErrors } from "@/utils/validation";
 import { sendAccountRequestEmails } from "@/utils/accountEmails";
+import { isSpam } from "@/utils/spam";
 
 // Solicitud de cuenta profesional. La cuenta se crea sin confirmar: Supabase
 // no la deja ingresar hasta que la empresa la aprueba desde el link del mail
@@ -30,7 +31,14 @@ const REGISTER_RULES = {
 
 const clean = (value) => (typeof value === "string" ? value.trim() : "");
 
-export async function requestAccount(form) {
+export async function requestAccount(form, honeypot) {
+  // Bot: se le contesta como si hubiera salido bien, así no prueba otra cosa,
+  // pero no se crea nada ni se manda ningún mail.
+  if (isSpam(honeypot)) {
+    console.warn("[cuentas] Solicitud descartada por anti-spam");
+    return { ok: true };
+  }
+
   // El formulario ya valida, pero esto llega desde afuera.
   const values = Object.fromEntries(
     [...Object.keys(REGISTER_RULES), "company", "websiteOrInstagram"].map((name) => [

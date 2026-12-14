@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { getProjects, getProjectBySlug } from "@/data/projects";
+import { BASE_OPEN_GRAPH } from "@/utils/siteUrl";
 import Image from "next/image";
 import Link from "next/link";
 import Arrow from "@/svg/Arrow";
@@ -11,6 +12,31 @@ import ProjectImageTransition from "@/components/transitions/ProjectImageTransit
 
 export async function generateStaticParams() {
   return (await getProjects()).map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project) return {};
+
+  const { title, studio, location, image } = project;
+  const description = [
+    `${title}${studio ? `, de ${studio}` : ""}${location ? ` (${location})` : ""}.`,
+    "Proyecto realizado con revestimientos Fika.",
+  ].join(" ");
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/proyectos/${slug}` },
+    openGraph: {
+      ...BASE_OPEN_GRAPH,
+      title,
+      description,
+      // Foto en el tamaño que piden WhatsApp, Facebook, etc. (Sanity la recorta).
+      ...(image && { images: [`${image}?w=1200&h=630&fit=crop&fm=jpg`] }),
+    },
+  };
 }
 
 export default async function ProyectoPage({ params }) {

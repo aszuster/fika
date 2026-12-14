@@ -1,6 +1,10 @@
 import { getProducts, getFilters } from "@/data/catalog";
 import ElegirMuestras from "@/components/muestras/ElegirMuestras";
 
+export const metadata = {
+  title: "Elegir muestras",
+};
+
 export default async function ElegirMuestrasPage() {
   const [products, filters] = await Promise.all([getProducts(), getFilters()]);
 

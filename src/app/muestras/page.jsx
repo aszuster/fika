@@ -2,6 +2,11 @@ import Button from "@/components/buttons/Button";
 import Image from "next/image";
 import { getMuestrasSettings } from "@/data/muestrasSettings";
 
+export const metadata = {
+  title: "Muestras",
+  description: "Pedí tu material box con muestras de mosaicos y revestimientos Fika.",
+};
+
 export default async function Muestras() {
   const { introImage, introImagePosition } = await getMuestrasSettings();
 

@@ -16,6 +16,11 @@ const hoverTransition =
 const imageHover =
   "[clip-path:inset(0_round_0)] group-hover:[clip-path:inset(calc(50%-42cqmin)_calc(50%-42cqmin)_round_42cqmin)] group-focus-visible:[clip-path:inset(calc(50%-42cqmin)_calc(50%-42cqmin)_round_42cqmin)] transition-[clip-path]";
 
+export const metadata = {
+  title: "Proyectos",
+  description: "Obras de estudios y profesionales realizadas con mosaicos y revestimientos Fika.",
+};
+
 export default async function Proyectos() {
   const projects = await getProjects();
   const fillers = [

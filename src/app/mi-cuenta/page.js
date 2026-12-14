@@ -3,6 +3,11 @@ import { createClient } from "@/utils/supabase/server";
 import AccountTabs from "@/components/account/AccountTabs";
 import { getCatalogBySlug } from "@/data/catalog";
 
+export const metadata = {
+  title: "Mi cuenta",
+  robots: { index: false },
+};
+
 export default async function MiCuentaPage() {
   const supabase = await createClient();
 

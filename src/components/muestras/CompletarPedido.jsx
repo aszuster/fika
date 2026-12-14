@@ -17,6 +17,7 @@ import {
 } from "@/data/muestras";
 import { sendMuestrasOrder } from "@/app/muestras/actions";
 import { useValidation } from "@/utils/useValidation";
+import { useHoneypot } from "@/components/forms/useHoneypot";
 import { priceFormatter } from "@/utils/price";
 
 const readJson = (key) => {
@@ -83,6 +84,7 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
   const [isSending, setIsSending] = useState(false);
   const [mobileStep, setMobileStep] = useState(1);
   const [sendError, setSendError] = useState(null);
+  const honeypot = useHoneypot();
 
   const { errors, touch, validate, isValid } = useValidation(
     form,
@@ -123,7 +125,7 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
     setSendError(null);
     let result;
     try {
-      result = await sendMuestrasOrder(order);
+      result = await sendMuestrasOrder({ ...order, honeypot: honeypot.read() });
     } catch {
       result = {
         ok: false,
@@ -144,6 +146,7 @@ function CompletarPedidoContent({ chips: initialChips, boxPrice }) {
 
   return (
     <div className="bg-primary-03 w-full max-md:fixed max-md:inset-0 max-md:z-50 h-dvh md:h-[calc(100dvh-3.125rem)] flex flex-col">
+      {honeypot.field}
       <div className="h-12.5 shrink-0 border-b border-primary-00 flex items-center px-3.75 md:px-7.25">
         {mobileStep === 2 && (
           <div className="md:hidden">

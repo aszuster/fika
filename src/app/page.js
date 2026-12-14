@@ -17,20 +17,10 @@ const INTRO_SEEN_COOKIE = "fika-intro-seen";
 const isDocumentRequest = (requestHeaders) =>
   requestHeaders.get("sec-fetch-dest") === "document";
 
-const isHardReload = (requestHeaders) =>
-  isDocumentRequest(requestHeaders) &&
-  Boolean(requestHeaders.get("cache-control")?.includes("no-cache"));
-
 export default async function Home({ searchParams }) {
-  const [{ intro }, cookieStore, requestHeaders] = await Promise.all([
-    searchParams,
-    cookies(),
-    headers(),
-  ]);
+  const [cookieStore, requestHeaders] = await Promise.all([cookies(), headers()]);
   const showIntro =
-    intro !== undefined ||
-    isHardReload(requestHeaders) ||
-    (isDocumentRequest(requestHeaders) && !cookieStore.has(INTRO_SEEN_COOKIE));
+    isDocumentRequest(requestHeaders) && !cookieStore.has(INTRO_SEEN_COOKIE);
 
   return (
     <>
