@@ -1,6 +1,11 @@
 import DistribuidoresPanel from "@/components/distribuidores/DistribuidoresPanel";
 import { getProvinciasConDistribuidores } from "@/data/distribuidores";
 
+export const metadata = {
+  title: "Distribuidores",
+  description: "Dónde comprar productos Fika: distribuidores por provincia y localidad.",
+};
+
 export default async function Distribuidores() {
   const provincias = await getProvinciasConDistribuidores();
 

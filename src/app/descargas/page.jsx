@@ -8,6 +8,11 @@ const COLS = 3;
 // descontando las líneas de 1px entre filas.
 const ROW_HEIGHT = "auto-rows-[calc((100dvh-3.125rem-2px)/3)]";
 
+export const metadata = {
+  title: "Descargas",
+  description: "Catálogo y manuales de instalación y advertencias de Fika para descargar.",
+};
+
 export default async function Descargas() {
   const downloads = await getDescargas();
   const fillerCount = getFillerCount(downloads.length, COLS);
