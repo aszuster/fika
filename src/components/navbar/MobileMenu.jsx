@@ -136,7 +136,7 @@ const MobileMenu = ({ isOpen, onClose, items, pathname, isLoggedIn }) => {
           <ul
             className={`border-t  border-primary-01 font-mono text-[15px] font-normal uppercase`}
           >
-            <li className="py-3.75 text-center"><a href="https://www.instagram.com/fikarevestimientos/">Instagram</a></li>
+            <li className="py-3.75 text-center"><a target="_blank" href="https://www.instagram.com/fikarevestimientos/">Instagram</a></li>
             <li className="border-t border-primary-01 py-3.75 text-center">
               <a href="mailto:info@fikarevestimientos.com">info@fikarevestimientos.com</a>
             </li>
