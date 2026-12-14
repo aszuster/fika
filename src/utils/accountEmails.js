@@ -9,7 +9,7 @@ import { getReviewUrl, getSiteUrl } from "@/utils/accountReview";
 //
 // La empresa los recibe en CUENTAS_EMAIL_TO (varios separados por coma).
 
-const SIGNATURE = ["", "Fika Revestimientos"];
+const SIGNATURE = ["", "Equipo Fika"];
 
 const firstName = (fullName, email) => (fullName?.trim().split(/\s+/)[0] || email);
 
@@ -58,15 +58,19 @@ export async function sendAccountRequestEmails({ userId, email, data }) {
     label: "cuentas",
     to: email,
     replyTo: getCompanyEmails("CUENTAS_EMAIL_TO"),
-    subject: "Recibimos tu solicitud de cuenta",
+    subject: "Recibimos tu solicitud de registro",
     text: [
       `¡Hola ${firstName(data.full_name, email)}!`,
       "",
-      "Recibimos tu solicitud para crear una cuenta profesional en Fika. Estamos revisando tus datos y te vamos a avisar por este medio cuando tu cuenta esté aprobada.",
+      "Recibimos tu solicitud de registro",
       "",
-      "Mientras tanto, podés seguir explorando el catálogo completo.",
+      "Tu cuenta está en proceso de validación por parte de nuestro equipo.",
+      "",
+            "Una vez aprobado el registro, recibirás una confirmación por correo electrónico para que puedas iniciar sesión y acceder a tu cuenta.",
       "",
       "Si no fuiste vos quien pidió la cuenta, respondé este mail y la damos de baja.",
+                  "¡Gracias por elegirnos!",
+      "",
       ...SIGNATURE,
     ].join("\n"),
   });
@@ -87,7 +91,7 @@ export async function sendAccountApprovedEmail({ email, fullName }) {
       "Tu cuenta profesional fue aprobada. Ya podés ingresar con tu mail y la contraseña que elegiste al registrarte:",
       `${siteUrl}/ingresar`,
       "",
-      "Desde tu cuenta vas a poder guardar favoritos, ver precios y pedir cotizaciones de tus proyectos.",
+      "Desde tu cuenta vas a poder guardar favoritos y pedir cotizaciones de tus proyectos.",
       ...SIGNATURE,
     ].join("\n"),
   });

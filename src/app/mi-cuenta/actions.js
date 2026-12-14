@@ -339,14 +339,13 @@ async function sendQuoteEmail({ supabase, user, project, items, catalog, number 
       text: [
         `¡Hola ${firstName}!`,
         "",
-        `Recibimos tu pedido de cotización del proyecto "${project.name}" (${requestLabel}). Lo estamos revisando y te vamos a enviar el presupuesto por este medio.`,
+        `Recibimos tu solicitud de cotización.`,
         "",
-        "Productos",
-        ...lines.map((line, index) => `${index + 1}. ${line.name} — ${line.quantity} M2`),
+        "Estamos procesando tu pedido.",
         "",
-        "Podés ver tus pedidos en Mi cuenta → Proyectos.",
+        "Un representante de FIKA se pondrá en contacto con vos a la brevedad para acompañarte en el proceso de compra.",
         "",
-        "Fika Revestimientos",
+        "Equipo Fika",
       ].join("\n"),
     });
   } catch (error) {
