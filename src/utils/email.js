@@ -8,10 +8,22 @@
 //                         que solo puede mandar al mail de la cuenta de Resend.
 //   MUESTRAS_EMAIL_TO     mail(s) de la empresa para pedidos de muestras
 //   COTIZACIONES_EMAIL_TO mail(s) de la empresa para pedidos de cotización
-//   (varios mails separados por coma)
+//   CUENTAS_EMAIL_TO      mail(s) de la empresa para solicitudes de cuenta
+//   (varios mails separados por coma; para probar, se puede poner uno propio)
+//
+// Los mails a clientes van al mail que cargaron: el del formulario en
+// muestras, el de su cuenta en cotizaciones y cuentas.
 //
 // Si falta la clave o el destinatario, el mail no se envía: se muestra en la
 // consola del servidor, para poder probar los flujos antes de tenerlos.
+//
+// Mails que manda el sitio:
+//   muestras      app/muestras/actions.js     pedido → empresa + confirmación al cliente
+//   cotizaciones  app/mi-cuenta/actions.js    pedido → empresa + confirmación al cliente
+//   cuentas       utils/accountEmails.js      solicitud → empresa (con links para
+//                                             aprobar/rechazar) + "en revisión" al
+//                                             cliente; después "aprobada" o "rechazada"
+// Recuperar contraseña y cambio de mail los sigue mandando Supabase.
 
 const DEFAULT_FROM = "Fika <onboarding@resend.dev>";
 
