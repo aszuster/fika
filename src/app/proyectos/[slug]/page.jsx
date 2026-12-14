@@ -213,7 +213,7 @@ export default async function ProyectoPage({ params }) {
       </div>
       <div className="mt-16 md:mt-20 xl:mt-32.5 mb-10.5 flex flex-col md:flex-row md:flex-wrap gap-8 md:gap-x-9.5 md:gap-y-6 justify-between px-5 md:px-13">
         <div className="flex flex-col md:flex-row md:flex-wrap gap-4 md:gap-x-9.5 hl-xs uppercase font-light underline">
-          <a href="" className="">Instagram</a>
+          <a href="https://www.instagram.com/fikarevestimientos/" className="" target="_blank">Instagram</a>
           <a href="mailto:info@fikarevestimientos.com" className="">info@fikarevestimientos.com</a>
           <div className="flex items-center gap-2">
             <Image width={18} height={18} src="/img/whatsapp.svg" alt="" />
