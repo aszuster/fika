@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/utils/supabase/server";
-import { getCatalogBySlug } from "@/data/catalog";
+import { getCatalogBySlug, isInCatalog } from "@/data/catalog";
 import { priceFormatter } from "@/utils/price";
 import { PROFILE_RULES } from "@/data/profile";
 import { getErrors } from "@/utils/validation";
@@ -12,6 +12,8 @@ import {
   getCompanyEmails,
   sendEmail,
 } from "@/utils/email";
+import { getSiteUrl } from "@/utils/accountReview";
+import CotizacionRecibida from "@/emails/cotizacion-recibida";
 
 async function requireUser(supabase) {
   const {
@@ -186,9 +188,12 @@ export async function requestQuote({ projectId, items: selections }) {
     selections.map(({ itemId, quantity }) => [itemId, Number(quantity)])
   );
 
-  // Solo ítems que de verdad pertenecen al proyecto y con cantidad válida.
+  const catalog = await getCatalogBySlug();
+
+  // Solo ítems que de verdad pertenecen al proyecto, con cantidad válida y que
+  // siguen existiendo en el catálogo.
   const selectedItems = project.project_items.filter(
-    (item) => quantityByItemId.get(item.id) > 0
+    (item) => quantityByItemId.get(item.id) > 0 && isInCatalog(catalog, item)
   );
 
   if (selectedItems.length === 0) {
@@ -196,7 +201,6 @@ export async function requestQuote({ projectId, items: selections }) {
   }
 
   // Los nombres lindos salen del catálogo de Sanity.
-  const catalog = await getCatalogBySlug();
   const items = selectedItems.map((item) => {
     const product = catalog[item.product_slug];
     const variant = product?.variants.find(
@@ -330,24 +334,13 @@ async function sendQuoteEmail({ supabase, user, project, items, catalog, number 
       `,
     });
 
-    // Confirmación al cliente, al mail de su cuenta (solo texto por ahora).
-    const firstName = profile?.full_name?.trim().split(/\s+/)[0] || user.email;
+    // Confirmación al cliente, al mail de su cuenta (diseño en src/emails).
     await sendEmail({
       label: "cotizacion",
       to: user.email,
       replyTo: getCompanyEmails("COTIZACIONES_EMAIL_TO"),
       subject: `Recibimos tu pedido de cotización – ${project.name}`,
-      text: [
-        `¡Hola ${firstName}!`,
-        "",
-        `Recibimos tu solicitud de cotización.`,
-        "",
-        "Estamos procesando tu pedido.",
-        "",
-        "Un representante de FIKA se pondrá en contacto con vos a la brevedad para acompañarte en el proceso de compra.",
-        "",
-        "Equipo Fika",
-      ].join("\n"),
+      react: <CotizacionRecibida siteUrl={await getSiteUrl()} />,
     });
   } catch (error) {
     console.error("[cotizacion] Error al armar el mail", error);

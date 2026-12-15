@@ -1,3 +1,5 @@
+import { render } from "react-email";
+
 // Envío de mails con Resend (https://resend.com/docs/api-reference/emails/send-email).
 // Solo se usa en el servidor (server actions).
 //
@@ -23,6 +25,8 @@
 //   cuentas       utils/accountEmails.js      solicitud → empresa (con links para
 //                                             aprobar/rechazar) + "en revisión" al
 //                                             cliente; después "aprobada" o "rechazada"
+// El diseño de los mails a clientes está en src/emails; para verlos sin enviar
+// nada: npm run email (http://localhost:3001).
 // Recuperar contraseña y cambio de mail los sigue mandando Supabase.
 
 const DEFAULT_FROM = "Fika <onboarding@resend.dev>";
@@ -48,11 +52,24 @@ export const formatDateTime = (date = new Date()) =>
     timeZone: "America/Argentina/Buenos_Aires",
   }).format(date);
 
+// El contenido va en `react` (un mail de src/emails: de ahí salen el HTML y la
+// versión en texto) o directamente en `text` y `html`.
 // Devuelve true si se envió (o si no hay configuración y solo se registró en
 // la consola); false si Resend falló.
-export async function sendEmail({ to, replyTo, subject, text, html, label = "mail" }) {
+export async function sendEmail({ to, replyTo, subject, react, text, html, label = "mail" }) {
   const recipients = (Array.isArray(to) ? to : [to]).filter(Boolean);
   const { RESEND_API_KEY, EMAIL_FROM } = process.env;
+
+  if (react) {
+    try {
+      html = await render(react);
+      // Las filas de la grilla dejan muchos renglones vacíos en la versión en texto.
+      text = (await render(react, { plainText: true })).replace(/\s*\n\s*\n\s*/g, "\n\n").trim();
+    } catch (error) {
+      console.error(`[${label}] Error al armar el mail`, error);
+      return false;
+    }
+  }
 
   if (!RESEND_API_KEY || recipients.length === 0) {
     console.warn(

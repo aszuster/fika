@@ -76,6 +76,12 @@ export const getProductBySlug = async (slug) =>
 export const getCatalogBySlug = async () =>
   Object.fromEntries((await getProducts()).map((product) => [product.slug, product]));
 
+// Si un producto o variante se borra o cambia de slug en Sanity, los favoritos
+// e ítems de proyectos guardados quedan apuntando a algo que no existe. No se
+// muestran ni se cotizan, pero tampoco se borran de Supabase.
+export const isInCatalog = (catalog, { product_slug, variant_slug }) =>
+  Boolean(catalog[product_slug]?.variants.some((v) => v.slug === variant_slug));
+
 const filtersQuery = `{
   "colors": *[_type == "color"] | order(order asc, label asc) { label, hex },
   "materials": *[_type == "material"] | order(order asc, label asc).label,

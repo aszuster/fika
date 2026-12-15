@@ -239,8 +239,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
         </div>
         <div className="shrink-0 border-t border-primary-00 px-5 py-4">
           <p className="by-sm text-[14px]! leading-4! text-secondary-01 font-normal!">
-            Sujeto a confirmación. <br/>Esto es una consulta, no una compra: un
-            asesor te contacta con la cotización final.
+            Precios y disponibilidad sujetos a confirmación. <br/>Un asesor comercial de FIKA se pondrá en contacto con vos para coordinar la cotización final y la gestión de tu pedido a través de nuestra red de distribuidores autorizados.
           </p>
         </div>
         <div
@@ -385,9 +384,8 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
             </ScrollArea>
             <div className="shrink-0 border-t border-primary-00 flex items-center justify-between gap-7.5 pl-12.5 pr-10.75 py-12">
               <p className="by-sm text-[14px]! leading-4! text-secondary-01 font-normal! max-w-100">
-                Sujeto a confirmación. <br />
-                Esto es una consulta, no una compra: <br />
-                un asesor te contacta con la cotización final.
+                Precios y disponibilidad sujetos a confirmación. <br />
+                Un asesor comercial de FIKA se pondrá en contacto con vos para coordinar la cotización final y la gestión de tu pedido a través de nuestra red de distribuidores autorizados.
               </p>
               <div className="flex items-center gap-10 shrink-0">
                 <p className="hl-xs text-[14px]! uppercase">Total estimado</p>

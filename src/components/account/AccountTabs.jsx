@@ -16,7 +16,7 @@ import CuentaIntro from "./CuentaIntro";
 const TABS = [
   { key: "perfil", label: "Perfil" },
   { key: "favoritos", label: "Favoritos" },
-  { key: "proyectos", label: "Proyectos" },
+  { key: "proyectos", label: "Mis proyectos" },
 ];
 
 const INTRO_SEEN_KEY = "fika-cuenta-intro-visto";
