@@ -13,7 +13,8 @@
     "importar-distribuidores": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/distribuidores.json",
     "importar-proyectos": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/proyectos.json",
     "importar-descargas": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/descargas.json",
-    "importar-muestras": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/muestras.json"
+    "importar-muestras": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/muestras.json",
+    "migrar-descargas": "sanity exec scripts/migrar-descargas.mjs --with-user-token --"
   },
   "dependencies": {
     "@sanity/locale-es-es": "^1.2.39",
