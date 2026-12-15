@@ -73,7 +73,6 @@ const PerfilSection = ({ profile }) => {
   };
 
   return (
-
     <div className="flex h-[calc(100dvh-6.25rem)] relative w-full">
       <div className="hidden md:block w-full h-full relative">
         <div className="grid grid-cols-2 grid-rows-[3fr_7.6fr] 2xl:grid-rows-[3fr_7fr] bg-primary-01 gap-px w-full h-full">
@@ -113,46 +112,48 @@ const PerfilSection = ({ profile }) => {
           <div className="w-full">
             {activeSubTab === "personal-data" ? (
               <>
-            {FIELDS.map(({ name, label, select, type = "text" }) => (
-              <div key={name} className="flex flex-col w-full">
-                {isEditing ? (
-                  <div className="flex flex-col border-b border-primary-01">
-                    {select ? (
-                      <Select
-                        value={values[name]}
-                        onChange={(value) => handleChange(name, value)}
-                        options={PROFESSIONAL_ACTIVITIES}
-                        placeholder="Seleccionar..."
-                        className={`by-sm py-3 px-4 font-normal! ${
-                          values[name] === (profile?.[name] ?? "")
-                            ? "text-secondary-02"
-                            : "text-primary-00"
-                        }`}
-                      />
+                {FIELDS.map(({ name, label, select, type = "text" }) => (
+                  <div key={name} className="flex flex-col w-full">
+                    {isEditing ? (
+                      <div className="flex flex-col border-b border-primary-01">
+                        {select ? (
+                          <Select
+                            value={values[name]}
+                            onChange={(value) => handleChange(name, value)}
+                            options={PROFESSIONAL_ACTIVITIES}
+                            placeholder="Seleccionar..."
+                            className={`by-sm py-3 px-4 font-normal! ${
+                              values[name] === (profile?.[name] ?? "")
+                                ? "text-secondary-02"
+                                : "text-primary-00"
+                            }`}
+                          />
+                        ) : (
+                          <input
+                            type={type}
+                            aria-label={label}
+                            value={values[name]}
+                            onChange={(event) =>
+                              handleChange(name, event.target.value)
+                            }
+                            onBlur={() => touch(name)}
+                            aria-invalid={Boolean(errors[name])}
+                            className={`by-sm py-3 px-5 outline-none font-normal! ${
+                              values[name] === (profile?.[name] ?? "")
+                                ? "text-secondary-02"
+                                : "text-primary-00"
+                            }`}
+                          />
+                        )}
+                        <FieldError message={errors[name]} />
+                      </div>
                     ) : (
-                      <input
-                        type={type}
-                        aria-label={label}
-                        value={values[name]}
-                        onChange={(event) =>
-                          handleChange(name, event.target.value)
-                        }
-                        onBlur={() => touch(name)}
-                        aria-invalid={Boolean(errors[name])}
-                        className={`by-sm py-3 px-5 outline-none font-normal! ${
-                          values[name] === (profile?.[name] ?? "")
-                            ? "text-secondary-02"
-                            : "text-primary-00"
-                        }`}
-                      />
+                      <p className="by-sm py-3 px-5 border-b border-primary-01 font-normal!">
+                        {values[name] || "—"}
+                      </p>
                     )}
-                    <FieldError message={errors[name]} />
                   </div>
-                ) : (
-                  <p className="by-sm py-3 px-5 border-b border-primary-01 font-normal!">{values[name] || "—"}</p>
-                )}
-              </div>
-            ))}
+                ))}
               </>
             ) : (
               <AccessDataForm />
@@ -170,23 +171,23 @@ const PerfilSection = ({ profile }) => {
                     className="bg-primary-03! border-y! border-r!  border-primary-00! text-primary-00! hover:bg-primary-00! hover:text-primary-03!"
                   />
                   <div className="w-full flex items-center justify-center">
-                  <Button
-                    copy="Cancelar"
-                    variant="primary"
-                    onClick={handleCancel}
-                    disabled={isPending}
-                    className="bg-primary-03! border-y!  border-primary-00! text-primary-00! hover:bg-primary-00! hover:text-primary-03!"
-                  />
+                    <Button
+                      copy="Cancelar"
+                      variant="primary"
+                      onClick={handleCancel}
+                      disabled={isPending}
+                      className="bg-primary-03! border-y!  border-primary-00! text-primary-00! hover:bg-primary-00! hover:text-primary-03!"
+                    />
                   </div>
                 </div>
               ) : (
                 <div className="w-full flex items-center justify-center">
-                <Button
-                  copy="Editar"
-                  variant="primary"
-                  onClick={() => setIsEditing(true)}
-                  className="bg-primary-03! border-y!  border-primary-00! text-primary-00! font-normal! hover:bg-primary-00! hover:text-primary-03!"
-                />
+                  <Button
+                    copy="Editar"
+                    variant="primary"
+                    onClick={() => setIsEditing(true)}
+                    className="bg-primary-03! border-y!  border-primary-00! text-primary-00! font-normal! hover:bg-primary-00! hover:text-primary-03!"
+                  />
                 </div>
               )}
             </div>

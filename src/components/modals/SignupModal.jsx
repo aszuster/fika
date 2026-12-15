@@ -45,7 +45,7 @@ export default function SignupModal() {
       isOpen={isOpen}
       onClose={close}
       title="¿Sos profesional del rubro?"
-      description="Creá tu cuenta para acceder a beneficios exclusivos y realizar tus pedidos."
+      description="Podés guardar tus productos favoritos y gestionar tus consultas de manera más simple."
     />
   );
 }
