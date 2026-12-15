@@ -44,8 +44,9 @@ const PriceAndAvailability = ({ variant, index, priceUnit, className = "" }) => 
     <div className="w-full flex flex-col md:flex-row md:flex-wrap justify-start gap-x-2">
       <p className="btn-sm text-secondary-02">Valor sugerido</p>
       <div className="flex flex-row gap-x-2">
-      <p className="btn-sm text-[15px]!">{priceFormatter.format(getVariantPrice(variant))}</p>
-      <p className="btn-sm text-[15px]! text-secondary-02">X {priceUnit}</p>
+              <p className="btn-sm text-[15px]! text-secondary-02">X {priceUnit}</p>
+      <p className="btn-sm text-[15px]!">{priceFormatter.format(getVariantPrice(variant))} + IVA</p>
+
       </div>
     </div>
     <AvailabilityTag available={isVariantAvailable(variant, index)} />
