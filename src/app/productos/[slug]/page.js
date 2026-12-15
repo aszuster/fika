@@ -48,7 +48,7 @@ export default async function ProductPage({ params }) {
     notFound();
   }
 
-  const { title, image, chipSize, meshSize, meshesPerBox, m2PerBox, variants } =
+  const { title, image, chipSize, meshSize, meshesPerBox, m2PerBox, priceUnit, variants } =
     product;
 
   const specs = { chipSize, meshSize, meshesPerBox, m2PerBox };
@@ -102,6 +102,7 @@ export default async function ProductPage({ params }) {
     productTitle: title,
     variants,
     specs,
+    priceUnit,
     mobileFooter,
   };
 

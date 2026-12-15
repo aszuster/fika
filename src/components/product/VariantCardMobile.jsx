@@ -10,6 +10,7 @@ const VariantCardMobile = ({
   image,
   imageSizes = "50vw",
   price,
+  priceUnit,
   available,
   isFavorited,
   onToggleFavorite,
@@ -40,7 +41,7 @@ const VariantCardMobile = ({
       <p className="btn-sm text-secondary-02">Precio sugerido</p>
       <p className="btn-sm">
         {priceFormatter.format(price)}{" "}
-        <span className="text-secondary-02">X M2</span>
+        <span className="text-secondary-02">X {priceUnit}</span>
       </p>
       <div className="pt-1">
         <AvailabilityTag available={available} />

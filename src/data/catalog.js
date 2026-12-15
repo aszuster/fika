@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { sanityFetch } from "@/data/sanity";
+import { getPriceUnit } from "@/utils/priceUnit";
 
 // Catálogo desde Sanity (productos, variantes y opciones de los filtros).
 // Solo se usa en el servidor: páginas, layouts y server actions.
@@ -54,13 +55,17 @@ const MOCKUP_FORMATS = ["Mosaik", "Brik"];
 
 export const getProducts = cache(async () => {
   const products = await sanityFetch(productsQuery);
-  return products.map((product, index) => ({
-    ...product,
-    format: product.format ?? MOCKUP_FORMATS[index % MOCKUP_FORMATS.length],
-    // En Sanity es un número (0.98); en el sitio se muestra con coma.
-    m2PerBox: product.m2PerBox == null ? null : m2Formatter.format(product.m2PerBox),
-    variants: product.variants ?? [],
-  }));
+  return products.map((product, index) => {
+    const format = product.format ?? MOCKUP_FORMATS[index % MOCKUP_FORMATS.length];
+    return {
+      ...product,
+      format,
+      priceUnit: getPriceUnit(format),
+      // En Sanity es un número (0.98); en el sitio se muestra con coma.
+      m2PerBox: product.m2PerBox == null ? null : m2Formatter.format(product.m2PerBox),
+      variants: product.variants ?? [],
+    };
+  });
 });
 
 export const getProductBySlug = async (slug) =>

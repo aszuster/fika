@@ -124,6 +124,7 @@ const getGridItems = (allProducts, filters, query) => {
         productSlug: product.slug,
         variantSlug: variant.slug,
         price: variant.price,
+        priceUnit: product.priceUnit,
         title: product.title,
         subtitle: variant.name,
         image: variant.catalogPhoto,
@@ -256,7 +257,7 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
         <div
           className={`grid grid-cols-2 md:grid-cols-3 ${showsVariants ? "md:auto-rows-[calc(100vw/3+7rem)]" : "auto-rows-47 md:auto-rows-[calc(100vw/3+4rem)]"} ${grids[desktopCols]} ${autoRaws[desktopVisibleRows]} gap-px bg-primary-01`}
         >
-          {gridItems.map(({ key, href, title, subtitle, image: src, hoverImage, productSlug, variantSlug, price, variant, variantIndex }, index) => {
+          {gridItems.map(({ key, href, title, subtitle, image: src, hoverImage, productSlug, variantSlug, price, priceUnit, variant, variantIndex }, index) => {
             const isVariant = Boolean(variantSlug);
             const hasHoverImage = Boolean(hoverImage) && hoverImage !== src;
 
@@ -281,6 +282,7 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
                     image={src}
                     imageSizes={imageSizes}
                     price={getVariantPrice(variant)}
+                    priceUnit={priceUnit}
                     available={isVariantAvailable(variant, variantIndex)}
                     isFavorited={isFavorited(productSlug, variantSlug)}
                     onToggleFavorite={() =>
@@ -335,7 +337,7 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
                 <div className="h-8 py-7 shrink-0 w-full border-t border-primary-01 flex items-center justify-center gap-2">
                   <p className="hl-xs uppercase text-secondary-02">Precio</p>
                   <p className="hl-xs">{priceFormatter.format(price)}</p>
-                  <p className="hl-xs uppercase text-secondary-02">X M2</p>
+                  <p className="hl-xs uppercase text-secondary-02">X {priceUnit}</p>
                 </div>
                 )}
                 </>
