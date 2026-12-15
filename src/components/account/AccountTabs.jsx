@@ -129,9 +129,7 @@ const AccountTabs = ({
                   Bienvenido/a a la comunidad Fika.{" "}
                 </p>
                 <p className="by-sm font-normal! text-secondary-01">
-                  Ahora podés acceder a beneficios exclusivos, guardar tus
-                  productos favoritos y gestionar tus consultas de manera más
-                  simple.
+                  Ahora podés acceder a beneficios exclusivos, guardar tus productos favoritos y gestionar tus consultas de manera más simple.
                 </p>
               </div>
               <Button
