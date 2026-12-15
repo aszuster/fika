@@ -14,7 +14,8 @@
     "importar-proyectos": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/proyectos.json",
     "importar-descargas": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/descargas.json",
     "importar-muestras": "sanity exec scripts/importar-json.mjs --with-user-token -- carga-inicial/muestras.json",
-    "migrar-descargas": "sanity exec scripts/migrar-descargas.mjs --with-user-token --"
+    "migrar-descargas": "sanity exec scripts/migrar-descargas.mjs --with-user-token --",
+    "limpiar-descargas": "sanity exec scripts/limpiar-descargas-viejas.mjs --with-user-token --"
   },
   "dependencies": {
     "@sanity/locale-es-es": "^1.2.39",

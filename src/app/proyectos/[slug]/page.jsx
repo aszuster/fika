@@ -120,8 +120,8 @@ export default async function ProyectoPage({ params }) {
               <div className="h-2.5 w-2.5 rounded-full bg-primary-03"></div>
             </div>
           </div>
-          <div className="w-full py-10 md:py-20 xl:py-33.75 flex flex-col gap-[1em] font-sans text-[24px] md:text-[32px] xl:text-[50px] font-light">
-            <RichText value={description} className="w-full px-5 md:px-12 xl:px-0 xl:w-425 xl:mx-auto" />
+          <div className="w-full min-w-0 py-10 md:py-20 xl:py-33.75 flex flex-col gap-[1em] font-sans text-[24px] md:text-[32px] xl:text-[50px] font-light">
+            <RichText value={description} className="w-full px-5 md:px-12 xl:max-w-449 xl:mx-auto" />
           </div>
           <div className="hidden md:block w-13 py-20 xl:py-33.75"></div>
         </div>
