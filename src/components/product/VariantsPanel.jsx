@@ -37,15 +37,15 @@ const MOCKUP_DOWNLOADS = [
   { label: "3D SKP", href: null },
 ];
 
-const PriceAndAvailability = ({ variant, index, className = "" }) => (
+const PriceAndAvailability = ({ variant, index, priceUnit, className = "" }) => (
   <div
     className={`flex gap-2 justify-between items-end md:items-center w-full ${className}`}
   >
     <div className="w-full flex flex-col md:flex-row md:flex-wrap justify-start gap-x-2">
-      <p className="btn-sm text-secondary-02">Precio sugerido</p>
+      <p className="btn-sm text-secondary-02">Valor sugerido</p>
       <div className="flex flex-row gap-x-2">
       <p className="btn-sm text-[15px]!">{priceFormatter.format(getVariantPrice(variant))}</p>
-      <p className="btn-sm text-[15px]! text-secondary-02">X M2</p>
+      <p className="btn-sm text-[15px]! text-secondary-02">X {priceUnit}</p>
       </div>
     </div>
     <AvailabilityTag available={isVariantAvailable(variant, index)} />
@@ -57,6 +57,7 @@ const VariantsPanel = ({
   productTitle,
   variants,
   specs,
+  priceUnit,
   selectedVariantSlug = null,
   mobileFooter = null,
   children,
@@ -138,6 +139,7 @@ const VariantsPanel = ({
         <PriceAndAvailability
           variant={selected}
           index={selectedIndex}
+          priceUnit={priceUnit}
           className="px-7.25 md:px-7.5 pb-6.25"
         />
       </div>
@@ -280,6 +282,7 @@ const VariantsPanel = ({
                       name={name}
                       image={catalogPhoto}
                       price={getVariantPrice(variant)}
+                      priceUnit={priceUnit}
                       available={isVariantAvailable(variant, index)}
                       isFavorited={isFavorited(productSlug, slug)}
                       onToggleFavorite={() => handleFavorite(slug)}
@@ -313,6 +316,7 @@ const VariantsPanel = ({
                   <PriceAndAvailability
                     variant={variant}
                     index={index}
+                    priceUnit={priceUnit}
                     className="py-3 md:h-8 md:py-7 shrink-0 px-3 md:px-5 xl:px-7.5 "
                   />
                   {/* )} */}
