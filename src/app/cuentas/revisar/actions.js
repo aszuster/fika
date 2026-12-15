@@ -26,7 +26,6 @@ export async function reviewAccount(formData) {
   // Ya no existe o ya está aprobada: la página muestra el estado actual.
   if (error || !user || user.email_confirmed_at) redirect(`/cuentas/revisar?${back}`);
 
-  const fullName = user.user_metadata?.full_name;
   let result;
   if (action === "aprobar") {
     const { error: updateError } = await admin.auth.admin.updateUserById(userId, {
@@ -36,12 +35,12 @@ export async function reviewAccount(formData) {
       console.error("[cuentas] Error al aprobar", updateError);
       result = "error";
     } else {
-      await sendAccountApprovedEmail({ email: user.email, fullName });
+      await sendAccountApprovedEmail({ email: user.email });
       result = "aprobada";
     }
   } else {
     // El mail va antes de borrar: después ya no se tiene el mail de la persona.
-    await sendAccountRejectedEmail({ email: user.email, fullName });
+    await sendAccountRejectedEmail({ email: user.email });
     const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
     if (deleteError) {
       console.error("[cuentas] Error al rechazar", deleteError);

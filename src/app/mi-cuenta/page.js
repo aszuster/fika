@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import AccountTabs from "@/components/account/AccountTabs";
-import { getCatalogBySlug } from "@/data/catalog";
+import { getCatalogBySlug, isInCatalog } from "@/data/catalog";
 
 export const metadata = {
   title: "Mi cuenta",
@@ -45,11 +45,21 @@ export default async function MiCuentaPage() {
     getCatalogBySlug(),
   ]);
 
+  const visibleFavorites = (favorites ?? []).filter((favorite) =>
+    isInCatalog(catalog, favorite),
+  );
+  const visibleProjects = (projects ?? []).map((project) => ({
+    ...project,
+    project_items: (project.project_items ?? []).filter((item) =>
+      isInCatalog(catalog, item),
+    ),
+  }));
+
   return (
     <AccountTabs
       profile={profile}
-      favorites={favorites ?? []}
-      projects={projects ?? []}
+      favorites={visibleFavorites}
+      projects={visibleProjects}
       quoteRequests={quoteRequests ?? []}
       catalog={catalog}
     />

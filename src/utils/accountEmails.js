@@ -1,17 +1,17 @@
 import { formatDateTime, getCompanyEmails, sendEmail } from "@/utils/email";
 import { getReviewUrl, getSiteUrl } from "@/utils/accountReview";
+import CuentaAprobada from "@/emails/cuenta-aprobada";
+import CuentaEnRevision from "@/emails/cuenta-en-revision";
+import CuentaRechazada from "@/emails/cuenta-rechazada";
 
-// Mails del alta de cuentas (por ahora solo texto, sin diseño):
+// Mails del alta de cuentas (los de la persona tienen su diseño en src/emails;
+// el de la empresa es solo texto):
 // 1. Al registrarse: a la empresa (datos + links para aprobar o rechazar) y a
 //    la persona ("cuenta en revisión").
 // 2. Al aprobar: a la persona ("cuenta aprobada", ya puede ingresar).
 // 3. Al rechazar: a la persona.
 //
 // La empresa los recibe en CUENTAS_EMAIL_TO (varios separados por coma).
-
-const SIGNATURE = ["", "Equipo Fika"];
-
-const firstName = (fullName, email) => (fullName?.trim().split(/\s+/)[0] || email);
 
 // Datos del formulario de registro, en el orden del formulario.
 export const accountDataRows = (email, data) => [
@@ -59,57 +59,28 @@ export async function sendAccountRequestEmails({ userId, email, data }) {
     to: email,
     replyTo: getCompanyEmails("CUENTAS_EMAIL_TO"),
     subject: "Recibimos tu solicitud de registro",
-    text: [
-      `¡Hola ${firstName(data.full_name, email)}!`,
-      "",
-      "Recibimos tu solicitud de registro",
-      "",
-      "Tu cuenta está en proceso de validación por parte de nuestro equipo.",
-      "",
-            "Una vez aprobado el registro, recibirás una confirmación por correo electrónico para que puedas iniciar sesión y acceder a tu cuenta.",
-      "",
-      "Si no fuiste vos quien pidió la cuenta, respondé este mail y la damos de baja.",
-                  "¡Gracias por elegirnos!",
-      "",
-      ...SIGNATURE,
-    ].join("\n"),
+    react: <CuentaEnRevision siteUrl={await getSiteUrl()} />,
   });
 
   return sent;
 }
 
-export async function sendAccountApprovedEmail({ email, fullName }) {
-  const siteUrl = await getSiteUrl();
+export async function sendAccountApprovedEmail({ email }) {
   return sendEmail({
     label: "cuentas",
     to: email,
     replyTo: getCompanyEmails("CUENTAS_EMAIL_TO"),
     subject: "Tu cuenta en Fika fue aprobada",
-    text: [
-      `¡Hola ${firstName(fullName, email)}!`,
-      "",
-      "Tu cuenta profesional fue aprobada. Ya podés ingresar con tu mail y la contraseña que elegiste al registrarte:",
-      `${siteUrl}/ingresar`,
-      "",
-      "Desde tu cuenta vas a poder guardar favoritos y pedir cotizaciones de tus proyectos.",
-      ...SIGNATURE,
-    ].join("\n"),
+    react: <CuentaAprobada siteUrl={await getSiteUrl()} />,
   });
 }
 
-export async function sendAccountRejectedEmail({ email, fullName }) {
+export async function sendAccountRejectedEmail({ email }) {
   return sendEmail({
     label: "cuentas",
     to: email,
     replyTo: getCompanyEmails("CUENTAS_EMAIL_TO"),
     subject: "Sobre tu solicitud de cuenta en Fika",
-    text: [
-      `¡Hola ${firstName(fullName, email)}!`,
-      "",
-      "Revisamos tu solicitud de cuenta profesional y por el momento no pudimos aprobarla.",
-      "",
-      "Si creés que hubo un error o querés darnos más información, respondé este mail.",
-      ...SIGNATURE,
-    ].join("\n"),
+    react: <CuentaRechazada siteUrl={await getSiteUrl()} />,
   });
 }
