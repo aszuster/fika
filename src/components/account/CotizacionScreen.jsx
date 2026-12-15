@@ -27,7 +27,7 @@ const TotalColumn = ({ total, action = null }) => (
   </div>
 );
 
-// La cantidad de M2 es obligatoria y tiene que ser mayor a 0.
+// La cantidad (en M2 o mallas, según el producto) es obligatoria y tiene que ser mayor a 0.
 const getQuantityError = (value) => {
   if (String(value ?? "").trim() === "") return MESSAGES.required;
   if (!(Number(value) > 0)) return "La cantidad debe ser mayor a 0";
@@ -59,7 +59,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
       (v) => v.slug === item.variant_slug,
     );
 
-  // Suma de las líneas incluidas que ya tienen M2 cargados.
+  // Suma de las líneas incluidas que ya tienen cantidad cargada.
   const estimatedTotal = includedItems.reduce((total, item) => {
     const quantity = Number(quantities[item.id]);
     return quantity > 0
@@ -91,6 +91,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
       variantIndex,
       isRemoved,
       price: getVariantPrice(variant),
+      priceUnit: product?.priceUnit ?? "M2",
       quantity: Number(quantities[item.id]),
       quantityError:
         !isRemoved && touchedIds.has(item.id)
@@ -147,6 +148,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
               variantIndex,
               isRemoved,
               price,
+              priceUnit,
               quantity,
               quantityError,
             } = getItemData(item);
@@ -177,7 +179,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                       />
                     )}
                     <p className="hl-xs whitespace-nowrap">
-                      {priceFormatter.format(price)} <span>X M2</span>
+                      {priceFormatter.format(price)} <span>X {priceUnit}</span>
                     </p>
                   </div>
                   <div className="relative z-1 self-start shrink-0">
@@ -193,7 +195,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                   <div className="flex flex-col">
                     <div className="flex items-center border-b border-primary-00">
                       <input
-                        aria-label="Cantidad de M2"
+                        aria-label={`Cantidad de ${priceUnit}`}
                         aria-invalid={Boolean(quantityError)}
                         onBlur={() => touchItem(item.id)}
                         type="number"
@@ -208,7 +210,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                         placeholder="Completar cantidad"
                         className="by-sm w-44 bg-transparent py-1 outline-none"
                       />
-                      <span className="hl-xs text-primary-00">M2</span>
+                      <span className="hl-xs text-primary-00">{priceUnit}</span>
                     </div>
                     <FieldError
                       message={quantityError}
@@ -285,6 +287,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                   variantIndex,
                   isRemoved,
                   price,
+                  priceUnit,
                   quantity,
                   quantityError,
                 } = getItemData(item);
@@ -326,11 +329,11 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                           )}
                         </div>
                         <p className="hl-xs whitespace-nowrap">
-                          {priceFormatter.format(price)} <span>X M2</span>
+                          {priceFormatter.format(price)} <span>X {priceUnit}</span>
                         </p>
                         <div className="relative flex items-center border-b border-primary-00">
                           <input
-                            aria-label="Cantidad de M2"
+                            aria-label={`Cantidad de ${priceUnit}`}
                             aria-invalid={Boolean(quantityError)}
                             onBlur={() => touchItem(item.id)}
                             type="number"
@@ -345,7 +348,7 @@ const CotizacionScreen = ({ project, catalog, onClose, onRequested }) => {
                             placeholder="Completar cantidad"
                             className="by-sm w-38  bg-transparent py-1 outline-none text-right"
                           />
-                          <span className="hl-xs text-primary-00">M2</span>
+                          <span className="hl-xs text-primary-00">{priceUnit}</span>
                           <FieldError
                             message={quantityError}
                             className="absolute top-full right-0 px-0! pb-0! pt-1 whitespace-nowrap"

@@ -273,13 +273,14 @@ async function sendQuoteEmail({ supabase, user, project, items, catalog, number 
       return {
         name: `${item.product_title} ${item.variant_name}`,
         quantity: item.quantity,
+        unit: catalog[item.product_slug]?.priceUnit ?? "M2",
         price: typeof price === "number" ? price : null,
       };
     });
-    const formatLinePrice = ({ price, quantity }) =>
+    const formatLinePrice = ({ price, quantity, unit }) =>
       price == null
         ? ""
-        : `${priceFormatter.format(price)} x M2 = ${priceFormatter.format(price * quantity)}`;
+        : `${priceFormatter.format(price)} x ${unit} = ${priceFormatter.format(price * quantity)}`;
 
     const date = formatDateTime();
     const clientName = profile?.full_name || user.email;
@@ -300,7 +301,7 @@ async function sendQuoteEmail({ supabase, user, project, items, catalog, number 
         "Productos",
         ...lines.map((line, index) => {
           const price = formatLinePrice(line);
-          return `${index + 1}. ${line.name} — ${line.quantity} M2${price ? ` (${price})` : ""}`;
+          return `${index + 1}. ${line.name} — ${line.quantity} ${line.unit}${price ? ` (${price})` : ""}`;
         }),
       ].join("\n"),
       html: `
@@ -318,11 +319,11 @@ async function sendQuoteEmail({ supabase, user, project, items, catalog, number 
         </table>
         <h3>Productos</h3>
         <table cellpadding="4" border="1" style="border-collapse: collapse">
-          <tr><th>#</th><th>Producto</th><th>M2</th><th>Precio de lista</th></tr>
+          <tr><th>#</th><th>Producto</th><th>Cantidad</th><th>Precio de lista</th></tr>
           ${lines
             .map(
               (line, index) =>
-                `<tr><td>${index + 1}</td><td>${escapeHtml(line.name)}</td><td>${escapeHtml(line.quantity)}</td><td>${escapeHtml(formatLinePrice(line) || "-")}</td></tr>`,
+                `<tr><td>${index + 1}</td><td>${escapeHtml(line.name)}</td><td>${escapeHtml(`${line.quantity} ${line.unit}`)}</td><td>${escapeHtml(formatLinePrice(line) || "-")}</td></tr>`,
             )
             .join("")}
         </table>
