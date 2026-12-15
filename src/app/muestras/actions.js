@@ -9,6 +9,8 @@ import {
   getCompanyEmails,
   sendEmail,
 } from "@/utils/email";
+import { getSiteUrl } from "@/utils/accountReview";
+import MuestrasRecibidas from "@/emails/muestras-recibidas";
 
 // Envía el pedido de muestras por mail a la empresa (MUESTRAS_EMAIL_TO) y una
 // confirmación a la persona que lo pidió. Configuración en utils/email.js.
@@ -89,33 +91,13 @@ export async function sendMuestrasOrder({ contact, chips, honeypot }) {
 
   // 2) La confirmación a la persona: si falla, el pedido igual llegó, así que
   // no se muestra error (queda registrado en la consola del servidor).
-  const firstName = data.fullName.split(" ")[0];
   await sendEmail({
     label: "muestras",
     to: data.email,
     replyTo: companyEmails,
     subject: "Recibimos tu solicitud de muestras",
-    text: [
-      `¡Hola ${firstName}!`,
-      "",
-      "Recibimos tu solicitud de muestras",
-      "",
-      `Tu selección de muestras FIKA fue recibida correctamente.`,
-      "",
-      "Nos pondremos en contacto con vos a la brevedad para gestionar el pago y coordinar los datos de envío.",
-      "",
-      "Equipo Fika",
-    ].join("\n"),
-  //   html: `
-  //     <p>¡Hola ${escapeHtml(firstName)}!</p>
-  //     <p>Recibimos tu pedido de material box. ¡Gracias por contactarte con nosotros! En breve te responderemos.</p>
-  //     <h3>Muestras elegidas (${items.length}/${MAX_MUESTRAS})</h3>
-  //     <ol>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
-  //     <h3>Dirección de envío</h3>
-  //     <p>${escapeHtml(data.address)}, ${escapeHtml(data.province)} (CP ${escapeHtml(data.postalCode)})</p>
-  //     <p>Fika</p>
-  //   `,
- });
+    react: <MuestrasRecibidas siteUrl={await getSiteUrl()} />,
+  });
 
   return { ok: true };
 }

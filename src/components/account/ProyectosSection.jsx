@@ -94,7 +94,7 @@ const ProyectosSection = ({ projects, quoteRequests, catalog }) => {
         </div>
         <div className="w-full h-full flex flex-col md:border-x border-primary-01 md:w-1/2 md:shrink-0 xl:w-full xl:shrink">
           <div className="hidden md:flex h-[33%] shrink-0 flex-col justify-center items-center">
-            <h2 className="hl-lg uppercase">Proyectos</h2>
+            <h2 className="hl-lg uppercase">Mis proyectos</h2>
           </div>
           <ScrollArea className="flex-1 w-full" viewportClassName="flex flex-col">
             <div className="h-full border-b md:border-t border-primary-00 flex justify-center items-center">
