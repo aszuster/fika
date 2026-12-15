@@ -293,7 +293,7 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
                 ) : (
                 <>
                 <div className={`${isMobile ? "h-12.5" : isTablet || cols === 6 ? "h-16.25" : "h-21.75"} relative shrink-0 border-b border-primary-01 w-full flex items-center justify-center`}>
-                  <p className={` ${isVariant || isMobile ? "hl-xs max-w-50 text-center 2xl:max-w-100" : isTablet ? "hl-sm" : titles[cols]} ${isMobile && isVariant ? "pr-12.5 pl-2" : "px-2"} hl-sm uppercase `}>{title} {subtitle}</p>
+                  <p className={` ${isVariant || isMobile ? "hl-xs max-w-50 text-center 2xl:max-w-100" : isTablet ? "hl-sm" : titles[cols]} ${isMobile && isVariant ? "pr-12.5 pl-2" : "px-2"} ${cols === 6 ? "text-[16px]!" : "hl-sm"}  uppercase `}>{title} {subtitle}</p>
                                 {isVariant && (
                 <FavoriteButton
                   isFavorited={isFavorited(productSlug, variantSlug)}
@@ -302,7 +302,7 @@ export default function Catalog({ products, filterOptions, initialFormat }) {
                       ? toggleFavorite(productSlug, variantSlug)
                       : setIsFavoritesModalOpen(true)
                   }
-                  className="absolute px-4 md:px-5 xl:px-8.25 right-0 h-full border-l border-primary-00"
+                  className={`${cols === 6 ? "px-4 top-15" : "px-4 md:px-5 xl:px-8.25 "} absolute right-0  h-full `}
                 />
               )}
                 </div>
