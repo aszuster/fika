@@ -106,7 +106,15 @@ export const variant = defineType({
         }),
       ],
     }),
-    // Descargas propias de la variante. El plano DWG es del producto.
+    // Descargas de la variante. El plano suele ser el del producto; acá va solo
+    // si esta variante tiene uno distinto (por ejemplo, Hexa).
+    defineField({
+      name: "dwgFile",
+      title: "Plano DWG propio",
+      type: "file",
+      description: "Solo si es distinto al del producto. Vacío = usa el del producto.",
+      options: { accept: ".dwg" },
+    }),
     defineField({
       name: "sheetFile",
       title: "Ficha",
