@@ -45,7 +45,7 @@ const PriceAndAvailability = ({ variant, index, priceUnit, className = "" }) => 
       <p className="btn-sm text-secondary-02">Valor sugerido</p>
       <div className="flex flex-row gap-x-2">
               <p className="btn-sm text-[15px]! text-secondary-02">X {priceUnit}</p>
-      <p className="btn-sm text-[15px]!">{priceFormatter.format(getVariantPrice(variant))} + IVA</p>
+      <p className="btn-sm text-[15px]!">{priceFormatter.format(getVariantPrice(variant))} [IVA INCLUIDO]</p>
 
       </div>
     </div>
